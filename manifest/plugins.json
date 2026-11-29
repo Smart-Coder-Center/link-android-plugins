@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 37,
+  "catalog_version": 38,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -25,7 +25,7 @@
     {
       "id": "document-editor",
       "kind": "document",
-      "version": "1.0.3",
+      "version": "1.0.6",
       "name": "Document Editor",
       "description": "Persian and English image-to-text OCR, automatic document scanning, PDF and editable Word export, and QR/barcode reading in one optional capability.",
       "language": "und",
@@ -36,7 +36,7 @@
         "url": "https://www.apache.org/licenses/LICENSE-2.0",
         "attribution": "Tesseract OCR 5.5.1, Tesseract4Android 4.9.0, tessdata_fast Persian/English models, Google ML Kit Document Scanner and Google Code Scanner. Leptonica retains its BSD-2-Clause notice."
       },
-      "release_notes": "Make ML Kit initialization idempotent so reopening Barcode/QR Reader or Document Scanner does not fail when the isolated runtime is already initialized.",
+      "release_notes": "Guard document scanner launch tasks, activities, senders and nullable scan result entries; report actionable scanner startup failures instead of NullPointerException.",
       "runtime": {
         "abis": [
           "arm64-v8a"
@@ -54,9 +54,9 @@
         "code_api_version": 1
       },
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-document-editor-1.0.3/document-editor-1.0.3.zip",
-        "size_bytes": 17766395,
-        "sha256": "26bb9a4e15b4e6244bd8e8b86141b540f32c29dacbccc3e74a483224d81863b6"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-document-editor-1.0.6/document-editor-1.0.6.zip",
+        "size_bytes": 17766927,
+        "sha256": "69fc273d610d2a208fa8bc83ef3dcd16004bcd7867a256736ccdec10873d97d4"
       }
     },
     {
@@ -96,6 +96,18 @@
       }
     },
     {
+      "id": "ml-translate",
+      "kind": "translation",
+      "version": "1.0.22",
+      "name": "Smart Translate",
+      "description": "Detects language, extracts Persian and English text from images offline, and translates on-device with managed offline language models.",
+      "language": "und",
+      "min_link_version": "2.21.0",
+      "package_type": "native_runtime",
+      "license": {
+        "name": "Apache-2.0",
+        "attribution": "Google ML Kit Translation and Language Identification APIs; Tesseract4Android OCR"
+      },
       "dependencies": [
         {
           "id": "asr.koochik-rnnt.fa",
@@ -108,37 +120,29 @@
           "version": "1.0.1"
         }
       ],
-      "description": "Detects language, reads English text from images with on-demand ML Kit OCR, and translates on-device with managed offline language models.",
-      "id": "ml-translate",
-      "kind": "translation",
-      "language": "und",
-      "license": {
-        "attribution": "Google ML Kit Translation, Language Identification, and Text Recognition APIs",
-        "name": "Apache-2.0"
-      },
-      "min_link_version": "2.21.0",
-      "name": "Smart Translate",
-      "package_type": "native_runtime",
-      "release_notes": "Fixes plugin-local ML Kit vision runtime packaging for the Text Recognition Detector API. The OCR model is delivered on demand by Google Play services and is not packaged in the Link APK. Existing bundled Language ID and user-managed translation models are unchanged.",
+      "release_notes": "Replaces Latin-only image OCR with the same offline Tesseract 4.9.0 Persian+English engine and fas/eng models used by Document Editor. OCR runs inside the optional Smart Translate plugin; Link APK size is unchanged. ML Kit translation and bundled Language ID remain unchanged.",
       "runtime": {
         "abis": [
           "arm64-v8a"
         ],
-        "code_api_version": 1,
+        "load_order": [
+          "lib/arm64-v8a/libjpeg.so",
+          "lib/arm64-v8a/liblanguage_id_l2c_jni.so",
+          "lib/arm64-v8a/libleptonica.so",
+          "lib/arm64-v8a/libpngx.so",
+          "lib/arm64-v8a/libtesseract.so",
+          "lib/arm64-v8a/libtranslate_jni.so"
+        ],
         "code_files": [
           "code/classes.dex"
         ],
         "entry_class": "eu.siacs.link.plugins.translate.MlKitTranslatePlugin",
-        "load_order": [
-          "lib/arm64-v8a/liblanguage_id_l2c_jni.so",
-          "lib/arm64-v8a/libtranslate_jni.so"
-        ]
+        "code_api_version": 1
       },
-      "version": "1.0.21",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-ml-translate-1.0.21/ml-translate-1.0.21.zip",
-        "size_bytes": 8799065,
-        "sha256": "d6640d02639838561c596ecb3d0a6b7d13e1090eb9ec47b7140bec31536197b8"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-ml-translate-1.0.22/ml-translate-1.0.22.zip",
+        "size_bytes": 14158142,
+        "sha256": "583b926573145bdbfa85d6c65f180c782e654e503f6ef77627fd6b76c5ec7739"
       }
     },
     {
