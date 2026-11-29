@@ -1,6 +1,6 @@
 # Document Editor runtime
 
-One optional Link capability, delivered as one signed ARM64 runtime package (current source version: 1.0.2).
+One optional Link capability, delivered as one signed ARM64 runtime package (current source version: 1.0.6).
 
 ## Included tools
 
