@@ -1,6 +1,15 @@
 name: Package and publish universal Link plugins
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'tools/mlkit-androidx-parent-api-baseline.json'
+      - 'tools/audit_dex_androidx_parent_api.py'
+      - 'tools/build_mlkit_translate_runtime.sh'
+      - 'plugins/translation/ml-translate/**'
+      - '.github/workflows/package-universal-plugins.yml'
   workflow_dispatch:
 
 permissions:
