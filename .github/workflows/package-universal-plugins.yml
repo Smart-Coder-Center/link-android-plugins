@@ -238,6 +238,17 @@ jobs:
                   raise SystemExit(f"Unsupported source type {source_type}: {manifest_path}")
           PY
 
+      - name: Preserve ML Kit AndroidX audit diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlkit-androidx-audit-diagnostics-${{ github.run_number }}
+          path: |
+            plugins/translation/ml-translate/provenance/androidx-parent-api-audit.json
+            plugins/translation/ml-translate/provenance/androidx-parent-api-keep-rules.pro
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Build and validate universal plugin archives
         id: packages
         env:
