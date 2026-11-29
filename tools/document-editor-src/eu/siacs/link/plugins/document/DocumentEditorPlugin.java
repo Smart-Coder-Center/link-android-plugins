@@ -128,20 +128,23 @@ public final class DocumentEditorPlugin implements AutoCloseable {
             fail(callback, "The scanner needs an active Link screen.");
             return;
         }
+        if (activity.isFinishing() || (Build.VERSION.SDK_INT >= 17 && activity.isDestroyed())) {
+            fail(callback, "The Link screen is no longer active. Reopen Document Scanner and try again.");
+            return;
+        }
         synchronized (this) {
             if (closed) {
                 fail(callback, "Document Editor is closed.");
+                return;
+            }
+            if (pendingDocumentCallback != null) {
+                fail(callback, "A document scan is already in progress.");
                 return;
             }
             pendingDocumentCallback = callback;
         }
         try {
             initializeMlKitContext();
-        } catch (Throwable error) {
-            completeDocumentFailure(safeMessage(error));
-            return;
-        }
-        try {
             GmsDocumentScannerOptions options = new GmsDocumentScannerOptions.Builder()
                     .setGalleryImportAllowed(true)
                     .setPageLimit(30)
@@ -150,16 +153,31 @@ public final class DocumentEditorPlugin implements AutoCloseable {
                     .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
                     .build();
             GmsDocumentScanner scanner = GmsDocumentScanning.getClient(options);
-            scanner.getStartScanIntent(activity)
-                    .addOnSuccessListener(sender -> {
-                        try {
-                            activity.startIntentSenderForResult(sender, REQUEST_DOCUMENT_SCAN,
-                                    null, 0, 0, 0);
-                        } catch (Exception error) {
-                            completeDocumentFailure(safeMessage(error));
-                        }
-                    })
-                    .addOnFailureListener(error -> completeDocumentFailure(safeMessage(error)));
+            if (scanner == null) {
+                throw new IllegalStateException("Google document scanner is unavailable. Update Google Play services.");
+            }
+            com.google.android.gms.tasks.Task<android.content.IntentSender> launchTask =
+                    scanner.getStartScanIntent(activity);
+            if (launchTask == null) {
+                throw new IllegalStateException("Google document scanner did not create a launch request.");
+            }
+            launchTask.addOnSuccessListener(sender -> {
+                if (sender == null) {
+                    completeDocumentFailure("Google document scanner returned an empty launch request.");
+                    return;
+                }
+                if (activity.isFinishing()
+                        || (Build.VERSION.SDK_INT >= 17 && activity.isDestroyed())) {
+                    completeDocumentFailure("The Link screen closed before the scanner could open.");
+                    return;
+                }
+                try {
+                    activity.startIntentSenderForResult(sender, REQUEST_DOCUMENT_SCAN,
+                            null, 0, 0, 0);
+                } catch (Throwable error) {
+                    completeDocumentFailure(safeMessage(error));
+                }
+            }).addOnFailureListener(error -> completeDocumentFailure(safeMessage(error)));
         } catch (Throwable error) {
             completeDocumentFailure(safeMessage(error));
         }
@@ -190,13 +208,19 @@ public final class DocumentEditorPlugin implements AutoCloseable {
                 int savedPages = 0;
                 if (result.getPages() != null) {
                     for (GmsDocumentScanningResult.Page page : result.getPages()) {
+                        if (page == null) continue;
                         Uri image = page.getImageUri();
-                        if (image != null) saveImageToGallery(image, ++savedPages);
+                        if (image != null) {
+                            saveImageToGallery(image, savedPages + 1);
+                            savedPages++;
+                        }
                     }
                 }
                 boolean pdfSaved = false;
-                if (result.getPdf() != null && result.getPdf().getUri() != null) {
-                    savePdfToDownloads(result.getPdf().getUri());
+                GmsDocumentScanningResult.Pdf pdfResult = result.getPdf();
+                Uri pdfUri = pdfResult == null ? null : pdfResult.getUri();
+                if (pdfUri != null) {
+                    savePdfToDownloads(pdfUri);
                     pdfSaved = true;
                 }
                 if (savedPages == 0 && !pdfSaved) {
@@ -606,7 +630,9 @@ public final class DocumentEditorPlugin implements AutoCloseable {
             callback = pendingDocumentCallback;
             pendingDocumentCallback = null;
         }
-        fail(callback, message);
+        if (callback == null) return;
+        fail(callback, message == null || message.trim().isEmpty()
+                ? "Document scanning failed without an error description." : message);
     }
 
     private static void success(Callback callback, String value) {
