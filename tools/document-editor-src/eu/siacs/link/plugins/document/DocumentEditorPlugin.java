@@ -217,8 +217,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
                     }
                 }
                 boolean pdfSaved = false;
-                GmsDocumentScanningResult.Pdf pdfResult = result.getPdf();
-                Uri pdfUri = pdfResult == null ? null : pdfResult.getUri();
+                Uri pdfUri = result.getPdf() == null ? null : result.getPdf().getUri();
                 if (pdfUri != null) {
                     savePdfToDownloads(pdfUri);
                     pdfSaved = true;
