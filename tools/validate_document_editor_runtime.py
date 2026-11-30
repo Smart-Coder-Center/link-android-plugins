@@ -60,7 +60,11 @@ for symbol in (
     "recognizeText", "startDocumentScan", "startCodeScan",
     "exportPdf", "exportDocx", "handleActivityResult",
     "initializeMlKitContext",
-    "com/google/mlkit/common/MlKit",
+    "com/google/mlkit/common/sdkinternal/MlKitContext",
+    "com/google/mlkit/common/internal/CommonComponentRegistrar",
+    "com/google/firebase/components/ComponentRegistrar",
+    "com/google/android/gms/common/internal/Preconditions",
+    "verifyScannerClasses",
     "initialize",
 ):
     if symbol.encode("utf-8") not in dex_payload:
