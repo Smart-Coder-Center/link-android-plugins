@@ -1,0 +1,1651 @@
+{
+  "schema_version": 1,
+  "game_id": "block-puzzle",
+  "display_name": "Link Block Puzzle",
+  "locale": "en",
+  "board_size": 8,
+  "tray_size": 3,
+  "mechanics": {
+    "placement": "tap-piece-then-tap-board",
+    "clear": "complete-row-or-column",
+    "simultaneous_clear": true,
+    "allow_rotation": false
+  },
+  "scoring": {
+    "placed_cell": 10,
+    "line_base": 90,
+    "multiple_line_bonus": 65,
+    "combo_step": 30
+  },
+  "progression": {
+    "levels": 100,
+    "unlock_rule": "complete-current-level",
+    "star_rule": "score-thresholds",
+    "persist_locally": true
+  },
+  "daily_missions": [
+    {
+      "id": "daily.lines",
+      "type": "clear_lines",
+      "target": 5,
+      "reward_coins": 25,
+      "reward_xp": 40
+    },
+    {
+      "id": "daily.score",
+      "type": "score_points",
+      "target": 1200,
+      "reward_coins": 30,
+      "reward_xp": 50
+    },
+    {
+      "id": "daily.combo",
+      "type": "reach_combo",
+      "target": 2,
+      "reward_coins": 35,
+      "reward_xp": 60
+    }
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "target_score": 150,
+      "target_lines": 2,
+      "max_moves": 20,
+      "challenge": "learn",
+      "stars": {
+        "one": 150,
+        "two": 203,
+        "three": 263
+      },
+      "rewards": {
+        "coins": 13,
+        "xp": 43
+      }
+    },
+    {
+      "level": 2,
+      "target_score": 208,
+      "target_lines": 2,
+      "max_moves": 20,
+      "challenge": "learn",
+      "stars": {
+        "one": 208,
+        "two": 281,
+        "three": 364
+      },
+      "rewards": {
+        "coins": 15,
+        "xp": 51
+      }
+    },
+    {
+      "level": 3,
+      "target_score": 266,
+      "target_lines": 2,
+      "max_moves": 20,
+      "challenge": "learn",
+      "stars": {
+        "one": 266,
+        "two": 360,
+        "three": 466
+      },
+      "rewards": {
+        "coins": 16,
+        "xp": 59
+      }
+    },
+    {
+      "level": 4,
+      "target_score": 324,
+      "target_lines": 2,
+      "max_moves": 20,
+      "challenge": "learn",
+      "stars": {
+        "one": 324,
+        "two": 438,
+        "three": 567
+      },
+      "rewards": {
+        "coins": 18,
+        "xp": 67
+      }
+    },
+    {
+      "level": 5,
+      "target_score": 382,
+      "target_lines": 2,
+      "max_moves": 20,
+      "challenge": "learn",
+      "stars": {
+        "one": 382,
+        "two": 516,
+        "three": 669
+      },
+      "rewards": {
+        "coins": 19,
+        "xp": 75
+      }
+    },
+    {
+      "level": 6,
+      "target_score": 440,
+      "target_lines": 3,
+      "max_moves": 20,
+      "challenge": "learn",
+      "stars": {
+        "one": 440,
+        "two": 594,
+        "three": 770
+      },
+      "rewards": {
+        "coins": 21,
+        "xp": 83
+      }
+    },
+    {
+      "level": 7,
+      "target_score": 498,
+      "target_lines": 3,
+      "max_moves": 21,
+      "challenge": "learn",
+      "stars": {
+        "one": 498,
+        "two": 673,
+        "three": 872
+      },
+      "rewards": {
+        "coins": 22,
+        "xp": 91
+      }
+    },
+    {
+      "level": 8,
+      "target_score": 556,
+      "target_lines": 3,
+      "max_moves": 21,
+      "challenge": "learn",
+      "stars": {
+        "one": 556,
+        "two": 751,
+        "three": 973
+      },
+      "rewards": {
+        "coins": 24,
+        "xp": 99
+      }
+    },
+    {
+      "level": 9,
+      "target_score": 614,
+      "target_lines": 3,
+      "max_moves": 21,
+      "challenge": "learn",
+      "stars": {
+        "one": 614,
+        "two": 829,
+        "three": 1075
+      },
+      "rewards": {
+        "coins": 25,
+        "xp": 107
+      }
+    },
+    {
+      "level": 10,
+      "target_score": 672,
+      "target_lines": 3,
+      "max_moves": 21,
+      "challenge": "learn",
+      "stars": {
+        "one": 672,
+        "two": 908,
+        "three": 1176
+      },
+      "rewards": {
+        "coins": 27,
+        "xp": 115
+      }
+    },
+    {
+      "level": 11,
+      "target_score": 730,
+      "target_lines": 4,
+      "max_moves": 21,
+      "challenge": "score",
+      "stars": {
+        "one": 730,
+        "two": 986,
+        "three": 1278
+      },
+      "rewards": {
+        "coins": 28,
+        "xp": 123
+      }
+    },
+    {
+      "level": 12,
+      "target_score": 788,
+      "target_lines": 4,
+      "max_moves": 21,
+      "challenge": "score",
+      "stars": {
+        "one": 788,
+        "two": 1064,
+        "three": 1379
+      },
+      "rewards": {
+        "coins": 30,
+        "xp": 131
+      }
+    },
+    {
+      "level": 13,
+      "target_score": 846,
+      "target_lines": 4,
+      "max_moves": 22,
+      "challenge": "score",
+      "stars": {
+        "one": 846,
+        "two": 1143,
+        "three": 1481
+      },
+      "rewards": {
+        "coins": 31,
+        "xp": 139
+      }
+    },
+    {
+      "level": 14,
+      "target_score": 904,
+      "target_lines": 4,
+      "max_moves": 22,
+      "challenge": "score",
+      "stars": {
+        "one": 904,
+        "two": 1221,
+        "three": 1582
+      },
+      "rewards": {
+        "coins": 33,
+        "xp": 147
+      }
+    },
+    {
+      "level": 15,
+      "target_score": 962,
+      "target_lines": 4,
+      "max_moves": 22,
+      "challenge": "score",
+      "stars": {
+        "one": 962,
+        "two": 1299,
+        "three": 1684
+      },
+      "rewards": {
+        "coins": 34,
+        "xp": 155
+      }
+    },
+    {
+      "level": 16,
+      "target_score": 1020,
+      "target_lines": 5,
+      "max_moves": 22,
+      "challenge": "score",
+      "stars": {
+        "one": 1020,
+        "two": 1377,
+        "three": 1785
+      },
+      "rewards": {
+        "coins": 36,
+        "xp": 163
+      }
+    },
+    {
+      "level": 17,
+      "target_score": 1078,
+      "target_lines": 5,
+      "max_moves": 22,
+      "challenge": "score",
+      "stars": {
+        "one": 1078,
+        "two": 1456,
+        "three": 1887
+      },
+      "rewards": {
+        "coins": 37,
+        "xp": 171
+      }
+    },
+    {
+      "level": 18,
+      "target_score": 1136,
+      "target_lines": 5,
+      "max_moves": 22,
+      "challenge": "score",
+      "stars": {
+        "one": 1136,
+        "two": 1534,
+        "three": 1988
+      },
+      "rewards": {
+        "coins": 39,
+        "xp": 179
+      }
+    },
+    {
+      "level": 19,
+      "target_score": 1194,
+      "target_lines": 5,
+      "max_moves": 23,
+      "challenge": "score",
+      "stars": {
+        "one": 1194,
+        "two": 1612,
+        "three": 2090
+      },
+      "rewards": {
+        "coins": 40,
+        "xp": 187
+      }
+    },
+    {
+      "level": 20,
+      "target_score": 1252,
+      "target_lines": 5,
+      "max_moves": 23,
+      "challenge": "score",
+      "stars": {
+        "one": 1252,
+        "two": 1691,
+        "three": 2191
+      },
+      "rewards": {
+        "coins": 42,
+        "xp": 195
+      }
+    },
+    {
+      "level": 21,
+      "target_score": 1310,
+      "target_lines": 6,
+      "max_moves": 23,
+      "challenge": "score",
+      "stars": {
+        "one": 1310,
+        "two": 1769,
+        "three": 2293
+      },
+      "rewards": {
+        "coins": 43,
+        "xp": 203
+      }
+    },
+    {
+      "level": 22,
+      "target_score": 1368,
+      "target_lines": 6,
+      "max_moves": 23,
+      "challenge": "score",
+      "stars": {
+        "one": 1368,
+        "two": 1847,
+        "three": 2394
+      },
+      "rewards": {
+        "coins": 45,
+        "xp": 211
+      }
+    },
+    {
+      "level": 23,
+      "target_score": 1426,
+      "target_lines": 6,
+      "max_moves": 23,
+      "challenge": "score",
+      "stars": {
+        "one": 1426,
+        "two": 1926,
+        "three": 2496
+      },
+      "rewards": {
+        "coins": 46,
+        "xp": 219
+      }
+    },
+    {
+      "level": 24,
+      "target_score": 1484,
+      "target_lines": 6,
+      "max_moves": 23,
+      "challenge": "score",
+      "stars": {
+        "one": 1484,
+        "two": 2004,
+        "three": 2597
+      },
+      "rewards": {
+        "coins": 48,
+        "xp": 227
+      }
+    },
+    {
+      "level": 25,
+      "target_score": 1542,
+      "target_lines": 6,
+      "max_moves": 24,
+      "challenge": "score",
+      "stars": {
+        "one": 1542,
+        "two": 2082,
+        "three": 2699
+      },
+      "rewards": {
+        "coins": 49,
+        "xp": 235
+      }
+    },
+    {
+      "level": 26,
+      "target_score": 1600,
+      "target_lines": 7,
+      "max_moves": 24,
+      "challenge": "lines",
+      "stars": {
+        "one": 1600,
+        "two": 2160,
+        "three": 2800
+      },
+      "rewards": {
+        "coins": 51,
+        "xp": 243
+      }
+    },
+    {
+      "level": 27,
+      "target_score": 1658,
+      "target_lines": 7,
+      "max_moves": 24,
+      "challenge": "lines",
+      "stars": {
+        "one": 1658,
+        "two": 2239,
+        "three": 2902
+      },
+      "rewards": {
+        "coins": 52,
+        "xp": 251
+      }
+    },
+    {
+      "level": 28,
+      "target_score": 1716,
+      "target_lines": 7,
+      "max_moves": 24,
+      "challenge": "lines",
+      "stars": {
+        "one": 1716,
+        "two": 2317,
+        "three": 3003
+      },
+      "rewards": {
+        "coins": 54,
+        "xp": 259
+      }
+    },
+    {
+      "level": 29,
+      "target_score": 1774,
+      "target_lines": 7,
+      "max_moves": 24,
+      "challenge": "lines",
+      "stars": {
+        "one": 1774,
+        "two": 2395,
+        "three": 3105
+      },
+      "rewards": {
+        "coins": 55,
+        "xp": 267
+      }
+    },
+    {
+      "level": 30,
+      "target_score": 1832,
+      "target_lines": 7,
+      "max_moves": 24,
+      "challenge": "lines",
+      "stars": {
+        "one": 1832,
+        "two": 2474,
+        "three": 3206
+      },
+      "rewards": {
+        "coins": 57,
+        "xp": 275
+      }
+    },
+    {
+      "level": 31,
+      "target_score": 1890,
+      "target_lines": 8,
+      "max_moves": 25,
+      "challenge": "lines",
+      "stars": {
+        "one": 1890,
+        "two": 2552,
+        "three": 3308
+      },
+      "rewards": {
+        "coins": 58,
+        "xp": 283
+      }
+    },
+    {
+      "level": 32,
+      "target_score": 1948,
+      "target_lines": 8,
+      "max_moves": 25,
+      "challenge": "lines",
+      "stars": {
+        "one": 1948,
+        "two": 2630,
+        "three": 3409
+      },
+      "rewards": {
+        "coins": 60,
+        "xp": 291
+      }
+    },
+    {
+      "level": 33,
+      "target_score": 2006,
+      "target_lines": 8,
+      "max_moves": 25,
+      "challenge": "lines",
+      "stars": {
+        "one": 2006,
+        "two": 2709,
+        "three": 3511
+      },
+      "rewards": {
+        "coins": 61,
+        "xp": 299
+      }
+    },
+    {
+      "level": 34,
+      "target_score": 2064,
+      "target_lines": 8,
+      "max_moves": 25,
+      "challenge": "lines",
+      "stars": {
+        "one": 2064,
+        "two": 2787,
+        "three": 3612
+      },
+      "rewards": {
+        "coins": 63,
+        "xp": 307
+      }
+    },
+    {
+      "level": 35,
+      "target_score": 2122,
+      "target_lines": 8,
+      "max_moves": 25,
+      "challenge": "lines",
+      "stars": {
+        "one": 2122,
+        "two": 2865,
+        "three": 3714
+      },
+      "rewards": {
+        "coins": 64,
+        "xp": 315
+      }
+    },
+    {
+      "level": 36,
+      "target_score": 2180,
+      "target_lines": 9,
+      "max_moves": 25,
+      "challenge": "lines",
+      "stars": {
+        "one": 2180,
+        "two": 2943,
+        "three": 3815
+      },
+      "rewards": {
+        "coins": 66,
+        "xp": 323
+      }
+    },
+    {
+      "level": 37,
+      "target_score": 2238,
+      "target_lines": 9,
+      "max_moves": 26,
+      "challenge": "lines",
+      "stars": {
+        "one": 2238,
+        "two": 3022,
+        "three": 3917
+      },
+      "rewards": {
+        "coins": 67,
+        "xp": 331
+      }
+    },
+    {
+      "level": 38,
+      "target_score": 2296,
+      "target_lines": 9,
+      "max_moves": 26,
+      "challenge": "lines",
+      "stars": {
+        "one": 2296,
+        "two": 3100,
+        "three": 4018
+      },
+      "rewards": {
+        "coins": 69,
+        "xp": 339
+      }
+    },
+    {
+      "level": 39,
+      "target_score": 2354,
+      "target_lines": 9,
+      "max_moves": 26,
+      "challenge": "lines",
+      "stars": {
+        "one": 2354,
+        "two": 3178,
+        "three": 4120
+      },
+      "rewards": {
+        "coins": 70,
+        "xp": 347
+      }
+    },
+    {
+      "level": 40,
+      "target_score": 2412,
+      "target_lines": 9,
+      "max_moves": 26,
+      "challenge": "lines",
+      "stars": {
+        "one": 2412,
+        "two": 3257,
+        "three": 4221
+      },
+      "rewards": {
+        "coins": 72,
+        "xp": 355
+      }
+    },
+    {
+      "level": 41,
+      "target_score": 2470,
+      "target_lines": 10,
+      "max_moves": 26,
+      "challenge": "lines",
+      "stars": {
+        "one": 2470,
+        "two": 3335,
+        "three": 4323
+      },
+      "rewards": {
+        "coins": 73,
+        "xp": 363
+      }
+    },
+    {
+      "level": 42,
+      "target_score": 2528,
+      "target_lines": 10,
+      "max_moves": 26,
+      "challenge": "lines",
+      "stars": {
+        "one": 2528,
+        "two": 3413,
+        "three": 4424
+      },
+      "rewards": {
+        "coins": 75,
+        "xp": 371
+      }
+    },
+    {
+      "level": 43,
+      "target_score": 2586,
+      "target_lines": 10,
+      "max_moves": 27,
+      "challenge": "lines",
+      "stars": {
+        "one": 2586,
+        "two": 3492,
+        "three": 4526
+      },
+      "rewards": {
+        "coins": 76,
+        "xp": 379
+      }
+    },
+    {
+      "level": 44,
+      "target_score": 2644,
+      "target_lines": 10,
+      "max_moves": 27,
+      "challenge": "lines",
+      "stars": {
+        "one": 2644,
+        "two": 3570,
+        "three": 4627
+      },
+      "rewards": {
+        "coins": 78,
+        "xp": 387
+      }
+    },
+    {
+      "level": 45,
+      "target_score": 2702,
+      "target_lines": 10,
+      "max_moves": 27,
+      "challenge": "lines",
+      "stars": {
+        "one": 2702,
+        "two": 3648,
+        "three": 4729
+      },
+      "rewards": {
+        "coins": 79,
+        "xp": 395
+      }
+    },
+    {
+      "level": 46,
+      "target_score": 2760,
+      "target_lines": 11,
+      "max_moves": 27,
+      "challenge": "lines",
+      "stars": {
+        "one": 2760,
+        "two": 3727,
+        "three": 4830
+      },
+      "rewards": {
+        "coins": 81,
+        "xp": 403
+      }
+    },
+    {
+      "level": 47,
+      "target_score": 2818,
+      "target_lines": 11,
+      "max_moves": 27,
+      "challenge": "lines",
+      "stars": {
+        "one": 2818,
+        "two": 3805,
+        "three": 4932
+      },
+      "rewards": {
+        "coins": 82,
+        "xp": 411
+      }
+    },
+    {
+      "level": 48,
+      "target_score": 2876,
+      "target_lines": 11,
+      "max_moves": 27,
+      "challenge": "lines",
+      "stars": {
+        "one": 2876,
+        "two": 3883,
+        "three": 5033
+      },
+      "rewards": {
+        "coins": 84,
+        "xp": 419
+      }
+    },
+    {
+      "level": 49,
+      "target_score": 2934,
+      "target_lines": 11,
+      "max_moves": 28,
+      "challenge": "lines",
+      "stars": {
+        "one": 2934,
+        "two": 3961,
+        "three": 5135
+      },
+      "rewards": {
+        "coins": 85,
+        "xp": 427
+      }
+    },
+    {
+      "level": 50,
+      "target_score": 2992,
+      "target_lines": 11,
+      "max_moves": 28,
+      "challenge": "lines",
+      "stars": {
+        "one": 2992,
+        "two": 4040,
+        "three": 5236
+      },
+      "rewards": {
+        "coins": 87,
+        "xp": 435
+      }
+    },
+    {
+      "level": 51,
+      "target_score": 3050,
+      "target_lines": 12,
+      "max_moves": 28,
+      "challenge": "combo",
+      "stars": {
+        "one": 3050,
+        "two": 4118,
+        "three": 5338
+      },
+      "rewards": {
+        "coins": 88,
+        "xp": 443
+      }
+    },
+    {
+      "level": 52,
+      "target_score": 3108,
+      "target_lines": 12,
+      "max_moves": 28,
+      "challenge": "combo",
+      "stars": {
+        "one": 3108,
+        "two": 4196,
+        "three": 5439
+      },
+      "rewards": {
+        "coins": 90,
+        "xp": 451
+      }
+    },
+    {
+      "level": 53,
+      "target_score": 3166,
+      "target_lines": 12,
+      "max_moves": 28,
+      "challenge": "combo",
+      "stars": {
+        "one": 3166,
+        "two": 4275,
+        "three": 5541
+      },
+      "rewards": {
+        "coins": 91,
+        "xp": 459
+      }
+    },
+    {
+      "level": 54,
+      "target_score": 3224,
+      "target_lines": 12,
+      "max_moves": 28,
+      "challenge": "combo",
+      "stars": {
+        "one": 3224,
+        "two": 4353,
+        "three": 5642
+      },
+      "rewards": {
+        "coins": 93,
+        "xp": 467
+      }
+    },
+    {
+      "level": 55,
+      "target_score": 3282,
+      "target_lines": 12,
+      "max_moves": 29,
+      "challenge": "combo",
+      "stars": {
+        "one": 3282,
+        "two": 4431,
+        "three": 5744
+      },
+      "rewards": {
+        "coins": 94,
+        "xp": 475
+      }
+    },
+    {
+      "level": 56,
+      "target_score": 3340,
+      "target_lines": 13,
+      "max_moves": 29,
+      "challenge": "combo",
+      "stars": {
+        "one": 3340,
+        "two": 4509,
+        "three": 5845
+      },
+      "rewards": {
+        "coins": 96,
+        "xp": 483
+      }
+    },
+    {
+      "level": 57,
+      "target_score": 3398,
+      "target_lines": 13,
+      "max_moves": 29,
+      "challenge": "combo",
+      "stars": {
+        "one": 3398,
+        "two": 4588,
+        "three": 5947
+      },
+      "rewards": {
+        "coins": 97,
+        "xp": 491
+      }
+    },
+    {
+      "level": 58,
+      "target_score": 3456,
+      "target_lines": 13,
+      "max_moves": 29,
+      "challenge": "combo",
+      "stars": {
+        "one": 3456,
+        "two": 4666,
+        "three": 6048
+      },
+      "rewards": {
+        "coins": 99,
+        "xp": 499
+      }
+    },
+    {
+      "level": 59,
+      "target_score": 3514,
+      "target_lines": 13,
+      "max_moves": 29,
+      "challenge": "combo",
+      "stars": {
+        "one": 3514,
+        "two": 4744,
+        "three": 6150
+      },
+      "rewards": {
+        "coins": 100,
+        "xp": 507
+      }
+    },
+    {
+      "level": 60,
+      "target_score": 3572,
+      "target_lines": 13,
+      "max_moves": 29,
+      "challenge": "combo",
+      "stars": {
+        "one": 3572,
+        "two": 4823,
+        "three": 6251
+      },
+      "rewards": {
+        "coins": 102,
+        "xp": 515
+      }
+    },
+    {
+      "level": 61,
+      "target_score": 3630,
+      "target_lines": 14,
+      "max_moves": 30,
+      "challenge": "combo",
+      "stars": {
+        "one": 3630,
+        "two": 4901,
+        "three": 6353
+      },
+      "rewards": {
+        "coins": 103,
+        "xp": 523
+      }
+    },
+    {
+      "level": 62,
+      "target_score": 3688,
+      "target_lines": 14,
+      "max_moves": 30,
+      "challenge": "combo",
+      "stars": {
+        "one": 3688,
+        "two": 4979,
+        "three": 6454
+      },
+      "rewards": {
+        "coins": 105,
+        "xp": 531
+      }
+    },
+    {
+      "level": 63,
+      "target_score": 3746,
+      "target_lines": 14,
+      "max_moves": 30,
+      "challenge": "combo",
+      "stars": {
+        "one": 3746,
+        "two": 5058,
+        "three": 6556
+      },
+      "rewards": {
+        "coins": 106,
+        "xp": 539
+      }
+    },
+    {
+      "level": 64,
+      "target_score": 3804,
+      "target_lines": 14,
+      "max_moves": 30,
+      "challenge": "combo",
+      "stars": {
+        "one": 3804,
+        "two": 5136,
+        "three": 6657
+      },
+      "rewards": {
+        "coins": 108,
+        "xp": 547
+      }
+    },
+    {
+      "level": 65,
+      "target_score": 3862,
+      "target_lines": 14,
+      "max_moves": 30,
+      "challenge": "combo",
+      "stars": {
+        "one": 3862,
+        "two": 5214,
+        "three": 6759
+      },
+      "rewards": {
+        "coins": 109,
+        "xp": 555
+      }
+    },
+    {
+      "level": 66,
+      "target_score": 3920,
+      "target_lines": 15,
+      "max_moves": 30,
+      "challenge": "combo",
+      "stars": {
+        "one": 3920,
+        "two": 5292,
+        "three": 6860
+      },
+      "rewards": {
+        "coins": 111,
+        "xp": 563
+      }
+    },
+    {
+      "level": 67,
+      "target_score": 3978,
+      "target_lines": 15,
+      "max_moves": 31,
+      "challenge": "combo",
+      "stars": {
+        "one": 3978,
+        "two": 5371,
+        "three": 6962
+      },
+      "rewards": {
+        "coins": 112,
+        "xp": 571
+      }
+    },
+    {
+      "level": 68,
+      "target_score": 4036,
+      "target_lines": 15,
+      "max_moves": 31,
+      "challenge": "combo",
+      "stars": {
+        "one": 4036,
+        "two": 5449,
+        "three": 7063
+      },
+      "rewards": {
+        "coins": 114,
+        "xp": 579
+      }
+    },
+    {
+      "level": 69,
+      "target_score": 4094,
+      "target_lines": 15,
+      "max_moves": 31,
+      "challenge": "combo",
+      "stars": {
+        "one": 4094,
+        "two": 5527,
+        "three": 7165
+      },
+      "rewards": {
+        "coins": 115,
+        "xp": 587
+      }
+    },
+    {
+      "level": 70,
+      "target_score": 4152,
+      "target_lines": 15,
+      "max_moves": 31,
+      "challenge": "combo",
+      "stars": {
+        "one": 4152,
+        "two": 5606,
+        "three": 7266
+      },
+      "rewards": {
+        "coins": 117,
+        "xp": 595
+      }
+    },
+    {
+      "level": 71,
+      "target_score": 4210,
+      "target_lines": 16,
+      "max_moves": 31,
+      "challenge": "combo",
+      "stars": {
+        "one": 4210,
+        "two": 5684,
+        "three": 7368
+      },
+      "rewards": {
+        "coins": 118,
+        "xp": 603
+      }
+    },
+    {
+      "level": 72,
+      "target_score": 4268,
+      "target_lines": 16,
+      "max_moves": 31,
+      "challenge": "combo",
+      "stars": {
+        "one": 4268,
+        "two": 5762,
+        "three": 7469
+      },
+      "rewards": {
+        "coins": 120,
+        "xp": 611
+      }
+    },
+    {
+      "level": 73,
+      "target_score": 4326,
+      "target_lines": 16,
+      "max_moves": 32,
+      "challenge": "combo",
+      "stars": {
+        "one": 4326,
+        "two": 5841,
+        "three": 7571
+      },
+      "rewards": {
+        "coins": 121,
+        "xp": 619
+      }
+    },
+    {
+      "level": 74,
+      "target_score": 4384,
+      "target_lines": 16,
+      "max_moves": 32,
+      "challenge": "combo",
+      "stars": {
+        "one": 4384,
+        "two": 5919,
+        "three": 7672
+      },
+      "rewards": {
+        "coins": 123,
+        "xp": 627
+      }
+    },
+    {
+      "level": 75,
+      "target_score": 4442,
+      "target_lines": 16,
+      "max_moves": 32,
+      "challenge": "combo",
+      "stars": {
+        "one": 4442,
+        "two": 5997,
+        "three": 7774
+      },
+      "rewards": {
+        "coins": 124,
+        "xp": 635
+      }
+    },
+    {
+      "level": 76,
+      "target_score": 4500,
+      "target_lines": 17,
+      "max_moves": 32,
+      "challenge": "master",
+      "stars": {
+        "one": 4500,
+        "two": 6075,
+        "three": 7875
+      },
+      "rewards": {
+        "coins": 126,
+        "xp": 643
+      }
+    },
+    {
+      "level": 77,
+      "target_score": 4558,
+      "target_lines": 17,
+      "max_moves": 32,
+      "challenge": "master",
+      "stars": {
+        "one": 4558,
+        "two": 6154,
+        "three": 7977
+      },
+      "rewards": {
+        "coins": 127,
+        "xp": 651
+      }
+    },
+    {
+      "level": 78,
+      "target_score": 4616,
+      "target_lines": 17,
+      "max_moves": 32,
+      "challenge": "master",
+      "stars": {
+        "one": 4616,
+        "two": 6232,
+        "three": 8078
+      },
+      "rewards": {
+        "coins": 129,
+        "xp": 659
+      }
+    },
+    {
+      "level": 79,
+      "target_score": 4674,
+      "target_lines": 17,
+      "max_moves": 33,
+      "challenge": "master",
+      "stars": {
+        "one": 4674,
+        "two": 6310,
+        "three": 8180
+      },
+      "rewards": {
+        "coins": 130,
+        "xp": 667
+      }
+    },
+    {
+      "level": 80,
+      "target_score": 4732,
+      "target_lines": 17,
+      "max_moves": 33,
+      "challenge": "master",
+      "stars": {
+        "one": 4732,
+        "two": 6389,
+        "three": 8281
+      },
+      "rewards": {
+        "coins": 132,
+        "xp": 675
+      }
+    },
+    {
+      "level": 81,
+      "target_score": 4790,
+      "target_lines": 18,
+      "max_moves": 33,
+      "challenge": "master",
+      "stars": {
+        "one": 4790,
+        "two": 6467,
+        "three": 8383
+      },
+      "rewards": {
+        "coins": 133,
+        "xp": 683
+      }
+    },
+    {
+      "level": 82,
+      "target_score": 4848,
+      "target_lines": 18,
+      "max_moves": 33,
+      "challenge": "master",
+      "stars": {
+        "one": 4848,
+        "two": 6545,
+        "three": 8484
+      },
+      "rewards": {
+        "coins": 135,
+        "xp": 691
+      }
+    },
+    {
+      "level": 83,
+      "target_score": 4906,
+      "target_lines": 18,
+      "max_moves": 33,
+      "challenge": "master",
+      "stars": {
+        "one": 4906,
+        "two": 6624,
+        "three": 8586
+      },
+      "rewards": {
+        "coins": 136,
+        "xp": 699
+      }
+    },
+    {
+      "level": 84,
+      "target_score": 4964,
+      "target_lines": 18,
+      "max_moves": 33,
+      "challenge": "master",
+      "stars": {
+        "one": 4964,
+        "two": 6702,
+        "three": 8687
+      },
+      "rewards": {
+        "coins": 138,
+        "xp": 707
+      }
+    },
+    {
+      "level": 85,
+      "target_score": 5022,
+      "target_lines": 18,
+      "max_moves": 34,
+      "challenge": "master",
+      "stars": {
+        "one": 5022,
+        "two": 6780,
+        "three": 8789
+      },
+      "rewards": {
+        "coins": 139,
+        "xp": 715
+      }
+    },
+    {
+      "level": 86,
+      "target_score": 5080,
+      "target_lines": 19,
+      "max_moves": 34,
+      "challenge": "master",
+      "stars": {
+        "one": 5080,
+        "two": 6858,
+        "three": 8890
+      },
+      "rewards": {
+        "coins": 141,
+        "xp": 723
+      }
+    },
+    {
+      "level": 87,
+      "target_score": 5138,
+      "target_lines": 19,
+      "max_moves": 34,
+      "challenge": "master",
+      "stars": {
+        "one": 5138,
+        "two": 6937,
+        "three": 8992
+      },
+      "rewards": {
+        "coins": 142,
+        "xp": 731
+      }
+    },
+    {
+      "level": 88,
+      "target_score": 5196,
+      "target_lines": 19,
+      "max_moves": 34,
+      "challenge": "master",
+      "stars": {
+        "one": 5196,
+        "two": 7015,
+        "three": 9093
+      },
+      "rewards": {
+        "coins": 144,
+        "xp": 739
+      }
+    },
+    {
+      "level": 89,
+      "target_score": 5254,
+      "target_lines": 19,
+      "max_moves": 34,
+      "challenge": "master",
+      "stars": {
+        "one": 5254,
+        "two": 7093,
+        "three": 9195
+      },
+      "rewards": {
+        "coins": 145,
+        "xp": 747
+      }
+    },
+    {
+      "level": 90,
+      "target_score": 5312,
+      "target_lines": 19,
+      "max_moves": 34,
+      "challenge": "master",
+      "stars": {
+        "one": 5312,
+        "two": 7172,
+        "three": 9296
+      },
+      "rewards": {
+        "coins": 147,
+        "xp": 755
+      }
+    },
+    {
+      "level": 91,
+      "target_score": 5370,
+      "target_lines": 20,
+      "max_moves": 35,
+      "challenge": "master",
+      "stars": {
+        "one": 5370,
+        "two": 7250,
+        "three": 9398
+      },
+      "rewards": {
+        "coins": 148,
+        "xp": 763
+      }
+    },
+    {
+      "level": 92,
+      "target_score": 5428,
+      "target_lines": 20,
+      "max_moves": 35,
+      "challenge": "master",
+      "stars": {
+        "one": 5428,
+        "two": 7328,
+        "three": 9499
+      },
+      "rewards": {
+        "coins": 150,
+        "xp": 771
+      }
+    },
+    {
+      "level": 93,
+      "target_score": 5486,
+      "target_lines": 20,
+      "max_moves": 35,
+      "challenge": "master",
+      "stars": {
+        "one": 5486,
+        "two": 7407,
+        "three": 9601
+      },
+      "rewards": {
+        "coins": 151,
+        "xp": 779
+      }
+    },
+    {
+      "level": 94,
+      "target_score": 5544,
+      "target_lines": 20,
+      "max_moves": 35,
+      "challenge": "master",
+      "stars": {
+        "one": 5544,
+        "two": 7485,
+        "three": 9702
+      },
+      "rewards": {
+        "coins": 153,
+        "xp": 787
+      }
+    },
+    {
+      "level": 95,
+      "target_score": 5602,
+      "target_lines": 20,
+      "max_moves": 35,
+      "challenge": "master",
+      "stars": {
+        "one": 5602,
+        "two": 7563,
+        "three": 9804
+      },
+      "rewards": {
+        "coins": 154,
+        "xp": 795
+      }
+    },
+    {
+      "level": 96,
+      "target_score": 5660,
+      "target_lines": 21,
+      "max_moves": 35,
+      "challenge": "master",
+      "stars": {
+        "one": 5660,
+        "two": 7642,
+        "three": 9905
+      },
+      "rewards": {
+        "coins": 156,
+        "xp": 803
+      }
+    },
+    {
+      "level": 97,
+      "target_score": 5718,
+      "target_lines": 21,
+      "max_moves": 36,
+      "challenge": "master",
+      "stars": {
+        "one": 5718,
+        "two": 7720,
+        "three": 10007
+      },
+      "rewards": {
+        "coins": 157,
+        "xp": 811
+      }
+    },
+    {
+      "level": 98,
+      "target_score": 5776,
+      "target_lines": 21,
+      "max_moves": 36,
+      "challenge": "master",
+      "stars": {
+        "one": 5776,
+        "two": 7798,
+        "three": 10108
+      },
+      "rewards": {
+        "coins": 159,
+        "xp": 819
+      }
+    },
+    {
+      "level": 99,
+      "target_score": 5834,
+      "target_lines": 21,
+      "max_moves": 36,
+      "challenge": "master",
+      "stars": {
+        "one": 5834,
+        "two": 7876,
+        "three": 10210
+      },
+      "rewards": {
+        "coins": 160,
+        "xp": 827
+      }
+    },
+    {
+      "level": 100,
+      "target_score": 5892,
+      "target_lines": 21,
+      "max_moves": 36,
+      "challenge": "master",
+      "stars": {
+        "one": 5892,
+        "two": 7955,
+        "three": 10311
+      },
+      "rewards": {
+        "coins": 162,
+        "xp": 835
+      }
+    }
+  ]
+}
