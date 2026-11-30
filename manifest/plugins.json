@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 41,
+  "catalog_version": 42,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -25,7 +25,7 @@
     {
       "id": "document-editor",
       "kind": "document",
-      "version": "1.0.9",
+      "version": "1.0.10",
       "name": "Document Editor",
       "description": "Persian and English image-to-text OCR, automatic document scanning, PDF and editable Word export, and QR/barcode reading in one optional capability.",
       "language": "und",
@@ -36,7 +36,7 @@
         "url": "https://www.apache.org/licenses/LICENSE-2.0",
         "attribution": "Tesseract OCR 5.5.1, Tesseract4Android 4.9.0, tessdata_fast Persian/English models, Google ML Kit Document Scanner and Google Code Scanner. Leptonica retains its BSD-2-Clause notice."
       },
-      "release_notes": "Temporarily route full Document Editor exception reports through Link's existing user-consented crash-report flow.",
+      "release_notes": "Route Google Document Scanner launch and result handling through Link's Activity Result API to avoid the legacy IntentSender activity-result path.",
       "runtime": {
         "abis": [
           "arm64-v8a"
@@ -54,9 +54,9 @@
         "code_api_version": 1
       },
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-document-editor-1.0.9/document-editor-1.0.9.zip",
-        "size_bytes": 17768140,
-        "sha256": "35432e124d4bdf4fe34c71bbcb9e942fb63b5f12090481bfeb3b869c1fe541da"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-document-editor-1.0.10/document-editor-1.0.10.zip",
+        "size_bytes": 17768253,
+        "sha256": "a3fb4ae1044a2b649223565c80dec35e930cbcd55fae3cdb8ebf18b7bd38eb26"
       }
     },
     {
