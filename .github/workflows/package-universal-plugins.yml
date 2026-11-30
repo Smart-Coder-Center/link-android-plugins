@@ -35,6 +35,9 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Validate unified Maps bundle source
+        run: python3 tools/validate_maps_bundle.py
+
       - name: Set up Java for MediaPipe DEX packaging
         uses: actions/setup-java@v4
         with:
