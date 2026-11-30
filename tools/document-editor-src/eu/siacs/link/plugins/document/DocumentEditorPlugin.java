@@ -17,6 +17,7 @@ import android.provider.MediaStore;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextPaint;
+import android.util.Log;
 
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanning;
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanner;
@@ -708,6 +709,9 @@ public final class DocumentEditorPlugin implements AutoCloseable {
 
     private static String safeMessage(Throwable error) {
         if (error == null) return "The operation failed.";
+        // Preserve the full stack trace in Logcat; the host UI intentionally displays
+        // only a short message, which is insufficient to diagnose isolated-runtime failures.
+        Log.e("LinkDocumentEditor", "Document Editor operation failed", error);
         Throwable root = error;
         // Reflection wrappers can be nested by Google Play services/ML Kit.
         for (int depth = 0; depth < 8
