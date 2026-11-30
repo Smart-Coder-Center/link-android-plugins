@@ -1,0 +1,27 @@
+{
+  "id": "link.ai.maps",
+  "name": "Link AI Maps",
+  "description": "Complete Link AI Maps data bundle. One download installs the Persian and English offline command dictionaries together. The signed Link app provides the Maps engine and navigation implementation.",
+  "kind": "maps",
+  "language": "und",
+  "version": "1.0.0",
+  "package_type": "data",
+  "min_link_version": "2.21.0",
+  "license": {
+    "name": "Proprietary - Smart-Coder-Center",
+    "url": "https://nalink.ir/"
+  },
+  "dependencies": [
+    {
+      "id": "maps.commands.fa",
+      "version": "1.0.0",
+      "package_type": "data"
+    },
+    {
+      "id": "maps.commands.en",
+      "version": "1.0.0",
+      "package_type": "data"
+    }
+  ],
+  "release_notes": "Initial unified Maps bundle. Installing this single catalog item resolves and installs both locale dictionaries in dependency-first order as one atomic data-package installation. Maps executable code remains inside the signed Link APK."
+}
