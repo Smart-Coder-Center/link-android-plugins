@@ -215,7 +215,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
             if (result == null) throw new IOException("The scanner returned no result.");
         } catch (Throwable error) {
             completeDocumentFailure(safeMessage(error));
-            return true;
+            return;
         }
         final Callback callback;
         synchronized (this) {
