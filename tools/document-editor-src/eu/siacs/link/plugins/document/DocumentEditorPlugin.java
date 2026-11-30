@@ -148,7 +148,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
             pendingDocumentCallback = callback;
         }
         try {
-            initializeMlKitContext();
+            initializeMlKitContext(app);
             GmsDocumentScannerOptions options = new GmsDocumentScannerOptions.Builder()
                     .setGalleryImportAllowed(true)
                     .setPageLimit(30)
