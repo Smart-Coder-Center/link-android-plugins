@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "locale": "en-US",
+  "description": "Deterministic English voice-command dictionary for Link AI Maps",
+  "normalization": [
+    "lowercase",
+    "normalize whitespace and punctuation",
+    "normalize common contractions",
+    "preserve negation and directional words"
+  ],
+  "commands": [
+    {
+      "command_id": "SET_DESTINATION",
+      "intent": "destination.set",
+      "action": "begin_place_search",
+      "allowed_states": [
+        "IDLE",
+        "ASK_DESTINATION",
+        "LISTENING",
+        "NAVIGATING"
+      ],
+      "confirmation": "after_place_selection",
+      "extract": {
+        "destination": "text_after_template"
+      },
+      "phrases": [
+        "Go to {destination}",
+        "Go to the {destination}",
+        "I want to go to {destination}",
+        "Take me to {destination}",
+        "Find a route to {destination}",
+        "Show directions to {destination}",
+        "Set {destination} as my destination",
+        "Navigate to {destination}",
+        "Let's go to {destination}",
+        "How do I get to {destination}?"
+      ]
+    },
+    {
+      "command_id": "CONFIRM_PENDING",
+      "intent": "dialog.confirm",
+      "action": "confirm_pending_action_for_current_state",
+      "allowed_states": [
+        "AWAITING_CONFIRMATION",
+        "AWAITING_ROUTE_START"
+      ],
+      "confirmation": "consumes_existing_confirmation_only",
+      "phrases": [
+        "Yes",
+        "Yeah",
+        "Correct",
+        "Confirm",
+        "I confirm",
+        "That's right",
+        "Choose this one",
+        "Okay",
+        "Continue",
+        "Start"
+      ]
+    },
+    {
+      "command_id": "SELECT_ROUTE",
+      "intent": "route.select",
+      "action": "select_route_by_ordinal",
+      "allowed_states": [
+        "SELECTING_ROUTE"
+      ],
+      "confirmation": "not_required_when_option_is_visible",
+      "extract": {
+        "route_ordinal": "1|2|3 from phrase"
+      },
+      "phrases": [
+        "One",
+        "Route one",
+        "Option one",
+        "The first one",
+        "Two",
+        "Route two",
+        "The second one",
+        "Three",
+        "Route three",
+        "The third one"
+      ]
+    },
+    {
+      "command_id": "REPEAT",
+      "intent": "dialog.repeat",
+      "action": "repeat_last_prompt_or_current_options",
+      "allowed_states": [
+        "ASK_DESTINATION",
+        "LISTENING",
+        "SELECTING_DESTINATION",
+        "SELECTING_ROUTE",
+        "AWAITING_CONFIRMATION",
+        "NAVIGATING"
+      ],
+      "confirmation": "not_required",
+      "phrases": [
+        "Say that again",
+        "Repeat",
+        "I didn't understand",
+        "What did you say?",
+        "Read it again",
+        "Repeat the options",
+        "Tell me the routes again",
+        "One more time",
+        "Speak more clearly",
+        "Help me"
+      ]
+    },
+    {
+      "command_id": "CHANGE_DESTINATION",
+      "intent": "destination.change",
+      "action": "begin_destination_change_preserving_current_route_until_replacement",
+      "allowed_states": [
+        "SELECTING_DESTINATION",
+        "SELECTING_ROUTE",
+        "ROUTING",
+        "NAVIGATING"
+      ],
+      "confirmation": "not_required",
+      "phrases": [
+        "Change the destination",
+        "I want to go somewhere else",
+        "I have a new destination",
+        "Change the address",
+        "Remove the previous destination",
+        "Ask me for the destination again",
+        "I want a new route",
+        "Take me somewhere else",
+        "This is the wrong destination",
+        "Let me choose another destination"
+      ]
+    },
+    {
+      "command_id": "CANCEL_OR_STOP",
+      "intent": "navigation.cancel_or_stop",
+      "action": "cancel_current_step_or_request_end_navigation_confirmation",
+      "allowed_states": [
+        "ASK_DESTINATION",
+        "LISTENING",
+        "SELECTING_DESTINATION",
+        "SELECTING_ROUTE",
+        "AWAITING_CONFIRMATION",
+        "ROUTING",
+        "NAVIGATING"
+      ],
+      "confirmation": "required_to_end_active_navigation",
+      "phrases": [
+        "Cancel",
+        "Never mind",
+        "Forget it",
+        "Stop",
+        "Stop navigation",
+        "End navigation",
+        "Close the route",
+        "I don't want to go anymore",
+        "Cancel this operation",
+        "Go back"
+      ]
+    },
+    {
+      "command_id": "SET_ROUTE_PREFERENCE",
+      "intent": "route.preference",
+      "action": "set_route_preference_and_recalculate_if_needed",
+      "allowed_states": [
+        "SELECTING_ROUTE",
+        "ROUTING",
+        "NAVIGATING"
+      ],
+      "confirmation": "announce_new_options_before_switching",
+      "extract": {
+        "preference": "fastest|shortest|less_traffic|avoid_highways|avoid_tolls|primary|alternative"
+      },
+      "phrases": [
+        "Fastest route",
+        "Shortest route",
+        "A less busy route",
+        "Avoid highways",
+        "Avoid toll roads",
+        "Route without tolls",
+        "Route without highways",
+        "Avoid traffic",
+        "Use the main route",
+        "Show an alternative route"
+      ]
+    },
+    {
+      "command_id": "SAVED_PLACE",
+      "intent": "destination.saved_place",
+      "action": "resolve_saved_place_then_begin_place_search",
+      "allowed_states": [
+        "IDLE",
+        "ASK_DESTINATION",
+        "LISTENING",
+        "NAVIGATING"
+      ],
+      "confirmation": "after_place_selection",
+      "extract": {
+        "saved_place": "home|work|favorite|saved"
+      },
+      "phrases": [
+        "Go home",
+        "Take me home",
+        "Set home as my destination",
+        "Go to work",
+        "Take me to work",
+        "Set work as my destination",
+        "Show my saved places",
+        "Go to my favorite place",
+        "Navigate to a saved address",
+        "Choose one of my saved places"
+      ]
+    },
+    {
+      "command_id": "NEARBY_SEARCH",
+      "intent": "place.nearby_search",
+      "action": "search_nearby_and_ask_user_to_choose_before_routing",
+      "allowed_states": [
+        "IDLE",
+        "ASK_DESTINATION",
+        "LISTENING",
+        "NAVIGATING"
+      ],
+      "confirmation": "required_before_starting_route",
+      "extract": {
+        "place_type": "gas_station|hospital|pharmacy|restaurant|atm|parking|supermarket|repair_shop|cafe|transit_station"
+      },
+      "phrases": [
+        "Find the nearest gas station",
+        "Find a gas station near me",
+        "Where is the nearest hospital?",
+        "Find the nearest pharmacy",
+        "Find the nearest restaurant",
+        "Find the nearest ATM",
+        "Find the nearest parking lot",
+        "Find the nearest supermarket",
+        "Find the nearest repair shop",
+        "Find the nearest cafe"
+      ]
+    },
+    {
+      "command_id": "NAVIGATION_CONTROL",
+      "intent": "navigation.control",
+      "action": "execute_supported_map_or_guidance_control",
+      "allowed_states": [
+        "IDLE",
+        "SELECTING_ROUTE",
+        "NAVIGATING"
+      ],
+      "confirmation": "not_required_for_reversible_controls",
+      "extract": {
+        "control": "mute|unmute|volume_down|volume_up|zoom_in|zoom_out|satellite|show_location|remaining_time|current_position"
+      },
+      "phrases": [
+        "Mute navigation voice",
+        "Turn navigation voice on",
+        "Turn the guidance volume down",
+        "Turn the guidance volume up",
+        "Zoom in on the map",
+        "Zoom out on the map",
+        "Switch to satellite view",
+        "Show my location",
+        "How much time is left?",
+        "Where am I on the route?"
+      ]
+    },
+    {
+      "command_id": "SELECT_DESTINATION",
+      "intent": "place.select",
+      "action": "select_place_candidate_by_ordinal",
+      "allowed_states": [
+        "SELECTING_DESTINATION"
+      ],
+      "confirmation": "not_required",
+      "extract": {
+        "destination_ordinal": "1|2|3 from phrase"
+      },
+      "phrases": [
+        "One",
+        "Option one",
+        "The first one",
+        "Two",
+        "Option two",
+        "The second one",
+        "Three",
+        "Option three",
+        "The third one",
+        "Choose the first option"
+      ]
+    },
+    {
+      "command_id": "REJECT_PENDING",
+      "intent": "dialog.reject",
+      "action": "reject_pending_confirmation_only",
+      "allowed_states": [
+        "AWAITING_CONFIRMATION",
+        "AWAITING_ROUTE_START"
+      ],
+      "confirmation": "consumes_existing_confirmation_only",
+      "phrases": [
+        "No",
+        "No thanks",
+        "I don't want to",
+        "Reject",
+        "Cancel confirmation",
+        "Don't continue",
+        "Reject this",
+        "Don't choose it",
+        "Stop that",
+        "I changed my mind"
+      ]
+    }
+  ]
+}
