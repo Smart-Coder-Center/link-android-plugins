@@ -244,7 +244,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
             return;
         }
         try {
-            initializeMlKitContext();
+            initializeMlKitContext(app);
         } catch (Throwable error) {
             fail(callback, safeMessage(error));
             return;
