@@ -707,7 +707,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
         if (callback != null) callback.onFailure(message == null ? "The operation failed." : message);
     }
 
-    private static String safeMessage(Throwable error) {
+    private String safeMessage(Throwable error) {
         if (error == null) return "The operation failed.";
         // Keep the full exception in Logcat and route it into Link's existing,
         // user-consented crash-report flow for temporary Document Editor diagnostics.
