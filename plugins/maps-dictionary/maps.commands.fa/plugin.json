@@ -1,0 +1,15 @@
+{
+  "id": "maps.commands.fa",
+  "name": "Link AI Maps Persian Commands",
+  "description": "Offline Persian voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
+  "kind": "maps-dictionary",
+  "language": "fa",
+  "version": "1.0.0",
+  "package_type": "data",
+  "min_link_version": "2.21.0",
+  "license": {
+    "name": "Proprietary - Smart-Coder-Center",
+    "url": "https://nalink.ir/"
+  },
+  "release_notes": "Initial external data-only command dictionary. The Link APK retains the deterministic command engine; this package contains localized phrases and command metadata only."
+}
