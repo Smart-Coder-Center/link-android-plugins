@@ -13,4 +13,4 @@ Selecting **Download Link AI Maps** resolves the parent dependency graph through
 
 Persian ASR and TTS are shared Link speech capabilities, not private copies inside the Maps bundle. Link AI Maps preserves the user's selected speech engines and installs a compatible shared engine only when needed at Maps activation.
 
-The packaging workflow is manual-dispatch only. Publishing the parent and child immutable ZIP releases and updating the public catalog requires an explicitly authorized workflow run; source commits alone do not publish packages.
+Before packaging, `.github/workflows/package-universal-plugins.yml` runs `tools/validate_maps_bundle.py` to check the parent dependency graph, both locale manifests, the shared command contract, the 12 × 10 phrase structure, and the data-only boundary. The packaging workflow is manual-dispatch only. Publishing the parent and child immutable ZIP releases and updating the public catalog requires an explicitly authorized workflow run; source commits alone do not publish packages.
