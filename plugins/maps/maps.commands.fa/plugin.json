@@ -11,17 +11,5 @@
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Initial external data-only command dictionary. The Link APK retains the deterministic command engine; this package contains localized phrases and command metadata only.",
-  "dependencies": [
-    {
-      "id": "asr.koochik-rnnt.fa",
-      "version": "1.0.0-test.2",
-      "package_type": "data"
-    },
-    {
-      "id": "tts.mana.piper.fa",
-      "version": "1.0.1",
-      "package_type": "data"
-    }
-  ]
+  "release_notes": "Initial external data-only command dictionary. The Link APK retains the deterministic command engine; this package contains localized phrases and command metadata only."
 }
