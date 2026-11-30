@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentSender;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -51,6 +52,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
     public interface Callback {
         void onSuccess(String value);
         void onFailure(String message);
+        void onIntentSender(IntentSender intentSender);
     }
 
     private static final int REQUEST_DOCUMENT_SCAN = 0xD0C;
@@ -177,8 +179,14 @@ public final class DocumentEditorPlugin implements AutoCloseable {
                     return;
                 }
                 try {
-                    activity.startIntentSenderForResult(sender, REQUEST_DOCUMENT_SCAN,
-                            null, 0, 0, 0);
+                    if (callback == null) {
+                        completeDocumentFailure("The document scanner callback is unavailable.");
+                        return;
+                    }
+                    // The host Activity owns the Activity Result API launcher. Keeping the
+                    // launch in the host avoids mixing plugin DEX activity-result dispatch
+                    // with the Activity's lifecycle/result routing.
+                    callback.onIntentSender(sender);
                 } catch (Throwable error) {
                     completeDocumentFailure(safeMessage(error));
                 }
@@ -188,12 +196,18 @@ public final class DocumentEditorPlugin implements AutoCloseable {
         }
     }
 
-    /** Called by the host Activity for the request code started above. */
+    /** Backward-compatible result bridge for hosts still using request codes. */
     public boolean handleActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode != REQUEST_DOCUMENT_SCAN) return false;
+        handleDocumentScanResult(resultCode, data);
+        return true;
+    }
+
+    /** Called by Link's ActivityResultLauncher after Google's scanner UI returns. */
+    public void handleDocumentScanResult(int resultCode, Intent data) {
         if (resultCode != Activity.RESULT_OK || data == null) {
             completeDocumentFailure("Document scanning was cancelled.");
-            return true;
+            return;
         }
         final GmsDocumentScanningResult result;
         try {
@@ -235,7 +249,11 @@ public final class DocumentEditorPlugin implements AutoCloseable {
                 fail(callback, safeMessage(error));
             }
         });
-        return true;
+    }
+
+    /** Clears the pending scan if the host could not launch the returned IntentSender. */
+    public void handleDocumentScanLaunchFailure(String message) {
+        completeDocumentFailure(message);
     }
 
     /** QR and common 1D/2D barcode scanning, with Google Play services providing the scanner UI. */
