@@ -9,6 +9,11 @@ on:
       - 'tools/audit_dex_androidx_parent_api.py'
       - 'tools/build_mlkit_translate_runtime.sh'
       - 'plugins/translation/ml-translate/**'
+      - 'tools/document-editor-src/**'
+      - 'tools/build_document_editor_runtime.sh'
+      - 'tools/validate_document_editor_runtime.py'
+      - 'tools/build.gradle'
+      - 'plugins/document/document-editor/**'
       - '.github/workflows/package-universal-plugins.yml'
   workflow_dispatch:
 
