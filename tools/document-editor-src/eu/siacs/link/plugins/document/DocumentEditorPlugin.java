@@ -32,7 +32,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.zip.ZipEntry;
@@ -292,40 +296,100 @@ public final class DocumentEditorPlugin implements AutoCloseable {
     }
 
     /**
-     * ML Kit normally initializes through its manifest ContentProvider. This plugin is
-     * loaded in an isolated DEX class loader, so the host provider cannot initialize
-     * the plugin's separate MlKitContext singleton. Initialize that exact runtime copy
-     * explicitly through ML Kit's public initialization API before creating either scanner.
+     * Initialize the ML Kit Common runtime from this plugin's own DEX class loader.
+     *
+     * Smart Translate cannot rely on MlKit.initialize(Context): its isolated DEX does
+     * not inherit the host APK's manifest component discovery. It explicitly registers
+     * CommonComponentRegistrar and verifies that Google Play Services + ML Kit classes
+     * resolve from the same plugin loader. Document Editor uses the same safe pattern,
+     * but registers only the Common components required by the document/code scanners.
      */
-    private void initializeMlKitContext() throws Exception {
-        Class<?> mlKit = Class.forName(
-                "com.google.mlkit.common.MlKit",
-                true, getClass().getClassLoader());
-        java.lang.reflect.Method initialize = mlKit.getMethod("initialize", Context.class);
+    private static synchronized void initializeMlKitContext(Context context) throws Exception {
         try {
-            initialize.invoke(null, app);
-        } catch (java.lang.reflect.InvocationTargetException error) {
-            // ML Kit may itself call through reflection. Unwrap the entire chain rather
-            // than reporting a generic InvocationTargetException to the user.
-            Throwable cause = error;
-            while (cause instanceof java.lang.reflect.InvocationTargetException
-                    && ((java.lang.reflect.InvocationTargetException) cause).getCause() != null) {
-                cause = ((java.lang.reflect.InvocationTargetException) cause).getCause();
+            if (context == null) {
+                throw new IllegalArgumentException("An application context is required for ML Kit.");
+            }
+            ClassLoader pluginLoader = DocumentEditorPlugin.class.getClassLoader();
+
+            // Prevent a host copy of GMS Preconditions from being mixed with plugin-local
+            // ML Kit Common classes. Smart Translate performs this exact compatibility check.
+            Class<?> preconditions = Class.forName(
+                    "com.google.android.gms.common.internal.Preconditions", false, pluginLoader);
+            if (preconditions.getClassLoader() != pluginLoader) {
+                throw new LinkageError(
+                        "Google Play Services Preconditions resolved from the host APK, not the Document Editor plugin DEX.");
+            }
+            Method checkState = preconditions.getDeclaredMethod("checkState", boolean.class, Object.class);
+            if (!java.lang.reflect.Modifier.isStatic(checkState.getModifiers())) {
+                throw new LinkageError("Plugin-local Preconditions.checkState(boolean, Object) is not static.");
             }
 
-            // The isolated plugin runtime may be reused for multiple tool launches.
-            // ML Kit is a process-level singleton: a second initialize() call is expected
-            // and means the runtime is already ready, not that scanner startup has failed.
-            if (cause instanceof IllegalStateException) {
-                String message = cause.getMessage();
-                if (message != null
-                        && message.toLowerCase(java.util.Locale.ROOT).contains("already initialized")) {
-                    return;
+            Class<?> mlKitContext = Class.forName(
+                    "com.google.mlkit.common.sdkinternal.MlKitContext", true, pluginLoader);
+            if (mlKitContext.getClassLoader() != pluginLoader) {
+                throw new LinkageError("ML Kit Common resolved outside the Document Editor plugin DEX.");
+            }
+
+            // Reuse only the context belonging to this isolated plugin loader.
+            try {
+                mlKitContext.getMethod("getInstance").invoke(null);
+                verifyScannerClasses(pluginLoader);
+                return;
+            } catch (InvocationTargetException notInitialized) {
+                if (!(notInitialized.getCause() instanceof IllegalStateException)) {
+                    throw notInitialized;
                 }
             }
-            if (cause instanceof Exception) throw (Exception) cause;
-            if (cause instanceof Error) throw (Error) cause;
-            throw error;
+
+            Class<?> registrarInterface = Class.forName(
+                    "com.google.firebase.components.ComponentRegistrar", true, pluginLoader);
+            if (registrarInterface.getClassLoader() != pluginLoader) {
+                throw new LinkageError("Firebase ComponentRegistrar resolved outside the Document Editor plugin DEX.");
+            }
+            List<Object> registrars = new ArrayList<>();
+            registrars.add(createRegistrar(pluginLoader,
+                    "com.google.mlkit.common.internal.CommonComponentRegistrar", registrarInterface));
+
+            Method initialize = mlKitContext.getMethod("initialize", Context.class, List.class);
+            Object initializedContext = initialize.invoke(null, context, registrars);
+            if (initializedContext == null) {
+                throw new IllegalStateException("ML Kit returned an empty Document Editor context.");
+            }
+            verifyScannerClasses(pluginLoader);
+        } catch (Exception | LinkageError error) {
+            Throwable cause = error instanceof InvocationTargetException
+                    && ((InvocationTargetException) error).getCause() != null
+                    ? ((InvocationTargetException) error).getCause() : error;
+            throw new IllegalStateException(
+                    "ML Kit scanner components could not be initialized from the Document Editor plugin.",
+                    cause);
+        }
+    }
+
+    private static Object createRegistrar(ClassLoader loader, String className,
+            Class<?> registrarInterface) throws Exception {
+        if (registrarInterface.getClassLoader() != loader) {
+            throw new SecurityException("ComponentRegistrar was not loaded from the Document Editor plugin DEX.");
+        }
+        Class<?> registrarClass = Class.forName(className, true, loader);
+        if (registrarClass.getClassLoader() != loader) {
+            throw new SecurityException("ML Kit registrar was not loaded from the Document Editor plugin DEX: "
+                    + className);
+        }
+        Object registrar = registrarClass.getDeclaredConstructor().newInstance();
+        if (!registrarInterface.isInstance(registrar)) {
+            throw new SecurityException("ML Kit registrar is not linked to the plugin-local component API: "
+                    + className);
+        }
+        return registrar;
+    }
+
+    private static void verifyScannerClasses(ClassLoader loader) {
+        if (GmsDocumentScanning.class.getClassLoader() != loader
+                || GmsBarcodeScanning.class.getClassLoader() != loader
+                || Barcode.class.getClassLoader() != loader) {
+            throw new LinkageError(
+                    "Document and barcode scanner APIs were not loaded from the Document Editor plugin DEX.");
         }
     }
 
