@@ -709,9 +709,19 @@ public final class DocumentEditorPlugin implements AutoCloseable {
 
     private static String safeMessage(Throwable error) {
         if (error == null) return "The operation failed.";
-        // Preserve the full stack trace in Logcat; the host UI intentionally displays
-        // only a short message, which is insufficient to diagnose isolated-runtime failures.
+        // Keep the full exception in Logcat and route it into Link's existing,
+        // user-consented crash-report flow for temporary Document Editor diagnostics.
         Log.e("LinkDocumentEditor", "Document Editor operation failed", error);
+        try {
+            Class<?> reporter = Class.forName(
+                    "eu.siacs.conversations.utils.ExceptionHelper", true, app.getClassLoader());
+            Method record = reporter.getMethod(
+                    "recordDocumentEditorFailure", Context.class, String.class, Throwable.class);
+            record.invoke(null, app, "Document Editor scanner/OCR operation", error);
+        } catch (Throwable reportingError) {
+            Log.w("LinkDocumentEditor", "Could not queue Document Editor failure report",
+                    reportingError);
+        }
         Throwable root = error;
         // Reflection wrappers can be nested by Google Play services/ML Kit.
         for (int depth = 0; depth < 8
