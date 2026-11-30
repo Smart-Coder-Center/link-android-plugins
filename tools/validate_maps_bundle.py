@@ -1,0 +1,119 @@
+#!/usr/bin/env python3
+"""Validate the source manifests and locale payloads for the unified Link AI Maps bundle."""
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PARENT_ID = "link.ai.maps"
+CHILDREN = {
+    "maps.commands.fa": ("fa", "fa-IR"),
+    "maps.commands.en": ("en", "en-US"),
+}
+FORBIDDEN_SUFFIXES = {
+    ".apk", ".dex", ".jar", ".so", ".sh", ".bat", ".cmd", ".ps1",
+    ".py", ".class", ".js", ".mjs", ".cjs", ".rb", ".pl", ".php",
+    ".vbs", ".command", ".exe", ".com",
+}
+
+
+def read_json(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
+        raise SystemExit(f"Invalid or unreadable JSON {path.relative_to(ROOT)}: {error}")
+
+
+def require(condition: bool, message: str):
+    if not condition:
+        raise SystemExit(message)
+
+
+parent_dir = ROOT / "plugins/maps/link.ai.maps"
+parent = read_json(parent_dir / "plugin.json")
+bundle = read_json(parent_dir / "bundle.json")
+require(parent.get("id") == PARENT_ID, "Maps parent plugin ID is incorrect")
+require(parent.get("kind") == "maps", "Maps parent kind must be 'maps'")
+require(parent.get("package_type", "data") == "data", "Maps parent must be data-only")
+require(parent.get("version") == "1.0.0", "Unexpected Maps parent version")
+require(parent.get("min_link_version") == "2.21.0", "Unexpected Maps minimum Link version")
+
+expected_dependencies = [
+    {"id": plugin_id, "version": "1.0.0", "package_type": "data"}
+    for plugin_id in sorted(CHILDREN)
+]
+actual_dependencies = parent.get("dependencies")
+require(
+    isinstance(actual_dependencies, list)
+    and sorted(actual_dependencies, key=lambda item: item.get("id", "")) == expected_dependencies,
+    "Maps parent dependencies must be exactly the Persian and English dictionary DATA packages at 1.0.0",
+)
+
+require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
+require(bundle.get("feature_id") == PARENT_ID, "Maps bundle feature_id does not match parent")
+require(bundle.get("package_role") == "maps-data-bundle", "Unexpected Maps bundle package_role")
+expected_components = [
+    {"id": plugin_id, "version": "1.0.0", "language": language, "required": True}
+    for plugin_id, (language, _locale) in sorted(CHILDREN.items())
+]
+actual_components = bundle.get("components")
+require(
+    isinstance(actual_components, list)
+    and sorted(actual_components, key=lambda item: item.get("id", "")) == expected_components,
+    "Maps bundle components must list both required locale dictionaries at 1.0.0",
+)
+
+shared_ids = None
+shared_contracts = {}
+for plugin_id, (language, locale) in CHILDREN.items():
+    directory = ROOT / "plugins/maps-dictionary" / plugin_id
+    manifest = read_json(directory / "plugin.json")
+    commands = read_json(directory / "commands.json")
+    require(manifest.get("id") == plugin_id, f"Wrong manifest ID for {plugin_id}")
+    require(manifest.get("kind") == "maps-dictionary", f"Wrong kind for {plugin_id}")
+    require(manifest.get("package_type", "data") == "data", f"{plugin_id} must be data-only")
+    require(manifest.get("language") == language, f"Wrong language in {plugin_id} manifest")
+    require(manifest.get("version") == "1.0.0", f"Unexpected {plugin_id} version")
+    require(commands.get("schema_version") == 1, f"Unsupported command schema in {plugin_id}")
+    require(commands.get("locale") == locale, f"Wrong locale payload in {plugin_id}")
+
+    entries = commands.get("commands")
+    require(isinstance(entries, list) and len(entries) == 12, f"{plugin_id} must contain 12 command groups")
+    ids = [entry.get("command_id") for entry in entries]
+    require(len(set(ids)) == len(ids) and all(isinstance(value, str) and value for value in ids),
+            f"{plugin_id} has missing or duplicate command IDs")
+    contracts = {}
+    for entry in entries:
+        phrases = entry.get("phrases")
+        require(isinstance(phrases, list) and len(phrases) == 10,
+                f"{plugin_id}/{entry.get('command_id')} must contain exactly 10 phrases")
+        require(all(isinstance(value, str) and value.strip() for value in phrases),
+                f"{plugin_id}/{entry.get('command_id')} contains an empty/non-text phrase")
+        require(isinstance(entry.get("intent"), str) and isinstance(entry.get("action"), str),
+                f"{plugin_id}/{entry.get('command_id')} is missing its intent/action")
+        require(isinstance(entry.get("allowed_states"), list) and entry["allowed_states"],
+                f"{plugin_id}/{entry.get('command_id')} has no allowed states")
+        contracts[entry["command_id"]] = (
+            entry["intent"], entry["action"], tuple(entry["allowed_states"]),
+            tuple(sorted((entry.get("extract") or {}).items())),
+        )
+
+    if shared_ids is None:
+        shared_ids = set(ids)
+        shared_contracts = contracts
+    else:
+        require(set(ids) == shared_ids, "Persian and English dictionaries have different command IDs")
+        require(contracts == shared_contracts,
+                "Persian and English dictionaries do not share the same intent/action/state/parameter contract")
+
+    for path in directory.rglob("*"):
+        if path.is_file():
+            require(path.suffix.lower() not in FORBIDDEN_SUFFIXES,
+                    f"Executable payload is forbidden in DATA package: {path.relative_to(ROOT)}")
+
+for path in parent_dir.rglob("*"):
+    if path.is_file() and path.name != "plugin.json":
+        require(path.suffix.lower() not in FORBIDDEN_SUFFIXES,
+                f"Executable payload is forbidden in Maps parent DATA package: {path.relative_to(ROOT)}")
+
+print("Maps bundle source validation passed: parent + Persian and English DATA dictionaries.")
