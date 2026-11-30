@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 42,
+  "catalog_version": 43,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -60,6 +60,26 @@
       }
     },
     {
+      "id": "game.block-puzzle",
+      "name": "Link Block Puzzle",
+      "description": "Offline block puzzle game pack with 100 progressive stages, scoring goals, stars, rewards and daily mission definitions. Requires the built-in Link AI Games host.",
+      "kind": "game",
+      "language": "und",
+      "version": "1.0.0",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "First offline content pack: 100 stage definitions and three rotating daily mission templates. Game logic and trusted rendering remain in the signed Link application.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-game.block-puzzle-1.0.0/game.block-puzzle-1.0.0.zip",
+        "size_bytes": 4944,
+        "sha256": "3ac85507239ef53c30fb25c6d4021e19154039f259e1e992f9556024622a0796"
+      }
+    },
+    {
       "id": "magic-touch",
       "name": "Magic Touch Photo",
       "description": "Draw a green Keep+ lasso to preserve its selected area, or a red Keep- lasso to remove its selected area.",
@@ -93,6 +113,78 @@
         "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-magic-touch-1.0.4/magic-touch-1.0.4.zip",
         "size_bytes": 40304908,
         "sha256": "dd71654934c775bf678f713beeeb259a1908040daa240506f143bb9f2397333d"
+      }
+    },
+    {
+      "id": "link.ai.maps",
+      "name": "Link AI Maps",
+      "description": "Complete Link AI Maps data bundle. One download installs the Persian and English offline command dictionaries together. The signed Link app provides the Maps engine and navigation implementation.",
+      "kind": "maps",
+      "language": "und",
+      "version": "1.0.0",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "dependencies": [
+        {
+          "id": "maps.commands.fa",
+          "version": "1.0.0",
+          "package_type": "data"
+        },
+        {
+          "id": "maps.commands.en",
+          "version": "1.0.0",
+          "package_type": "data"
+        }
+      ],
+      "release_notes": "Initial unified Maps bundle. Installing this single catalog item resolves and installs both locale dictionaries in dependency-first order as one atomic data-package installation. Maps executable code remains inside the signed Link APK.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.0/link.ai.maps-1.0.0.zip",
+        "size_bytes": 1044,
+        "sha256": "2b1bc69a694d32ac2578c9edb34aad3340e72db6cbf3ba7b7ab6d1322bb3f1b3"
+      }
+    },
+    {
+      "id": "maps.commands.en",
+      "name": "Link AI Maps English Commands",
+      "description": "Offline English voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
+      "kind": "maps-dictionary",
+      "language": "en",
+      "version": "1.0.0",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "Initial external data-only command dictionary. The Link APK retains the deterministic command engine; this package contains localized phrases and command metadata only.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.en-1.0.0/maps.commands.en-1.0.0.zip",
+        "size_bytes": 2826,
+        "sha256": "219777de636a51387d3ac11aacde63b005244a416df3f52436128e885fdfb601"
+      }
+    },
+    {
+      "id": "maps.commands.fa",
+      "name": "Link AI Maps Persian Commands",
+      "description": "Offline Persian voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
+      "kind": "maps-dictionary",
+      "language": "fa",
+      "version": "1.0.0",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "Initial external data-only command dictionary. The Link APK retains the deterministic command engine; this package contains localized phrases and command metadata only.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.fa-1.0.0/maps.commands.fa-1.0.0.zip",
+        "size_bytes": 3118,
+        "sha256": "2a417939586f32a48caeb9900055842273a6012a66f4806de151cba9f4ebe346"
       }
     },
     {
