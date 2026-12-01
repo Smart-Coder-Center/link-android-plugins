@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 44,
+  "catalog_version": 45,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -60,6 +60,26 @@
       }
     },
     {
+      "id": "game.falling-blocks",
+      "name": "Link Falling Blocks",
+      "description": "Offline falling tetromino puzzle with 100 progressive stages, automatic gravity, rotation, line clears, stars, rewards and daily missions.",
+      "kind": "game",
+      "language": "und",
+      "version": "1.0.0",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "Replaces the retired 8x8 placement puzzle with the original Link Falling Blocks game. Rules and rendering remain inside the signed Link APK; this package contains JSON stage and mission data only.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-game.falling-blocks-1.0.0/game.falling-blocks-1.0.0.zip",
+        "size_bytes": 4506,
+        "sha256": "448f225f9eed1c8d26e58e90322541a4bebd58c0fa711954aa9ce9f3202bfd2e"
+      }
+    },
+    {
       "id": "magic-touch",
       "name": "Magic Touch Photo",
       "description": "Draw a green Keep+ lasso to preserve its selected area, or a red Keep- lasso to remove its selected area.",
@@ -98,10 +118,10 @@
     {
       "id": "link.ai.maps",
       "name": "Link AI Maps",
-      "description": "Complete Link AI Maps data bundle. One download installs the Persian and English offline command dictionaries together. The signed Link app provides the Maps engine and navigation implementation.",
+      "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
       "kind": "maps",
       "language": "und",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
@@ -111,20 +131,20 @@
       "dependencies": [
         {
           "id": "maps.commands.fa",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "package_type": "data"
         },
         {
           "id": "maps.commands.en",
-          "version": "1.0.0",
+          "version": "1.0.1",
           "package_type": "data"
         }
       ],
-      "release_notes": "Initial unified Maps bundle. Installing this single catalog item resolves and installs both locale dictionaries in dependency-first order as one atomic data-package installation. Maps executable code remains inside the signed Link APK.",
+      "release_notes": "Maps voice-flow update. Adds editable greetings, destination/route prompts, cancellation and recovery messages, visible examples, and direct destination speech for Persian and English.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.0/link.ai.maps-1.0.0.zip",
-        "size_bytes": 1044,
-        "sha256": "2b1bc69a694d32ac2578c9edb34aad3340e72db6cbf3ba7b7ab6d1322bb3f1b3"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.1/link.ai.maps-1.0.1.zip",
+        "size_bytes": 1074,
+        "sha256": "2fc9b2d6cc749446f664c28b8abf3dc93a350568fc3a56148f01f56ada1787e8"
       }
     },
     {
@@ -133,18 +153,18 @@
       "description": "Offline English voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
       "kind": "maps-dictionary",
       "language": "en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
         "name": "Proprietary - Smart-Coder-Center",
         "url": "https://nalink.ir/"
       },
-      "release_notes": "Initial external data-only command dictionary. The Link APK retains the deterministic command engine; this package contains localized phrases and command metadata only.",
+      "release_notes": "Maps voice-flow update. Includes editable localized spoken prompts, on-screen hints and examples alongside the deterministic command dictionary.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.en-1.0.0/maps.commands.en-1.0.0.zip",
-        "size_bytes": 2826,
-        "sha256": "219777de636a51387d3ac11aacde63b005244a416df3f52436128e885fdfb601"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.en-1.0.1/maps.commands.en-1.0.1.zip",
+        "size_bytes": 4173,
+        "sha256": "244ad0a10f086ebee45cf8927a1f97901c19a830360d0cc448665a1b6be5f53a"
       }
     },
     {
@@ -153,18 +173,50 @@
       "description": "Offline Persian voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
       "kind": "maps-dictionary",
       "language": "fa",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
         "name": "Proprietary - Smart-Coder-Center",
         "url": "https://nalink.ir/"
       },
-      "release_notes": "Initial external data-only command dictionary. The Link APK retains the deterministic command engine; this package contains localized phrases and command metadata only.",
+      "release_notes": "Maps voice-flow update. Includes editable localized spoken prompts, on-screen hints and examples alongside the deterministic command dictionary.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.fa-1.0.0/maps.commands.fa-1.0.0.zip",
-        "size_bytes": 3118,
-        "sha256": "2a417939586f32a48caeb9900055842273a6012a66f4806de151cba9f4ebe346"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.fa-1.0.1/maps.commands.fa-1.0.1.zip",
+        "size_bytes": 4757,
+        "sha256": "299e2e0db85b037ed83acb659c200c1b1a405b0fe24dccc9f4efb27e81657115"
+      }
+    },
+    {
+      "id": "runtime.maplibre-android-opengl",
+      "name": "Link Maps Renderer",
+      "description": "OpenGL map rendering engine downloaded with Link AI Maps when first needed.",
+      "kind": "maps-runtime",
+      "language": "und",
+      "version": "13.8.0-link.1",
+      "package_type": "native_runtime",
+      "min_link_version": "2.21.0",
+      "runtime": {
+        "engine_id": "maplibre-native-android-opengl",
+        "engine_version": "13.8.0",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "load_order": [
+          "lib/arm64-v8a/libmaplibre.so"
+        ],
+        "code_files": []
+      },
+      "license": {
+        "name": "BSD-2-Clause",
+        "url": "https://opensource.org/licenses/BSD-2-Clause",
+        "attribution": "MapLibre Native Android 13.8.0"
+      },
+      "release_notes": "Moves the large MapLibre OpenGL native renderer out of the base APK. Link AI Maps downloads and verifies this runtime through the shared signed plugin installer.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-runtime.maplibre-android-opengl-13.8.0-link.1/runtime.maplibre-android-opengl-13.8.0-link.1.zip",
+        "size_bytes": 3860965,
+        "sha256": "bb86663e4bddb0a8288b7149cd629aca756a508497e84bf7ea9750f2c810d6fe"
       }
     },
     {
