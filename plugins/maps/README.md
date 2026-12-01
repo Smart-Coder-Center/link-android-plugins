@@ -27,3 +27,5 @@ The spoken prompts, on-screen hints and examples are DATA files shipped with eac
 - English command phrases: [commands.json](https://github.com/Smart-Coder-Center/link-android-plugins/blob/main/plugins/maps-dictionary/maps.commands.en/commands.json)
 
 Keep the JSON schema and command IDs intact when editing. Each prompt has a `spoken` string, a visible `hint`, and an `examples` array. The publisher validates both locales and includes every JSON file in the corresponding signed DATA archive. Dictionary changes require a version bump because published plugin versions are immutable.
+
+- Manual-origin prompts (`origin_not_reached`, `origin_reached`) explain that live turn-by-turn guidance waits until GPS is within 150 m of the chosen origin; the route calculation never silently substitutes the device's current location.
