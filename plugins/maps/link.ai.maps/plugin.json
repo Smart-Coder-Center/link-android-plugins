@@ -1,10 +1,10 @@
 {
   "id": "link.ai.maps",
   "name": "Link AI Maps",
-  "description": "Complete Link AI Maps data bundle. One download installs the Persian and English offline command dictionaries together. The signed Link app provides the Maps engine and navigation implementation.",
+  "description": "Link AI Maps bundle. One download installs the Persian and English command dictionaries plus the signed MapLibre renderer runtime; Link keeps the lightweight Maps host and navigation integration.",
   "kind": "maps",
   "language": "und",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
@@ -21,7 +21,12 @@
       "id": "maps.commands.en",
       "version": "1.0.0",
       "package_type": "data"
+    },
+    {
+      "id": "runtime.maplibre-android-opengl",
+      "version": "13.8.0-link.1",
+      "package_type": "native_runtime"
     }
   ],
-  "release_notes": "Initial unified Maps bundle. Installing this single catalog item resolves and installs both locale dictionaries in dependency-first order as one atomic data-package installation. Maps executable code remains inside the signed Link APK."
+  "release_notes": "Maps bundle update. One install resolves both locale dictionaries and the signed ARM64 MapLibre OpenGL native renderer through Link's shared dependency installer. The small trusted Maps host integration remains in the APK."
 }
