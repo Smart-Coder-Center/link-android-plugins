@@ -1,12 +1,18 @@
 {
   "schema_version": 1,
   "feature_id": "link.ai.maps",
-  "package_role": "maps-data-bundle",
+  "package_role": "maps-feature-bundle",
   "components": [
     {
       "id": "maps.commands.fa",
       "version": "1.0.0",
       "language": "fa",
+      "required": true
+    },
+    {
+      "id": "runtime.maplibre-android-opengl",
+      "version": "13.8.0-link.1",
+      "package_type": "native_runtime",
       "required": true
     },
     {
@@ -16,5 +22,5 @@
       "required": true
     }
   ],
-  "notes": "This descriptor is data only. Command engine and all executable Maps code remain in the signed Link Android application."
+  "notes": "This descriptor is data only. The Maps host and navigation integration remain in the signed Link APK; the large MapLibre native renderer is delivered as a signed, ABI-specific runtime dependency."
 }
