@@ -120,7 +120,7 @@ system_libraries = {
     "libEGL.so", "libGLESv1_CM.so", "libGLESv2.so", "libOpenSLES.so",
     "libvulkan.so", "libjnigraphics.so", "libmediandk.so", "libnativewindow.so",
     "libaaudio.so", "libsync.so", "libcamera2ndk.so", "libamidi.so",
-    "libbinder_ndk.so", "libc++_shared.so",
+    "libbinder_ndk.so",
 }
 by_name = {item.name: item for item in libraries}
 needed = {}
