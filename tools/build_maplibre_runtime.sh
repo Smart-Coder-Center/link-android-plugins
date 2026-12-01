@@ -56,6 +56,7 @@ def fetch(url: str, target: Path, maximum: int) -> bytes:
 
 aar_path = work / "android-sdk-opengl-13.8.0.aar"
 actual_digest = fetch(expected_url, aar_path, 40 * 1024 * 1024)
+checksum_method = "sha256"
 checksum_path = work / "android-sdk-opengl-13.8.0.aar.sha256"
 try:
     fetch(expected_url + ".sha256", checksum_path, 4096)
@@ -70,6 +71,7 @@ except urllib.error.HTTPError as error:
     if error.code not in (403, 404):
         raise
     # Maven Central publishes SHA-1 for released artifacts; compute and record SHA-256 below.
+    checksum_method = "sha1"
     checksum_path = work / "android-sdk-opengl-13.8.0.aar.sha1"
     fetch(expected_url + ".sha1", checksum_path, 4096)
     checksum_text = checksum_path.read_text(encoding="ascii").strip()
@@ -190,6 +192,9 @@ provenance.mkdir(parents=True, exist_ok=True)
     json.dumps({
         "artifact": "org.maplibre.gl:android-sdk-opengl:13.8.0",
         "source_url": "https://repo.maven.apache.org/maven2/org/maplibre/gl/android-sdk-opengl/13.8.0/android-sdk-opengl-13.8.0.aar",
+        "aar_sha256": actual_digest.hex(),
+        "aar_size_bytes": aar_path.stat().st_size,
+        "upstream_checksum_verified_with": checksum_method,
         "abi": "arm64-v8a",
         "load_order": order,
         "libraries": [digest(item) for item in libraries]
