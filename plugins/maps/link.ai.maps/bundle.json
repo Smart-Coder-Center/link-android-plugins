@@ -5,16 +5,16 @@
   "components": [
     {
       "id": "maps.commands.fa",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "fa",
       "required": true
     },
     {
       "id": "maps.commands.en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "language": "en",
       "required": true
     }
   ],
-  "notes": "This descriptor is data only. The large MapLibre native renderer is delivered separately as a signed internal runtime for Pro builds; Play builds retain the renderer in the APK."
+  "notes": "Voice-flow JSON is packaged with each locale dictionary. The large MapLibre native renderer is delivered separately as a signed internal runtime for Pro builds; Play builds retain the renderer in the APK."
 }

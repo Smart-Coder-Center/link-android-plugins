@@ -33,7 +33,8 @@
         "Set {destination} as my destination",
         "Navigate to {destination}",
         "Let's go to {destination}",
-        "How do I get to {destination}?"
+        "How do I get to {destination}?",
+        "{destination}"
       ]
     },
     {

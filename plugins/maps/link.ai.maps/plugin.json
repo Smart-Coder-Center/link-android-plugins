@@ -1,7 +1,7 @@
 {
   "id": "link.ai.maps",
   "name": "Link AI Maps",
-  "description": "Link AI Maps data bundle. One download installs the Persian and English offline command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
+  "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
   "kind": "maps",
   "language": "und",
   "version": "1.0.1",
@@ -14,14 +14,14 @@
   "dependencies": [
     {
       "id": "maps.commands.fa",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package_type": "data"
     },
     {
       "id": "maps.commands.en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package_type": "data"
     }
   ],
-  "release_notes": "Maps data bundle update. Installs the Persian and English command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened."
+  "release_notes": "Maps voice-flow update. Adds editable greetings, destination/route prompts, cancellation and recovery messages, visible examples, and direct destination speech for Persian and English."
 }

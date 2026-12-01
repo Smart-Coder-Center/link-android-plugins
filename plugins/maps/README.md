@@ -15,3 +15,17 @@ The Maps Java/API integration remains a small trusted host component in the APK.
 Persian ASR and TTS remain shared Link speech capabilities, not private copies inside Maps. Link AI Maps preserves the user's selected Persian speech engines. English voice recognition and speech output use Android's English engines; Persian uses Link's selected offline ASR/TTS packages and must not silently fall back to Android's default voice.
 
 Before publishing, .github/workflows/package-universal-plugins.yml builds the MapLibre runtime from the pinned Maven Central AAR, verifies its checksum and ELF dependencies, preserves the BSD-2-Clause license, and signs the resulting native runtime package. Publishing is manual-dispatch only and requires the configured Link runtime-signing secret. Source commits alone do not publish packages or update the public catalog.
+
+
+## Editing Maps voice prompts and commands
+
+The spoken prompts, on-screen hints and examples are DATA files shipped with each language dictionary. They are read by the Android host from the verified installed package; changing these files does not require an APK rebuild.
+
+- Persian spoken prompts and screen hints: [voice-flow.json](https://github.com/Smart-Coder-Center/link-android-plugins/blob/main/plugins/maps-dictionary/maps.commands.fa/voice-flow.json)
+- Persian command phrases: [commands.json](https://github.com/Smart-Coder-Center/link-android-plugins/blob/main/plugins/maps-dictionary/maps.commands.fa/commands.json)
+- English spoken prompts and screen hints: [voice-flow.json](https://github.com/Smart-Coder-Center/link-android-plugins/blob/main/plugins/maps-dictionary/maps.commands.en/voice-flow.json)
+- English command phrases: [commands.json](https://github.com/Smart-Coder-Center/link-android-plugins/blob/main/plugins/maps-dictionary/maps.commands.en/commands.json)
+
+Keep the JSON schema and command IDs intact when editing. Each prompt has a `spoken` string, a visible `hint`, and an `examples` array. The publisher validates both locales and includes every JSON file in the corresponding signed DATA archive. Dictionary changes require a version bump because published plugin versions are immutable.
+
+- Manual-origin prompts (`origin_not_reached`, `origin_reached`) explain that live turn-by-turn guidance waits until GPS is within 150 m of the chosen origin; the route calculation never silently substitutes the device's current location.
