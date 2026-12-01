@@ -14,6 +14,9 @@ on:
       - 'tools/validate_document_editor_runtime.py'
       - 'tools/build.gradle'
       - 'plugins/document/document-editor/**'
+      - 'tools/build_maplibre_runtime.sh'
+      - 'plugins/maps/**'
+      - 'tools/validate_maps_bundle.py'
       - '.github/workflows/package-universal-plugins.yml'
   workflow_dispatch:
 
@@ -203,6 +206,19 @@ jobs:
                   subprocess.run(["python3", "tools/validate_document_editor_runtime.py", str(base)], check=True)
                   generated_path.unlink()
                   print(f"Built Persian/English OCR and scanner runtime for {manifest_path}")
+              elif source_type == "maplibre_android_opengl":
+                  if (source.get("version") != "13.8.0"
+                          or source.get("url") != "https://repo.maven.apache.org/maven2/org/maplibre/gl/android-sdk-opengl/13.8.0/android-sdk-opengl-13.8.0.aar"):
+                      raise SystemExit(f"MapLibre runtime must use the reviewed OpenGL 13.8.0 Maven Central artifact: {manifest_path}")
+                  subprocess.run(["bash", "tools/build_maplibre_runtime.sh", str(base)], check=True)
+                  generated_path = base / ".link-runtime-generated.json"
+                  if not generated_path.is_file():
+                      raise SystemExit("MapLibre runtime builder did not produce runtime metadata")
+                  generated_runtime = json.loads(generated_path.read_text(encoding="utf-8"))
+                  metadata.setdefault("runtime", {}).update(generated_runtime)
+                  manifest_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+                  generated_path.unlink()
+                  print(f"Built signed-package source for MapLibre OpenGL runtime {source.get('version')}: {manifest_path}")
               elif source_type == "github_release_zip":
                   url = source.get("url", "")
                   expected_size = source.get("size_bytes")
