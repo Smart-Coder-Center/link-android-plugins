@@ -33,7 +33,8 @@
         "مقصد من {destination} است",
         "راه {destination} رو نشون بده",
         "حرکت به سمت {destination}",
-        "چطور برم {destination}"
+        "چطور برم {destination}",
+        "{destination}"
       ]
     },
     {
