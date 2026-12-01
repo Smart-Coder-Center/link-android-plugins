@@ -36,7 +36,13 @@ bundle = read_json(parent_dir / "bundle.json")
 require(parent.get("id") == PARENT_ID, "Maps parent plugin ID is incorrect")
 require(parent.get("kind") == "maps", "Maps parent kind must be 'maps'")
 require(parent.get("package_type", "data") == "data", "Maps parent must be data-only")
-require(parent.get("version") == "1.0.0", "Unexpected Maps parent version")
+parent_version = parent.get("version")
+require(
+    isinstance(parent_version, str)
+    and len(parent_version.split(".")) == 3
+    and all(part.isdigit() for part in parent_version.split(".")),
+    "Maps parent version must be a semantic numeric x.y.z version",
+)
 require(parent.get("min_link_version") == "2.21.0", "Unexpected Maps minimum Link version")
 
 expected_dependencies = [
