@@ -131,7 +131,7 @@ if not libraries or not any(item.name == "libmaplibre.so" for item in libraries)
 
 system_libraries = {
     "libandroid.so", "libc.so", "libdl.so", "liblog.so", "libm.so", "libz.so",
-    "libEGL.so", "libGLESv1_CM.so", "libGLESv2.so", "libOpenSLES.so",
+    "libEGL.so", "libGLESv1_CM.so", "libGLESv2.so", "libGLESv3.so", "libOpenSLES.so",
     "libvulkan.so", "libjnigraphics.so", "libmediandk.so", "libnativewindow.so",
     "libaaudio.so", "libsync.so", "libcamera2ndk.so", "libamidi.so",
     "libbinder_ndk.so",
