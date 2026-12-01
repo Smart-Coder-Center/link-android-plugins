@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "locale": "en-US",
+  "description": "Editable spoken prompts and on-screen hints for Link AI Maps",
+  "prompts": {
+    "welcome": {
+      "spoken": "Hello, welcome to Link Maps. Where would you like to go?",
+      "hint": "Say a place name or address.",
+      "examples": [
+        "Milad Tower",
+        "Alexanderplatz",
+        "Central Station"
+      ]
+    },
+    "ask_destination": {
+      "spoken": "Please tell me your destination.",
+      "hint": "Say the destination directly; you do not need to say go to.",
+      "examples": [
+        "Berlin Central Station",
+        "the nearest hospital",
+        "Main Street"
+      ]
+    },
+    "destination_not_found": {
+      "spoken": "I could not find that place. Please say the name or address more clearly.",
+      "hint": "Try a more specific place name or full address.",
+      "examples": [
+        "Berlin Central Station",
+        "Alexanderplatz, Berlin"
+      ]
+    },
+    "destination_choices": {
+      "spoken": "I found several places. Please say the number of your destination.",
+      "hint": "Say only the option number.",
+      "examples": [
+        "One",
+        "Two",
+        "Three"
+      ]
+    },
+    "route_choices": {
+      "spoken": "Your route options are ready. Please choose a route number.",
+      "hint": "Say the route number to select it.",
+      "examples": [
+        "Route one",
+        "Route two",
+        "Route three"
+      ]
+    },
+    "route_confirmation": {
+      "spoken": "Say confirm to start navigation, or cancel to go back.",
+      "hint": "Navigation starts only after your confirmation.",
+      "examples": [
+        "Confirm",
+        "Cancel",
+        "Repeat"
+      ]
+    },
+    "gps_unavailable": {
+      "spoken": "I could not get your current location. You can search for an origin or select one on the map.",
+      "hint": "Search for an origin or long-press the map to select one.",
+      "examples": [
+        "Search origin",
+        "Select on map"
+      ]
+    },
+    "not_understood": {
+      "spoken": "I did not understand. Please try again or type your destination.",
+      "hint": "Speak clearly and use a short command.",
+      "examples": [
+        "Repeat",
+        "Cancel",
+        "Type destination"
+      ]
+    },
+    "cancelled": {
+      "spoken": "Voice input was cancelled. You can type your destination.",
+      "hint": "Recording stopped; the map stays open.",
+      "examples": [
+        "Type destination",
+        "Search"
+      ]
+    },
+    "retry": {
+      "spoken": "I am trying again.",
+      "hint": "Please wait a moment.",
+      "examples": [
+        "Repeat",
+        "Cancel"
+      ]
+    },
+    "navigation_started": {
+      "spoken": "Navigation has started. Follow the route guidance.",
+      "hint": "Use voice commands to control your route.",
+      "examples": [
+        "Repeat guidance",
+        "Mute guidance",
+        "Change destination"
+      ]
+    },
+    "arrived": {
+      "spoken": "You have arrived at your destination.",
+      "hint": "Navigation is complete.",
+      "examples": [
+        "Finish"
+      ]
+    },
+    "cancel_active_navigation": {
+      "spoken": "To stop active navigation, please confirm stopping.",
+      "hint": "Cancelling a voice prompt does not stop an active route.",
+      "examples": [
+        "Confirm stop",
+        "Continue navigation"
+      ]
+    }
+  }
+}
