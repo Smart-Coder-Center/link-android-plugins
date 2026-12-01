@@ -7,7 +7,7 @@ The large MapLibre OpenGL native library is a separate signed internal runtime p
 - runtime.maplibre-android-opengl@13.8.0-link.1
 - package_type: native_runtime
 - ARM64 only; the package contains the pinned MapLibre 13.8.0 OpenGL renderer and its required native libraries, with no DEX/JAR entry point.
-- The Pro APK excludes libmaplibre.so and downloads this package through the shared resumable plugin worker the first time Maps is opened. The package is visible in Plugins so its download can be paused, resumed or cancelled.
+- The guarded Pro release workflow passes -PlinkExternalizeMapsRenderer=true, excludes the ARM64 libmaplibre.so, and downloads this package through the shared resumable plugin worker the first time Maps is opened. Local Pro builds keep MapLibre bundled by default. The package is visible in Plugins so its download can be paused, resumed or cancelled.
 - Play variants keep libmaplibre.so inside the signed APK and must never download native code from this catalog. The Android Gradle variant packaging rule and download worker enforce this distribution boundary.
 
 The Maps Java/API integration remains a small trusted host component in the APK. The large native renderer is the size-heavy payload being externalized; this avoids an unsafe attempt to dynamically load an Activity or arbitrary Java SDK classes from a plugin DEX.
