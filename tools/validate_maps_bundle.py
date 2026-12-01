@@ -71,14 +71,13 @@ require(
     "Maps bundle components must list both required locale dictionaries at 1.0.0",
 )
 
-runtime_dir = ROOT / "plugins/maps/runtime.maplibre-android-opengl"
+runtime_dir = ROOT / "plugins/maps-runtime/runtime.maplibre-android-opengl"
 runtime_manifest = read_json(runtime_dir / "plugin.json")
 require(runtime_manifest.get("id") == MAPS_RUNTIME_ID, "Wrong MapLibre runtime ID")
 require(runtime_manifest.get("kind") == "maps-runtime", "Wrong MapLibre runtime kind")
 require(runtime_manifest.get("package_type") == "native_runtime",
         "MapLibre renderer must be a signed native_runtime package")
-require(runtime_manifest.get("version") == "13.8.0-link.1", "Unexpected MapLibre runtime version")
-require(runtime_manifest.get("min_link_version") == "2.21.0", "Unexpected MapLibre minimum Link version")
+require(runtime_manifest.get("version") == "13.8.0-link.1", "Unexpected MapLibre runtime version")require(runtime_manifest.get("min_link_version") == "2.21.0", "Unexpected MapLibre minimum Link version")
 runtime_source = runtime_manifest.get("source") or {}
 require(runtime_source.get("type") == "maplibre_android_opengl"
         and runtime_source.get("version") == "13.8.0",
