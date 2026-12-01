@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PARENT_ID = "link.ai.maps"
+MAPS_RUNTIME_ID = "runtime.maplibre-android-opengl"
 CHILDREN = {
     "maps.commands.fa": ("fa", "fa-IR"),
     "maps.commands.en": ("en", "en-US"),
@@ -35,13 +36,16 @@ bundle = read_json(parent_dir / "bundle.json")
 require(parent.get("id") == PARENT_ID, "Maps parent plugin ID is incorrect")
 require(parent.get("kind") == "maps", "Maps parent kind must be 'maps'")
 require(parent.get("package_type", "data") == "data", "Maps parent must be data-only")
-require(parent.get("version") == "1.0.0", "Unexpected Maps parent version")
+require(parent.get("version") == "1.0.1", "Unexpected Maps parent version")
 require(parent.get("min_link_version") == "2.21.0", "Unexpected Maps minimum Link version")
 
 expected_dependencies = [
     {"id": plugin_id, "version": "1.0.0", "package_type": "data"}
     for plugin_id in sorted(CHILDREN)
+] + [
+    {"id": MAPS_RUNTIME_ID, "version": "13.8.0-link.1", "package_type": "native_runtime"}
 ]
+expected_dependencies.sort(key=lambda item: item["id"])
 actual_dependencies = parent.get("dependencies")
 require(
     isinstance(actual_dependencies, list)
@@ -51,17 +55,46 @@ require(
 
 require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
 require(bundle.get("feature_id") == PARENT_ID, "Maps bundle feature_id does not match parent")
-require(bundle.get("package_role") == "maps-data-bundle", "Unexpected Maps bundle package_role")
+require(bundle.get("package_role") == "maps-feature-bundle", "Unexpected Maps bundle package_role")
 expected_components = [
     {"id": plugin_id, "version": "1.0.0", "language": language, "required": True}
     for plugin_id, (language, _locale) in sorted(CHILDREN.items())
+] + [
+    {"id": MAPS_RUNTIME_ID, "version": "13.8.0-link.1",
+     "package_type": "native_runtime", "required": True}
 ]
+expected_components.sort(key=lambda item: item["id"])
 actual_components = bundle.get("components")
 require(
     isinstance(actual_components, list)
     and sorted(actual_components, key=lambda item: item.get("id", "")) == expected_components,
     "Maps bundle components must list both required locale dictionaries at 1.0.0",
 )
+
+runtime_dir = ROOT / "plugins/maps/runtime.maplibre-android-opengl"
+runtime_manifest = read_json(runtime_dir / "plugin.json")
+require(runtime_manifest.get("id") == MAPS_RUNTIME_ID, "Wrong MapLibre runtime ID")
+require(runtime_manifest.get("kind") == "maps-runtime", "Wrong MapLibre runtime kind")
+require(runtime_manifest.get("package_type") == "native_runtime",
+        "MapLibre renderer must be a signed native_runtime package")
+require(runtime_manifest.get("version") == "13.8.0-link.1", "Unexpected MapLibre runtime version")
+require(runtime_manifest.get("min_link_version") == "2.21.0", "Unexpected MapLibre minimum Link version")
+runtime_source = runtime_manifest.get("source") or {}
+require(runtime_source.get("type") == "maplibre_android_opengl"
+        and runtime_source.get("version") == "13.8.0",
+        "MapLibre runtime must use the pinned OpenGL 13.8.0 source")
+runtime = runtime_manifest.get("runtime") or {}
+require(runtime.get("engine_id") == "maplibre-native-android-opengl"
+        and runtime.get("engine_version") == "13.8.0",
+        "MapLibre runtime engine metadata is incorrect")
+require(runtime.get("abis") == ["arm64-v8a"]
+        and runtime.get("load_order") == ["lib/arm64-v8a/libmaplibre.so"]
+        and runtime.get("code_files") == [],
+        "MapLibre runtime must declare only its ARM64 native renderer")
+for path in runtime_dir.rglob("*"):
+    if path.is_file():
+        require(path.name in {"plugin.json", "LICENSE"},
+                f"Unexpected checked-in MapLibre runtime payload: {path.relative_to(ROOT)}")
 
 shared_ids = None
 shared_contracts = {}
@@ -116,4 +149,4 @@ for path in parent_dir.rglob("*"):
         require(path.suffix.lower() not in FORBIDDEN_SUFFIXES,
                 f"Executable payload is forbidden in Maps parent DATA package: {path.relative_to(ROOT)}")
 
-print("Maps bundle source validation passed: parent + Persian and English DATA dictionaries.")
+print("Maps bundle source validation passed: parent + Persian/English DATA dictionaries + signed MapLibre native runtime.")
