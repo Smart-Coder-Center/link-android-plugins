@@ -1,16 +1,17 @@
-# Link AI Maps bundle
+# Link AI Maps bundle and renderer
 
-The single user-facing plugin is `link.ai.maps` (kind `maps`). Its source package is `plugins/maps/link.ai.maps/`.
+The user-facing feature remains **Link AI Maps** (link.ai.maps, kind maps). Its locale command dictionaries remain ordinary DATA packages and are installed through the shared dependency resolver.
 
-The parent package is intentionally data-only. Its `bundle.json` describes the two locale dictionaries and its catalog dependency list pins:
+The large MapLibre OpenGL native library is a separate signed internal runtime package:
 
-- `maps.commands.fa@1.0.0`
-- `maps.commands.en@1.0.0`
+- runtime.maplibre-android-opengl@13.8.0-link.1
+- package_type: native_runtime
+- ARM64 only; the package contains the pinned MapLibre 13.8.0 OpenGL renderer and its required native libraries, with no DEX/JAR entry point.
+- The Pro APK excludes libmaplibre.so and downloads this package through the shared resumable plugin worker the first time Maps is opened. The package is visible in Plugins so its download can be paused, resumed or cancelled.
+- Play variants keep libmaplibre.so inside the signed APK and must never download native code from this catalog. The Android Gradle variant packaging rule and download worker enforce this distribution boundary.
 
-The Link plugin manager exposes the parent item only. The dictionary packages remain separate immutable ZIP releases so they can be versioned independently, but they are hidden as child dependencies in the user-facing plugin list.
+The Maps Java/API integration remains a small trusted host component in the APK. The large native renderer is the size-heavy payload being externalized; this avoids an unsafe attempt to dynamically load an Activity or arbitrary Java SDK classes from a plugin DEX.
 
-Selecting **Download Link AI Maps** resolves the parent dependency graph through Link's existing plugin download worker and dependency coordinator. The missing parent and dictionary packages are prepared in dependency-first order and activated in one installation transaction. Already installed exact versions are skipped.
+Persian ASR and TTS remain shared Link speech capabilities, not private copies inside Maps. Link AI Maps preserves the user's selected Persian speech engines. English voice recognition and speech output use Android's English engines; Persian uses Link's selected offline ASR/TTS packages and must not silently fall back to Android's default voice.
 
-Persian ASR and TTS are shared Link speech capabilities, not private copies inside the Maps bundle. Link AI Maps preserves the user's selected speech engines and installs a compatible shared engine only when needed at Maps activation.
-
-Before packaging, `.github/workflows/package-universal-plugins.yml` runs `tools/validate_maps_bundle.py` to check the parent dependency graph, both locale manifests, the shared command contract, the 12 × 10 phrase structure, and the data-only boundary. The packaging workflow is manual-dispatch only. Publishing the parent and child immutable ZIP releases and updating the public catalog requires an explicitly authorized workflow run; source commits alone do not publish packages.
+Before publishing, .github/workflows/package-universal-plugins.yml builds the MapLibre runtime from the pinned Maven Central AAR, verifies its checksum and ELF dependencies, preserves the BSD-2-Clause license, and signs the resulting native runtime package. Publishing is manual-dispatch only and requires the configured Link runtime-signing secret. Source commits alone do not publish packages or update the public catalog.
