@@ -1,0 +1,15 @@
+{
+  "id": "game.falling-blocks",
+  "name": "Link Falling Blocks",
+  "description": "Offline falling tetromino puzzle with 100 progressive stages, automatic gravity, rotation, line clears, stars, rewards and daily missions.",
+  "kind": "game",
+  "language": "und",
+  "version": "1.0.0",
+  "package_type": "data",
+  "min_link_version": "2.21.0",
+  "license": {
+    "name": "Proprietary - Smart-Coder-Center",
+    "url": "https://nalink.ir/"
+  },
+  "release_notes": "Replaces the retired 8x8 placement puzzle with the original Link Falling Blocks game. Rules and rendering remain inside the signed Link APK; this package contains JSON stage and mission data only."
+}
