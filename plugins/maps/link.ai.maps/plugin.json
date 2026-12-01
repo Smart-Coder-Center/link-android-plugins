@@ -14,14 +14,14 @@
   "dependencies": [
     {
       "id": "maps.commands.fa",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package_type": "data"
     },
     {
       "id": "maps.commands.en",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "package_type": "data"
     }
   ],
-  "release_notes": "Maps data bundle update. Installs the Persian and English command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened."
+  "release_notes": "Maps voice-flow update. Installs Persian and English dictionaries with editable spoken prompts, screen hints and command phrases."
 }
