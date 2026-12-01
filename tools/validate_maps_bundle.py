@@ -115,7 +115,8 @@ for plugin_id, (language, locale) in CHILDREN.items():
     prompts = voice_flow.get("prompts")
     required_prompts = {"welcome", "ask_destination", "destination_not_found", "destination_choices",
                         "route_choices", "route_confirmation", "gps_unavailable", "not_understood",
-                        "cancelled", "retry", "navigation_started", "arrived", "cancel_active_navigation"}
+                        "cancelled", "retry", "navigation_started", "arrived", "cancel_active_navigation",
+                        "origin_not_reached", "origin_reached"}
     require(isinstance(prompts, dict) and required_prompts.issubset(prompts),
             f"{plugin_id} is missing required voice prompts")
     for prompt_id, prompt in prompts.items():
