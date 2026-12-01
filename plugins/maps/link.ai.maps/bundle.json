@@ -10,17 +10,11 @@
       "required": true
     },
     {
-      "id": "runtime.maplibre-android-opengl",
-      "version": "13.8.0-link.1",
-      "package_type": "native_runtime",
-      "required": true
-    },
-    {
       "id": "maps.commands.en",
       "version": "1.0.0",
       "language": "en",
       "required": true
     }
   ],
-  "notes": "This descriptor is data only. The Maps host and navigation integration remain in the signed Link APK; the large MapLibre native renderer is delivered as a signed, ABI-specific runtime dependency."
+  "notes": "This descriptor is data only. The large MapLibre native renderer is delivered separately as a signed internal runtime for Pro builds; Play builds retain the renderer in the APK."
 }
