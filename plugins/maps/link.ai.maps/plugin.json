@@ -4,7 +4,7 @@
   "description": "Link AI Maps data bundle. One download installs the Persian and English offline command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
   "kind": "maps",
   "language": "und",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
@@ -23,5 +23,5 @@
       "package_type": "data"
     }
   ],
-  "release_notes": "Unified Maps data bundle. Installing this item resolves the Persian and English command dictionaries. The large MapLibre renderer is a separate signed runtime downloaded automatically by direct Pro builds on first use; Play builds retain it in the APK."
+  "release_notes": "Maps data bundle update. Installs the Persian and English command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened."
 }
