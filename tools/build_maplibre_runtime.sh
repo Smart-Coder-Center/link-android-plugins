@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
@@ -56,15 +57,28 @@ def fetch(url: str, target: Path, maximum: int) -> bytes:
 aar_path = work / "android-sdk-opengl-13.8.0.aar"
 actual_digest = fetch(expected_url, aar_path, 40 * 1024 * 1024)
 checksum_path = work / "android-sdk-opengl-13.8.0.aar.sha256"
-fetch(expected_url + ".sha256", checksum_path, 4096)
-checksum_text = checksum_path.read_text(encoding="ascii").strip()
-match = re.search(r"(?i)\b([0-9a-f]{64})\b", checksum_text)
-if not match:
-    raise SystemExit("Maven Central did not provide a valid SHA-256 checksum")
-expected_digest = bytes.fromhex(match.group(1))
-if actual_digest != expected_digest:
-    raise SystemExit("MapLibre AAR SHA-256 does not match the Maven Central checksum")
-
+try:
+    fetch(expected_url + ".sha256", checksum_path, 4096)
+    checksum_text = checksum_path.read_text(encoding="ascii").strip()
+    match = re.search(r"(?i)\b([0-9a-f]{64})\b", checksum_text)
+    if not match:
+        raise SystemExit("Maven Central returned an invalid SHA-256 checksum")
+    expected_digest = bytes.fromhex(match.group(1))
+    if actual_digest != expected_digest:
+        raise SystemExit("MapLibre AAR SHA-256 does not match the Maven Central checksum")
+except urllib.error.HTTPError as error:
+    if error.code not in (403, 404):
+        raise
+    # Maven Central publishes SHA-1 for released artifacts; compute and record SHA-256 below.
+    checksum_path = work / "android-sdk-opengl-13.8.0.aar.sha1"
+    fetch(expected_url + ".sha1", checksum_path, 4096)
+    checksum_text = checksum_path.read_text(encoding="ascii").strip()
+    match = re.search(r"(?i)\b([0-9a-f]{40})\b", checksum_text)
+    if not match:
+        raise SystemExit("Maven Central did not provide a valid SHA-1 checksum")
+    sha1 = hashlib.sha1(aar_path.read_bytes()).hexdigest()
+    if sha1.lower() != match.group(1).lower():
+        raise SystemExit("MapLibre AAR SHA-1 does not match the Maven Central checksum")
 destination = source / "lib" / "arm64-v8a"
 destination.mkdir(parents=True, exist_ok=True)
 with zipfile.ZipFile(aar_path) as archive:
