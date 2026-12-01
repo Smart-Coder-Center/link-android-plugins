@@ -117,7 +117,7 @@ PY
 
 command -v readelf >/dev/null || { echo "readelf is required to audit MapLibre ELF dependencies" >&2; exit 2; }
 
-python3 - "$SOURCE_DIR" <<'PY'
+python3 - "$SOURCE_DIR" "$WORK_DIR" <<'PY'
 import hashlib
 import json
 import re
@@ -126,6 +126,19 @@ import sys
 from pathlib import Path
 
 source = Path(sys.argv[1]).resolve()
+work = Path(sys.argv[2]).resolve()
+aar_path = work / "android-sdk-opengl-13.8.0.aar"
+sha256_path = work / "android-sdk-opengl-13.8.0.aar.sha256"
+sha1_path = work / "android-sdk-opengl-13.8.0.aar.sha1"
+if not aar_path.is_file():
+    raise SystemExit("Downloaded MapLibre AAR is missing during native runtime audit")
+actual_digest = hashlib.sha256(aar_path.read_bytes()).digest()
+if sha256_path.is_file():
+    checksum_method = "sha256"
+elif sha1_path.is_file():
+    checksum_method = "sha1"
+else:
+    raise SystemExit("Verified Maven checksum record is missing during native runtime audit")
 lib_dir = source / "lib" / "arm64-v8a"
 libraries = sorted(lib_dir.glob("*.so"))
 if not libraries or not any(item.name == "libmaplibre.so" for item in libraries):
