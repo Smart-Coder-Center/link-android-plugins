@@ -133,7 +133,7 @@ for plugin_id, (language, locale) in CHILDREN.items():
     for entry in entries:
         phrases = entry.get("phrases")
         require(isinstance(phrases, list) and 10 <= len(phrases) <= 50,
-                f"{plugin_id}/{entry.get('command_id')} must contain exactly 10 phrases")
+                f"{plugin_id}/{entry.get('command_id')} must contain between 10 and 50 phrases")
         require(all(isinstance(value, str) and value.strip() for value in phrases),
                 f"{plugin_id}/{entry.get('command_id')} contains an empty/non-text phrase")
         require(isinstance(entry.get("intent"), str) and isinstance(entry.get("action"), str),
