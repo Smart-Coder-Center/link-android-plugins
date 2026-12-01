@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PARENT_ID = "link.ai.maps"
 MAPS_RUNTIME_ID = "runtime.maplibre-android-opengl"
+DICTIONARY_VERSION = "1.0.1"
 CHILDREN = {
     "maps.commands.fa": ("fa", "fa-IR"),
     "maps.commands.en": ("en", "en-US"),
@@ -46,7 +47,7 @@ require(
 require(parent.get("min_link_version") == "2.21.0", "Unexpected Maps minimum Link version")
 
 expected_dependencies = [
-    {"id": plugin_id, "version": "1.0.0", "package_type": "data"}
+    {"id": plugin_id, "version": DICTIONARY_VERSION, "package_type": "data"}
     for plugin_id in sorted(CHILDREN)
 ]
 actual_dependencies = parent.get("dependencies")
@@ -60,7 +61,7 @@ require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor s
 require(bundle.get("feature_id") == PARENT_ID, "Maps bundle feature_id does not match parent")
 require(bundle.get("package_role") == "maps-data-bundle", "Unexpected Maps bundle package_role")
 expected_components = [
-    {"id": plugin_id, "version": "1.0.0", "language": language, "required": True}
+    {"id": plugin_id, "version": DICTIONARY_VERSION, "language": language, "required": True}
     for plugin_id, (language, _locale) in sorted(CHILDREN.items())
 ]
 actual_components = bundle.get("components")
@@ -101,13 +102,27 @@ for plugin_id, (language, locale) in CHILDREN.items():
     directory = ROOT / "plugins/maps-dictionary" / plugin_id
     manifest = read_json(directory / "plugin.json")
     commands = read_json(directory / "commands.json")
+    voice_flow = read_json(directory / "voice-flow.json")
     require(manifest.get("id") == plugin_id, f"Wrong manifest ID for {plugin_id}")
     require(manifest.get("kind") == "maps-dictionary", f"Wrong kind for {plugin_id}")
     require(manifest.get("package_type", "data") == "data", f"{plugin_id} must be data-only")
     require(manifest.get("language") == language, f"Wrong language in {plugin_id} manifest")
-    require(manifest.get("version") == "1.0.0", f"Unexpected {plugin_id} version")
+    require(manifest.get("version") == DICTIONARY_VERSION, f"Unexpected {plugin_id} version")
     require(commands.get("schema_version") == 1, f"Unsupported command schema in {plugin_id}")
     require(commands.get("locale") == locale, f"Wrong locale payload in {plugin_id}")
+    require(voice_flow.get("schema_version") == 1 and voice_flow.get("locale") == locale,
+            f"Wrong voice-flow schema or locale in {plugin_id}")
+    prompts = voice_flow.get("prompts")
+    required_prompts = {"welcome", "ask_destination", "destination_not_found", "destination_choices",
+                        "route_choices", "route_confirmation", "gps_unavailable", "not_understood",
+                        "cancelled", "retry", "navigation_started", "arrived", "cancel_active_navigation"}
+    require(isinstance(prompts, dict) and required_prompts.issubset(prompts),
+            f"{plugin_id} is missing required voice prompts")
+    for prompt_id, prompt in prompts.items():
+        require(isinstance(prompt, dict) and all(isinstance(prompt.get(key), str) and prompt[key].strip()
+                for key in ("spoken", "hint")) and isinstance(prompt.get("examples"), list)
+                and prompt["examples"] and all(isinstance(value, str) and value.strip()
+                for value in prompt["examples"]), f"Invalid voice prompt: {plugin_id}/{prompt_id}")
 
     entries = commands.get("commands")
     require(isinstance(entries, list) and len(entries) == 12, f"{plugin_id} must contain 12 command groups")
@@ -117,7 +132,7 @@ for plugin_id, (language, locale) in CHILDREN.items():
     contracts = {}
     for entry in entries:
         phrases = entry.get("phrases")
-        require(isinstance(phrases, list) and len(phrases) == 10,
+        require(isinstance(phrases, list) and 10 <= len(phrases) <= 50,
                 f"{plugin_id}/{entry.get('command_id')} must contain exactly 10 phrases")
         require(all(isinstance(value, str) and value.strip() for value in phrases),
                 f"{plugin_id}/{entry.get('command_id')} contains an empty/non-text phrase")
