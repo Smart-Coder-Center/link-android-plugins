@@ -112,6 +112,22 @@
         "Confirm stop",
         "Continue navigation"
       ]
+    },
+    "origin_not_reached": {
+      "spoken": "Move closer to the selected origin to begin navigation. The route will be kept until you reach it.",
+      "hint": "A manual origin is selected. GPS will not replace it; move to the selected point.",
+      "examples": [
+        "Show origin",
+        "Cancel voice prompt"
+      ]
+    },
+    "origin_reached": {
+      "spoken": "You have reached the selected origin. Route guidance is starting.",
+      "hint": "Navigation has started from your selected origin.",
+      "examples": [
+        "Repeat guidance",
+        "Stop navigation"
+      ]
     }
   }
 }
