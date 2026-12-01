@@ -1,0 +1,1540 @@
+{
+  "schema_version": 2,
+  "game_id": "falling-blocks",
+  "board_width": 10,
+  "board_height": 20,
+  "piece_set": [
+    "I",
+    "O",
+    "T",
+    "S",
+    "Z",
+    "J",
+    "L"
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "target_score": 350,
+      "target_lines": 3,
+      "speed_level": 1,
+      "stars": {
+        "one": 350,
+        "two": 473,
+        "three": 613
+      },
+      "rewards": {
+        "coins": 12,
+        "xp": 24
+      }
+    },
+    {
+      "stage": 2,
+      "target_score": 530,
+      "target_lines": 3,
+      "speed_level": 1,
+      "stars": {
+        "one": 530,
+        "two": 716,
+        "three": 928
+      },
+      "rewards": {
+        "coins": 14,
+        "xp": 28
+      }
+    },
+    {
+      "stage": 3,
+      "target_score": 710,
+      "target_lines": 3,
+      "speed_level": 1,
+      "stars": {
+        "one": 710,
+        "two": 959,
+        "three": 1243
+      },
+      "rewards": {
+        "coins": 16,
+        "xp": 32
+      }
+    },
+    {
+      "stage": 4,
+      "target_score": 890,
+      "target_lines": 3,
+      "speed_level": 1,
+      "stars": {
+        "one": 890,
+        "two": 1202,
+        "three": 1558
+      },
+      "rewards": {
+        "coins": 18,
+        "xp": 36
+      }
+    },
+    {
+      "stage": 5,
+      "target_score": 1070,
+      "target_lines": 3,
+      "speed_level": 1,
+      "stars": {
+        "one": 1070,
+        "two": 1445,
+        "three": 1873
+      },
+      "rewards": {
+        "coins": 20,
+        "xp": 40
+      }
+    },
+    {
+      "stage": 6,
+      "target_score": 1250,
+      "target_lines": 3,
+      "speed_level": 1,
+      "stars": {
+        "one": 1250,
+        "two": 1688,
+        "three": 2188
+      },
+      "rewards": {
+        "coins": 22,
+        "xp": 44
+      }
+    },
+    {
+      "stage": 7,
+      "target_score": 1430,
+      "target_lines": 4,
+      "speed_level": 1,
+      "stars": {
+        "one": 1430,
+        "two": 1931,
+        "three": 2503
+      },
+      "rewards": {
+        "coins": 24,
+        "xp": 48
+      }
+    },
+    {
+      "stage": 8,
+      "target_score": 1610,
+      "target_lines": 4,
+      "speed_level": 1,
+      "stars": {
+        "one": 1610,
+        "two": 2174,
+        "three": 2818
+      },
+      "rewards": {
+        "coins": 26,
+        "xp": 52
+      }
+    },
+    {
+      "stage": 9,
+      "target_score": 1790,
+      "target_lines": 4,
+      "speed_level": 1,
+      "stars": {
+        "one": 1790,
+        "two": 2417,
+        "three": 3133
+      },
+      "rewards": {
+        "coins": 28,
+        "xp": 56
+      }
+    },
+    {
+      "stage": 10,
+      "target_score": 1970,
+      "target_lines": 4,
+      "speed_level": 1,
+      "stars": {
+        "one": 1970,
+        "two": 2660,
+        "three": 3448
+      },
+      "rewards": {
+        "coins": 30,
+        "xp": 60
+      }
+    },
+    {
+      "stage": 11,
+      "target_score": 2150,
+      "target_lines": 4,
+      "speed_level": 2,
+      "stars": {
+        "one": 2150,
+        "two": 2903,
+        "three": 3763
+      },
+      "rewards": {
+        "coins": 32,
+        "xp": 64
+      }
+    },
+    {
+      "stage": 12,
+      "target_score": 2330,
+      "target_lines": 4,
+      "speed_level": 2,
+      "stars": {
+        "one": 2330,
+        "two": 3146,
+        "three": 4078
+      },
+      "rewards": {
+        "coins": 34,
+        "xp": 68
+      }
+    },
+    {
+      "stage": 13,
+      "target_score": 2510,
+      "target_lines": 5,
+      "speed_level": 2,
+      "stars": {
+        "one": 2510,
+        "two": 3389,
+        "three": 4393
+      },
+      "rewards": {
+        "coins": 36,
+        "xp": 72
+      }
+    },
+    {
+      "stage": 14,
+      "target_score": 2690,
+      "target_lines": 5,
+      "speed_level": 2,
+      "stars": {
+        "one": 2690,
+        "two": 3632,
+        "three": 4708
+      },
+      "rewards": {
+        "coins": 38,
+        "xp": 76
+      }
+    },
+    {
+      "stage": 15,
+      "target_score": 2870,
+      "target_lines": 5,
+      "speed_level": 2,
+      "stars": {
+        "one": 2870,
+        "two": 3875,
+        "three": 5023
+      },
+      "rewards": {
+        "coins": 40,
+        "xp": 80
+      }
+    },
+    {
+      "stage": 16,
+      "target_score": 3050,
+      "target_lines": 5,
+      "speed_level": 2,
+      "stars": {
+        "one": 3050,
+        "two": 4118,
+        "three": 5338
+      },
+      "rewards": {
+        "coins": 42,
+        "xp": 84
+      }
+    },
+    {
+      "stage": 17,
+      "target_score": 3230,
+      "target_lines": 5,
+      "speed_level": 2,
+      "stars": {
+        "one": 3230,
+        "two": 4361,
+        "three": 5653
+      },
+      "rewards": {
+        "coins": 44,
+        "xp": 88
+      }
+    },
+    {
+      "stage": 18,
+      "target_score": 3410,
+      "target_lines": 5,
+      "speed_level": 2,
+      "stars": {
+        "one": 3410,
+        "two": 4604,
+        "three": 5968
+      },
+      "rewards": {
+        "coins": 46,
+        "xp": 92
+      }
+    },
+    {
+      "stage": 19,
+      "target_score": 3590,
+      "target_lines": 6,
+      "speed_level": 2,
+      "stars": {
+        "one": 3590,
+        "two": 4847,
+        "three": 6283
+      },
+      "rewards": {
+        "coins": 48,
+        "xp": 96
+      }
+    },
+    {
+      "stage": 20,
+      "target_score": 3770,
+      "target_lines": 6,
+      "speed_level": 2,
+      "stars": {
+        "one": 3770,
+        "two": 5090,
+        "three": 6598
+      },
+      "rewards": {
+        "coins": 50,
+        "xp": 100
+      }
+    },
+    {
+      "stage": 21,
+      "target_score": 3950,
+      "target_lines": 6,
+      "speed_level": 3,
+      "stars": {
+        "one": 3950,
+        "two": 5333,
+        "three": 6913
+      },
+      "rewards": {
+        "coins": 52,
+        "xp": 104
+      }
+    },
+    {
+      "stage": 22,
+      "target_score": 4130,
+      "target_lines": 6,
+      "speed_level": 3,
+      "stars": {
+        "one": 4130,
+        "two": 5576,
+        "three": 7228
+      },
+      "rewards": {
+        "coins": 54,
+        "xp": 108
+      }
+    },
+    {
+      "stage": 23,
+      "target_score": 4310,
+      "target_lines": 6,
+      "speed_level": 3,
+      "stars": {
+        "one": 4310,
+        "two": 5819,
+        "three": 7543
+      },
+      "rewards": {
+        "coins": 56,
+        "xp": 112
+      }
+    },
+    {
+      "stage": 24,
+      "target_score": 4490,
+      "target_lines": 6,
+      "speed_level": 3,
+      "stars": {
+        "one": 4490,
+        "two": 6062,
+        "three": 7858
+      },
+      "rewards": {
+        "coins": 58,
+        "xp": 116
+      }
+    },
+    {
+      "stage": 25,
+      "target_score": 4670,
+      "target_lines": 7,
+      "speed_level": 3,
+      "stars": {
+        "one": 4670,
+        "two": 6305,
+        "three": 8173
+      },
+      "rewards": {
+        "coins": 60,
+        "xp": 120
+      }
+    },
+    {
+      "stage": 26,
+      "target_score": 4850,
+      "target_lines": 7,
+      "speed_level": 3,
+      "stars": {
+        "one": 4850,
+        "two": 6548,
+        "three": 8488
+      },
+      "rewards": {
+        "coins": 62,
+        "xp": 124
+      }
+    },
+    {
+      "stage": 27,
+      "target_score": 5030,
+      "target_lines": 7,
+      "speed_level": 3,
+      "stars": {
+        "one": 5030,
+        "two": 6791,
+        "three": 8803
+      },
+      "rewards": {
+        "coins": 64,
+        "xp": 128
+      }
+    },
+    {
+      "stage": 28,
+      "target_score": 5210,
+      "target_lines": 7,
+      "speed_level": 3,
+      "stars": {
+        "one": 5210,
+        "two": 7034,
+        "three": 9118
+      },
+      "rewards": {
+        "coins": 66,
+        "xp": 132
+      }
+    },
+    {
+      "stage": 29,
+      "target_score": 5390,
+      "target_lines": 7,
+      "speed_level": 3,
+      "stars": {
+        "one": 5390,
+        "two": 7277,
+        "three": 9433
+      },
+      "rewards": {
+        "coins": 68,
+        "xp": 136
+      }
+    },
+    {
+      "stage": 30,
+      "target_score": 5570,
+      "target_lines": 7,
+      "speed_level": 3,
+      "stars": {
+        "one": 5570,
+        "two": 7520,
+        "three": 9748
+      },
+      "rewards": {
+        "coins": 70,
+        "xp": 140
+      }
+    },
+    {
+      "stage": 31,
+      "target_score": 5750,
+      "target_lines": 8,
+      "speed_level": 4,
+      "stars": {
+        "one": 5750,
+        "two": 7763,
+        "three": 10063
+      },
+      "rewards": {
+        "coins": 72,
+        "xp": 144
+      }
+    },
+    {
+      "stage": 32,
+      "target_score": 5930,
+      "target_lines": 8,
+      "speed_level": 4,
+      "stars": {
+        "one": 5930,
+        "two": 8006,
+        "three": 10378
+      },
+      "rewards": {
+        "coins": 74,
+        "xp": 148
+      }
+    },
+    {
+      "stage": 33,
+      "target_score": 6110,
+      "target_lines": 8,
+      "speed_level": 4,
+      "stars": {
+        "one": 6110,
+        "two": 8249,
+        "three": 10693
+      },
+      "rewards": {
+        "coins": 76,
+        "xp": 152
+      }
+    },
+    {
+      "stage": 34,
+      "target_score": 6290,
+      "target_lines": 8,
+      "speed_level": 4,
+      "stars": {
+        "one": 6290,
+        "two": 8492,
+        "three": 11008
+      },
+      "rewards": {
+        "coins": 78,
+        "xp": 156
+      }
+    },
+    {
+      "stage": 35,
+      "target_score": 6470,
+      "target_lines": 8,
+      "speed_level": 4,
+      "stars": {
+        "one": 6470,
+        "two": 8735,
+        "three": 11323
+      },
+      "rewards": {
+        "coins": 80,
+        "xp": 160
+      }
+    },
+    {
+      "stage": 36,
+      "target_score": 6650,
+      "target_lines": 8,
+      "speed_level": 4,
+      "stars": {
+        "one": 6650,
+        "two": 8978,
+        "three": 11638
+      },
+      "rewards": {
+        "coins": 82,
+        "xp": 164
+      }
+    },
+    {
+      "stage": 37,
+      "target_score": 6830,
+      "target_lines": 9,
+      "speed_level": 4,
+      "stars": {
+        "one": 6830,
+        "two": 9221,
+        "three": 11953
+      },
+      "rewards": {
+        "coins": 84,
+        "xp": 168
+      }
+    },
+    {
+      "stage": 38,
+      "target_score": 7010,
+      "target_lines": 9,
+      "speed_level": 4,
+      "stars": {
+        "one": 7010,
+        "two": 9464,
+        "three": 12268
+      },
+      "rewards": {
+        "coins": 86,
+        "xp": 172
+      }
+    },
+    {
+      "stage": 39,
+      "target_score": 7190,
+      "target_lines": 9,
+      "speed_level": 4,
+      "stars": {
+        "one": 7190,
+        "two": 9707,
+        "three": 12583
+      },
+      "rewards": {
+        "coins": 88,
+        "xp": 176
+      }
+    },
+    {
+      "stage": 40,
+      "target_score": 7370,
+      "target_lines": 9,
+      "speed_level": 4,
+      "stars": {
+        "one": 7370,
+        "two": 9950,
+        "three": 12898
+      },
+      "rewards": {
+        "coins": 90,
+        "xp": 180
+      }
+    },
+    {
+      "stage": 41,
+      "target_score": 7550,
+      "target_lines": 9,
+      "speed_level": 5,
+      "stars": {
+        "one": 7550,
+        "two": 10193,
+        "three": 13213
+      },
+      "rewards": {
+        "coins": 92,
+        "xp": 184
+      }
+    },
+    {
+      "stage": 42,
+      "target_score": 7730,
+      "target_lines": 9,
+      "speed_level": 5,
+      "stars": {
+        "one": 7730,
+        "two": 10436,
+        "three": 13528
+      },
+      "rewards": {
+        "coins": 94,
+        "xp": 188
+      }
+    },
+    {
+      "stage": 43,
+      "target_score": 7910,
+      "target_lines": 10,
+      "speed_level": 5,
+      "stars": {
+        "one": 7910,
+        "two": 10679,
+        "three": 13843
+      },
+      "rewards": {
+        "coins": 96,
+        "xp": 192
+      }
+    },
+    {
+      "stage": 44,
+      "target_score": 8090,
+      "target_lines": 10,
+      "speed_level": 5,
+      "stars": {
+        "one": 8090,
+        "two": 10922,
+        "three": 14158
+      },
+      "rewards": {
+        "coins": 98,
+        "xp": 196
+      }
+    },
+    {
+      "stage": 45,
+      "target_score": 8270,
+      "target_lines": 10,
+      "speed_level": 5,
+      "stars": {
+        "one": 8270,
+        "two": 11165,
+        "three": 14473
+      },
+      "rewards": {
+        "coins": 100,
+        "xp": 200
+      }
+    },
+    {
+      "stage": 46,
+      "target_score": 8450,
+      "target_lines": 10,
+      "speed_level": 5,
+      "stars": {
+        "one": 8450,
+        "two": 11408,
+        "three": 14788
+      },
+      "rewards": {
+        "coins": 102,
+        "xp": 204
+      }
+    },
+    {
+      "stage": 47,
+      "target_score": 8630,
+      "target_lines": 10,
+      "speed_level": 5,
+      "stars": {
+        "one": 8630,
+        "two": 11651,
+        "three": 15103
+      },
+      "rewards": {
+        "coins": 104,
+        "xp": 208
+      }
+    },
+    {
+      "stage": 48,
+      "target_score": 8810,
+      "target_lines": 10,
+      "speed_level": 5,
+      "stars": {
+        "one": 8810,
+        "two": 11894,
+        "three": 15418
+      },
+      "rewards": {
+        "coins": 106,
+        "xp": 212
+      }
+    },
+    {
+      "stage": 49,
+      "target_score": 8990,
+      "target_lines": 11,
+      "speed_level": 5,
+      "stars": {
+        "one": 8990,
+        "two": 12137,
+        "three": 15733
+      },
+      "rewards": {
+        "coins": 108,
+        "xp": 216
+      }
+    },
+    {
+      "stage": 50,
+      "target_score": 9170,
+      "target_lines": 11,
+      "speed_level": 5,
+      "stars": {
+        "one": 9170,
+        "two": 12380,
+        "three": 16048
+      },
+      "rewards": {
+        "coins": 110,
+        "xp": 220
+      }
+    },
+    {
+      "stage": 51,
+      "target_score": 9350,
+      "target_lines": 11,
+      "speed_level": 6,
+      "stars": {
+        "one": 9350,
+        "two": 12623,
+        "three": 16363
+      },
+      "rewards": {
+        "coins": 112,
+        "xp": 224
+      }
+    },
+    {
+      "stage": 52,
+      "target_score": 9530,
+      "target_lines": 11,
+      "speed_level": 6,
+      "stars": {
+        "one": 9530,
+        "two": 12866,
+        "three": 16678
+      },
+      "rewards": {
+        "coins": 114,
+        "xp": 228
+      }
+    },
+    {
+      "stage": 53,
+      "target_score": 9710,
+      "target_lines": 11,
+      "speed_level": 6,
+      "stars": {
+        "one": 9710,
+        "two": 13109,
+        "three": 16993
+      },
+      "rewards": {
+        "coins": 116,
+        "xp": 232
+      }
+    },
+    {
+      "stage": 54,
+      "target_score": 9890,
+      "target_lines": 11,
+      "speed_level": 6,
+      "stars": {
+        "one": 9890,
+        "two": 13352,
+        "three": 17308
+      },
+      "rewards": {
+        "coins": 118,
+        "xp": 236
+      }
+    },
+    {
+      "stage": 55,
+      "target_score": 10070,
+      "target_lines": 12,
+      "speed_level": 6,
+      "stars": {
+        "one": 10070,
+        "two": 13595,
+        "three": 17623
+      },
+      "rewards": {
+        "coins": 120,
+        "xp": 240
+      }
+    },
+    {
+      "stage": 56,
+      "target_score": 10250,
+      "target_lines": 12,
+      "speed_level": 6,
+      "stars": {
+        "one": 10250,
+        "two": 13838,
+        "three": 17938
+      },
+      "rewards": {
+        "coins": 122,
+        "xp": 244
+      }
+    },
+    {
+      "stage": 57,
+      "target_score": 10430,
+      "target_lines": 12,
+      "speed_level": 6,
+      "stars": {
+        "one": 10430,
+        "two": 14081,
+        "three": 18253
+      },
+      "rewards": {
+        "coins": 124,
+        "xp": 248
+      }
+    },
+    {
+      "stage": 58,
+      "target_score": 10610,
+      "target_lines": 12,
+      "speed_level": 6,
+      "stars": {
+        "one": 10610,
+        "two": 14324,
+        "three": 18568
+      },
+      "rewards": {
+        "coins": 126,
+        "xp": 252
+      }
+    },
+    {
+      "stage": 59,
+      "target_score": 10790,
+      "target_lines": 12,
+      "speed_level": 6,
+      "stars": {
+        "one": 10790,
+        "two": 14567,
+        "three": 18883
+      },
+      "rewards": {
+        "coins": 128,
+        "xp": 256
+      }
+    },
+    {
+      "stage": 60,
+      "target_score": 10970,
+      "target_lines": 12,
+      "speed_level": 6,
+      "stars": {
+        "one": 10970,
+        "two": 14810,
+        "three": 19198
+      },
+      "rewards": {
+        "coins": 130,
+        "xp": 260
+      }
+    },
+    {
+      "stage": 61,
+      "target_score": 11150,
+      "target_lines": 13,
+      "speed_level": 7,
+      "stars": {
+        "one": 11150,
+        "two": 15053,
+        "three": 19513
+      },
+      "rewards": {
+        "coins": 132,
+        "xp": 264
+      }
+    },
+    {
+      "stage": 62,
+      "target_score": 11330,
+      "target_lines": 13,
+      "speed_level": 7,
+      "stars": {
+        "one": 11330,
+        "two": 15296,
+        "three": 19828
+      },
+      "rewards": {
+        "coins": 134,
+        "xp": 268
+      }
+    },
+    {
+      "stage": 63,
+      "target_score": 11510,
+      "target_lines": 13,
+      "speed_level": 7,
+      "stars": {
+        "one": 11510,
+        "two": 15539,
+        "three": 20143
+      },
+      "rewards": {
+        "coins": 136,
+        "xp": 272
+      }
+    },
+    {
+      "stage": 64,
+      "target_score": 11690,
+      "target_lines": 13,
+      "speed_level": 7,
+      "stars": {
+        "one": 11690,
+        "two": 15782,
+        "three": 20458
+      },
+      "rewards": {
+        "coins": 138,
+        "xp": 276
+      }
+    },
+    {
+      "stage": 65,
+      "target_score": 11870,
+      "target_lines": 13,
+      "speed_level": 7,
+      "stars": {
+        "one": 11870,
+        "two": 16025,
+        "three": 20773
+      },
+      "rewards": {
+        "coins": 140,
+        "xp": 280
+      }
+    },
+    {
+      "stage": 66,
+      "target_score": 12050,
+      "target_lines": 13,
+      "speed_level": 7,
+      "stars": {
+        "one": 12050,
+        "two": 16268,
+        "three": 21088
+      },
+      "rewards": {
+        "coins": 142,
+        "xp": 284
+      }
+    },
+    {
+      "stage": 67,
+      "target_score": 12230,
+      "target_lines": 14,
+      "speed_level": 7,
+      "stars": {
+        "one": 12230,
+        "two": 16511,
+        "three": 21403
+      },
+      "rewards": {
+        "coins": 144,
+        "xp": 288
+      }
+    },
+    {
+      "stage": 68,
+      "target_score": 12410,
+      "target_lines": 14,
+      "speed_level": 7,
+      "stars": {
+        "one": 12410,
+        "two": 16754,
+        "three": 21718
+      },
+      "rewards": {
+        "coins": 146,
+        "xp": 292
+      }
+    },
+    {
+      "stage": 69,
+      "target_score": 12590,
+      "target_lines": 14,
+      "speed_level": 7,
+      "stars": {
+        "one": 12590,
+        "two": 16997,
+        "three": 22033
+      },
+      "rewards": {
+        "coins": 148,
+        "xp": 296
+      }
+    },
+    {
+      "stage": 70,
+      "target_score": 12770,
+      "target_lines": 14,
+      "speed_level": 7,
+      "stars": {
+        "one": 12770,
+        "two": 17240,
+        "three": 22348
+      },
+      "rewards": {
+        "coins": 150,
+        "xp": 300
+      }
+    },
+    {
+      "stage": 71,
+      "target_score": 12950,
+      "target_lines": 14,
+      "speed_level": 8,
+      "stars": {
+        "one": 12950,
+        "two": 17483,
+        "three": 22663
+      },
+      "rewards": {
+        "coins": 152,
+        "xp": 304
+      }
+    },
+    {
+      "stage": 72,
+      "target_score": 13130,
+      "target_lines": 14,
+      "speed_level": 8,
+      "stars": {
+        "one": 13130,
+        "two": 17726,
+        "three": 22978
+      },
+      "rewards": {
+        "coins": 154,
+        "xp": 308
+      }
+    },
+    {
+      "stage": 73,
+      "target_score": 13310,
+      "target_lines": 15,
+      "speed_level": 8,
+      "stars": {
+        "one": 13310,
+        "two": 17969,
+        "three": 23293
+      },
+      "rewards": {
+        "coins": 156,
+        "xp": 312
+      }
+    },
+    {
+      "stage": 74,
+      "target_score": 13490,
+      "target_lines": 15,
+      "speed_level": 8,
+      "stars": {
+        "one": 13490,
+        "two": 18212,
+        "three": 23608
+      },
+      "rewards": {
+        "coins": 158,
+        "xp": 316
+      }
+    },
+    {
+      "stage": 75,
+      "target_score": 13670,
+      "target_lines": 15,
+      "speed_level": 8,
+      "stars": {
+        "one": 13670,
+        "two": 18455,
+        "three": 23923
+      },
+      "rewards": {
+        "coins": 160,
+        "xp": 320
+      }
+    },
+    {
+      "stage": 76,
+      "target_score": 13850,
+      "target_lines": 15,
+      "speed_level": 8,
+      "stars": {
+        "one": 13850,
+        "two": 18698,
+        "three": 24238
+      },
+      "rewards": {
+        "coins": 162,
+        "xp": 324
+      }
+    },
+    {
+      "stage": 77,
+      "target_score": 14030,
+      "target_lines": 15,
+      "speed_level": 8,
+      "stars": {
+        "one": 14030,
+        "two": 18941,
+        "three": 24553
+      },
+      "rewards": {
+        "coins": 164,
+        "xp": 328
+      }
+    },
+    {
+      "stage": 78,
+      "target_score": 14210,
+      "target_lines": 15,
+      "speed_level": 8,
+      "stars": {
+        "one": 14210,
+        "two": 19184,
+        "three": 24868
+      },
+      "rewards": {
+        "coins": 166,
+        "xp": 332
+      }
+    },
+    {
+      "stage": 79,
+      "target_score": 14390,
+      "target_lines": 16,
+      "speed_level": 8,
+      "stars": {
+        "one": 14390,
+        "two": 19427,
+        "three": 25183
+      },
+      "rewards": {
+        "coins": 168,
+        "xp": 336
+      }
+    },
+    {
+      "stage": 80,
+      "target_score": 14570,
+      "target_lines": 16,
+      "speed_level": 8,
+      "stars": {
+        "one": 14570,
+        "two": 19670,
+        "three": 25498
+      },
+      "rewards": {
+        "coins": 170,
+        "xp": 340
+      }
+    },
+    {
+      "stage": 81,
+      "target_score": 14750,
+      "target_lines": 16,
+      "speed_level": 9,
+      "stars": {
+        "one": 14750,
+        "two": 19913,
+        "three": 25813
+      },
+      "rewards": {
+        "coins": 172,
+        "xp": 344
+      }
+    },
+    {
+      "stage": 82,
+      "target_score": 14930,
+      "target_lines": 16,
+      "speed_level": 9,
+      "stars": {
+        "one": 14930,
+        "two": 20156,
+        "three": 26128
+      },
+      "rewards": {
+        "coins": 174,
+        "xp": 348
+      }
+    },
+    {
+      "stage": 83,
+      "target_score": 15110,
+      "target_lines": 16,
+      "speed_level": 9,
+      "stars": {
+        "one": 15110,
+        "two": 20399,
+        "three": 26443
+      },
+      "rewards": {
+        "coins": 176,
+        "xp": 352
+      }
+    },
+    {
+      "stage": 84,
+      "target_score": 15290,
+      "target_lines": 16,
+      "speed_level": 9,
+      "stars": {
+        "one": 15290,
+        "two": 20642,
+        "three": 26758
+      },
+      "rewards": {
+        "coins": 178,
+        "xp": 356
+      }
+    },
+    {
+      "stage": 85,
+      "target_score": 15470,
+      "target_lines": 17,
+      "speed_level": 9,
+      "stars": {
+        "one": 15470,
+        "two": 20885,
+        "three": 27073
+      },
+      "rewards": {
+        "coins": 180,
+        "xp": 360
+      }
+    },
+    {
+      "stage": 86,
+      "target_score": 15650,
+      "target_lines": 17,
+      "speed_level": 9,
+      "stars": {
+        "one": 15650,
+        "two": 21128,
+        "three": 27388
+      },
+      "rewards": {
+        "coins": 182,
+        "xp": 364
+      }
+    },
+    {
+      "stage": 87,
+      "target_score": 15830,
+      "target_lines": 17,
+      "speed_level": 9,
+      "stars": {
+        "one": 15830,
+        "two": 21371,
+        "three": 27703
+      },
+      "rewards": {
+        "coins": 184,
+        "xp": 368
+      }
+    },
+    {
+      "stage": 88,
+      "target_score": 16010,
+      "target_lines": 17,
+      "speed_level": 9,
+      "stars": {
+        "one": 16010,
+        "two": 21614,
+        "three": 28018
+      },
+      "rewards": {
+        "coins": 186,
+        "xp": 372
+      }
+    },
+    {
+      "stage": 89,
+      "target_score": 16190,
+      "target_lines": 17,
+      "speed_level": 9,
+      "stars": {
+        "one": 16190,
+        "two": 21857,
+        "three": 28333
+      },
+      "rewards": {
+        "coins": 188,
+        "xp": 376
+      }
+    },
+    {
+      "stage": 90,
+      "target_score": 16370,
+      "target_lines": 17,
+      "speed_level": 9,
+      "stars": {
+        "one": 16370,
+        "two": 22100,
+        "three": 28648
+      },
+      "rewards": {
+        "coins": 190,
+        "xp": 380
+      }
+    },
+    {
+      "stage": 91,
+      "target_score": 16550,
+      "target_lines": 18,
+      "speed_level": 10,
+      "stars": {
+        "one": 16550,
+        "two": 22343,
+        "three": 28963
+      },
+      "rewards": {
+        "coins": 192,
+        "xp": 384
+      }
+    },
+    {
+      "stage": 92,
+      "target_score": 16730,
+      "target_lines": 18,
+      "speed_level": 10,
+      "stars": {
+        "one": 16730,
+        "two": 22586,
+        "three": 29278
+      },
+      "rewards": {
+        "coins": 194,
+        "xp": 388
+      }
+    },
+    {
+      "stage": 93,
+      "target_score": 16910,
+      "target_lines": 18,
+      "speed_level": 10,
+      "stars": {
+        "one": 16910,
+        "two": 22829,
+        "three": 29593
+      },
+      "rewards": {
+        "coins": 196,
+        "xp": 392
+      }
+    },
+    {
+      "stage": 94,
+      "target_score": 17090,
+      "target_lines": 18,
+      "speed_level": 10,
+      "stars": {
+        "one": 17090,
+        "two": 23072,
+        "three": 29908
+      },
+      "rewards": {
+        "coins": 198,
+        "xp": 396
+      }
+    },
+    {
+      "stage": 95,
+      "target_score": 17270,
+      "target_lines": 18,
+      "speed_level": 10,
+      "stars": {
+        "one": 17270,
+        "two": 23315,
+        "three": 30223
+      },
+      "rewards": {
+        "coins": 200,
+        "xp": 400
+      }
+    },
+    {
+      "stage": 96,
+      "target_score": 17450,
+      "target_lines": 18,
+      "speed_level": 10,
+      "stars": {
+        "one": 17450,
+        "two": 23558,
+        "three": 30538
+      },
+      "rewards": {
+        "coins": 202,
+        "xp": 404
+      }
+    },
+    {
+      "stage": 97,
+      "target_score": 17630,
+      "target_lines": 19,
+      "speed_level": 10,
+      "stars": {
+        "one": 17630,
+        "two": 23801,
+        "three": 30853
+      },
+      "rewards": {
+        "coins": 204,
+        "xp": 408
+      }
+    },
+    {
+      "stage": 98,
+      "target_score": 17810,
+      "target_lines": 19,
+      "speed_level": 10,
+      "stars": {
+        "one": 17810,
+        "two": 24044,
+        "three": 31168
+      },
+      "rewards": {
+        "coins": 206,
+        "xp": 412
+      }
+    },
+    {
+      "stage": 99,
+      "target_score": 17990,
+      "target_lines": 19,
+      "speed_level": 10,
+      "stars": {
+        "one": 17990,
+        "two": 24287,
+        "three": 31483
+      },
+      "rewards": {
+        "coins": 208,
+        "xp": 416
+      }
+    },
+    {
+      "stage": 100,
+      "target_score": 18170,
+      "target_lines": 19,
+      "speed_level": 10,
+      "stars": {
+        "one": 18170,
+        "two": 24530,
+        "three": 31798
+      },
+      "rewards": {
+        "coins": 210,
+        "xp": 420
+      }
+    }
+  ],
+  "daily_missions": [
+    {
+      "id": "daily-clear-rows",
+      "type": "clear_lines",
+      "target": 8,
+      "reward_coins": 18,
+      "reward_xp": 35
+    },
+    {
+      "id": "daily-score",
+      "type": "score_points",
+      "target": 1500,
+      "reward_coins": 20,
+      "reward_xp": 40
+    },
+    {
+      "id": "daily-combo",
+      "type": "reach_combo",
+      "target": 3,
+      "reward_coins": 24,
+      "reward_xp": 45
+    }
+  ]
+}
