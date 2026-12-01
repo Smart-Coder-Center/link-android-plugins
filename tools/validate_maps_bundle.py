@@ -54,7 +54,7 @@ actual_dependencies = parent.get("dependencies")
 require(
     isinstance(actual_dependencies, list)
     and sorted(actual_dependencies, key=lambda item: item.get("id", "")) == expected_dependencies,
-    "Maps parent dependencies must be exactly the Persian and English dictionary DATA packages at 1.0.0",
+    "Maps parent dependencies must be exactly the Persian and English dictionary DATA packages at 1.0.1",
 )
 
 require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
