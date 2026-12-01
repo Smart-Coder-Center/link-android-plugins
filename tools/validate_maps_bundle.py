@@ -36,16 +36,13 @@ bundle = read_json(parent_dir / "bundle.json")
 require(parent.get("id") == PARENT_ID, "Maps parent plugin ID is incorrect")
 require(parent.get("kind") == "maps", "Maps parent kind must be 'maps'")
 require(parent.get("package_type", "data") == "data", "Maps parent must be data-only")
-require(parent.get("version") == "1.0.1", "Unexpected Maps parent version")
+require(parent.get("version") == "1.0.0", "Unexpected Maps parent version")
 require(parent.get("min_link_version") == "2.21.0", "Unexpected Maps minimum Link version")
 
 expected_dependencies = [
     {"id": plugin_id, "version": "1.0.0", "package_type": "data"}
     for plugin_id in sorted(CHILDREN)
-] + [
-    {"id": MAPS_RUNTIME_ID, "version": "13.8.0-link.1", "package_type": "native_runtime"}
 ]
-expected_dependencies.sort(key=lambda item: item["id"])
 actual_dependencies = parent.get("dependencies")
 require(
     isinstance(actual_dependencies, list)
@@ -55,15 +52,11 @@ require(
 
 require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
 require(bundle.get("feature_id") == PARENT_ID, "Maps bundle feature_id does not match parent")
-require(bundle.get("package_role") == "maps-feature-bundle", "Unexpected Maps bundle package_role")
+require(bundle.get("package_role") == "maps-data-bundle", "Unexpected Maps bundle package_role")
 expected_components = [
     {"id": plugin_id, "version": "1.0.0", "language": language, "required": True}
     for plugin_id, (language, _locale) in sorted(CHILDREN.items())
-] + [
-    {"id": MAPS_RUNTIME_ID, "version": "13.8.0-link.1",
-     "package_type": "native_runtime", "required": True}
 ]
-expected_components.sort(key=lambda item: item["id"])
 actual_components = bundle.get("components")
 require(
     isinstance(actual_components, list)
