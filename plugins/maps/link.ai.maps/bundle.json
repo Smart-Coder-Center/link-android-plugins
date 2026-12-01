@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "feature_id": "link.ai.maps",
-  "package_role": "maps-feature-bundle",
+  "package_role": "maps-data-bundle",
   "components": [
     {
       "id": "maps.commands.fa",
