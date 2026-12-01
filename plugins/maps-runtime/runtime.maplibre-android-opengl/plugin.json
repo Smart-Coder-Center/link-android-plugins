@@ -1,0 +1,32 @@
+{
+  "id": "runtime.maplibre-android-opengl",
+  "name": "Link Maps Renderer",
+  "description": "OpenGL map rendering engine downloaded with Link AI Maps when first needed.",
+  "kind": "maps-runtime",
+  "language": "und",
+  "version": "13.8.0-link.1",
+  "package_type": "native_runtime",
+  "min_link_version": "2.21.0",
+  "runtime": {
+    "engine_id": "maplibre-native-android-opengl",
+    "engine_version": "13.8.0",
+    "abis": [
+      "arm64-v8a"
+    ],
+    "load_order": [
+      "lib/arm64-v8a/libmaplibre.so"
+    ],
+    "code_files": []
+  },
+  "license": {
+    "name": "BSD-2-Clause",
+    "url": "https://opensource.org/licenses/BSD-2-Clause",
+    "attribution": "MapLibre Native Android 13.8.0"
+  },
+  "release_notes": "Moves the large MapLibre OpenGL native renderer out of the base APK. Link AI Maps downloads and verifies this runtime through the shared signed plugin installer.",
+  "source": {
+    "type": "maplibre_android_opengl",
+    "version": "13.8.0",
+    "url": "https://repo.maven.apache.org/maven2/org/maplibre/gl/android-sdk-opengl/13.8.0/android-sdk-opengl-13.8.0.aar"
+  }
+}
