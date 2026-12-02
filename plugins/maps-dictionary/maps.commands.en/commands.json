@@ -26,6 +26,11 @@
       "phrases": [
         "Go to {destination}",
         "Go to the {destination}",
+        "Come to {destination}",
+        "Bring me to {destination}",
+        "Drive me to {destination}",
+        "Head to {destination}",
+        "Let's head to {destination}",
         "I want to go to {destination}",
         "Take me to {destination}",
         "Find a route to {destination}",
@@ -204,13 +209,19 @@
         "Go home",
         "Take me home",
         "Set home as my destination",
+        "Go to my house",
+        "Take me to my house",
         "Go to work",
         "Take me to work",
         "Set work as my destination",
         "Show my saved places",
         "Go to my favorite place",
         "Navigate to a saved address",
-        "Choose one of my saved places"
+        "Choose one of my saved places",
+        "Take me to the office",
+        "Go to my office",
+        "Go to my company",
+        "Take me to work"
       ]
     },
     {
