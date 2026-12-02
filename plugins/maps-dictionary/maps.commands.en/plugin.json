@@ -4,12 +4,12 @@
   "description": "Offline English voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
   "kind": "maps-dictionary",
   "language": "en",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Maps voice-flow update. Includes editable localized spoken prompts, on-screen hints and examples alongside the deterministic command dictionary."
+  "release_notes": "Expanded place/navigation vocabulary and conservative per-word ASR correction at 75% similarity; added home/work destination aliases."
 }
