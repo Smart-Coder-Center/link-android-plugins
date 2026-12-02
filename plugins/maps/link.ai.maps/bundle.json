@@ -5,13 +5,13 @@
   "components": [
     {
       "id": "maps.commands.fa",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "language": "fa",
       "required": true
     },
     {
       "id": "maps.commands.en",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "language": "en",
       "required": true
     }
