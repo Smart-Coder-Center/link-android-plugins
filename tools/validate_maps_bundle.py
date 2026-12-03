@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PARENT_ID = "link.ai.maps"
 MAPS_RUNTIME_ID = "runtime.maplibre-android-opengl"
-DICTIONARY_VERSION = "1.0.2"
+DICTIONARY_VERSION = "1.0.3"
 CHILDREN = {
     "maps.commands.fa": ("fa", "fa-IR"),
     "maps.commands.en": ("en", "en-US"),
@@ -54,7 +54,7 @@ actual_dependencies = parent.get("dependencies")
 require(
     isinstance(actual_dependencies, list)
     and sorted(actual_dependencies, key=lambda item: item.get("id", "")) == expected_dependencies,
-    "Maps parent dependencies must be exactly the Persian and English dictionary DATA packages at 1.0.2",
+    "Maps parent dependencies must be exactly the Persian and English dictionary DATA packages at 1.0.3",
 )
 
 require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
@@ -68,7 +68,7 @@ actual_components = bundle.get("components")
 require(
     isinstance(actual_components, list)
     and sorted(actual_components, key=lambda item: item.get("id", "")) == expected_components,
-    "Maps bundle components must list both required locale dictionaries at 1.0.2",
+    "Maps bundle components must list both required locale dictionaries at 1.0.3",
 )
 
 runtime_dir = ROOT / "plugins/maps-runtime/runtime.maplibre-android-opengl"
