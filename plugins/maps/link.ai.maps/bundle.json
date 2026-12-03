@@ -5,16 +5,16 @@
   "components": [
     {
       "id": "maps.commands.fa",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "language": "fa",
       "required": true
     },
     {
       "id": "maps.commands.en",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "language": "en",
       "required": true
     }
   ],
-  "notes": "Voice-flow JSON and expanded word-level correction vocabulary are packaged with each locale dictionary. Package release 1.0.3 forces refreshed dictionary delivery. The large MapLibre native renderer is delivered separately as a signed internal runtime for Pro builds; Play builds retain the renderer in the APK."
+  "notes": "Unified package: Persian and English commands.json and voice-flow.json are embedded under fa/ and en/ in the Link AI Maps archive. The renderer remains an internal signed runtime dependency."
 }
