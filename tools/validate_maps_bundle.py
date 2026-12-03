@@ -58,7 +58,7 @@ actual_components = bundle.get("components")
 require(
     isinstance(actual_components, list)
     and sorted(actual_components, key=lambda item: item.get("id", "")) == expected_components,
-    "Maps bundle components must list both required locale dictionaries at 1.0.3",
+    "Maps bundle components must list both required locale dictionaries at 1.0.4",
 )
 
 runtime_dir = ROOT / "plugins/maps-runtime/runtime.maplibre-android-opengl"
