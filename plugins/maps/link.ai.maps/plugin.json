@@ -4,7 +4,7 @@
   "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
   "kind": "maps",
   "language": "und",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
@@ -23,5 +23,5 @@
       "package_type": "data"
     }
   ],
-  "release_notes": "Maps dictionary update: expanded Persian/English place and navigation vocabulary with conservative word-level speech correction and additional home/work phrases."
+  "release_notes": "Maps dictionary package release 1.0.3: refresh Persian/English vocabulary, 75% word-level speech correction settings, and home/work aliases."
 }
