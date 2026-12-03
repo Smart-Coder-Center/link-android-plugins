@@ -14,12 +14,12 @@
   "dependencies": [
     {
       "id": "maps.commands.fa",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "package_type": "data"
     },
     {
       "id": "maps.commands.en",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "package_type": "data"
     }
   ],
