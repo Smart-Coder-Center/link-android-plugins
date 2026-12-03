@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PARENT_ID = "link.ai.maps"
 MAPS_RUNTIME_ID = "runtime.maplibre-android-opengl"
-DICTIONARY_VERSION = "1.0.3"
+DICTIONARY_VERSION = "1.0.4"
 CHILDREN = {
     "maps.commands.fa": ("fa", "fa-IR"),
     "maps.commands.en": ("en", "en-US"),
@@ -46,17 +46,7 @@ require(
 )
 require(parent.get("min_link_version") == "2.21.0", "Unexpected Maps minimum Link version")
 
-expected_dependencies = [
-    {"id": plugin_id, "version": DICTIONARY_VERSION, "package_type": "data"}
-    for plugin_id in sorted(CHILDREN)
-]
-actual_dependencies = parent.get("dependencies")
-require(
-    isinstance(actual_dependencies, list)
-    and sorted(actual_dependencies, key=lambda item: item.get("id", "")) == expected_dependencies,
-    "Maps parent dependencies must be exactly the Persian and English dictionary DATA packages at 1.0.3",
-)
-
+require(not parent.get("dependencies"), "Unified Maps package must not expose separate dictionary dependencies")
 require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
 require(bundle.get("feature_id") == PARENT_ID, "Maps bundle feature_id does not match parent")
 require(bundle.get("package_role") == "maps-data-bundle", "Unexpected Maps bundle package_role")
@@ -99,15 +89,9 @@ for path in runtime_dir.rglob("*"):
 shared_ids = None
 shared_contracts = {}
 for plugin_id, (language, locale) in CHILDREN.items():
-    directory = ROOT / "plugins/maps-dictionary" / plugin_id
-    manifest = read_json(directory / "plugin.json")
+    directory = parent_dir / language
     commands = read_json(directory / "commands.json")
     voice_flow = read_json(directory / "voice-flow.json")
-    require(manifest.get("id") == plugin_id, f"Wrong manifest ID for {plugin_id}")
-    require(manifest.get("kind") == "maps-dictionary", f"Wrong kind for {plugin_id}")
-    require(manifest.get("package_type", "data") == "data", f"{plugin_id} must be data-only")
-    require(manifest.get("language") == language, f"Wrong language in {plugin_id} manifest")
-    require(manifest.get("version") == DICTIONARY_VERSION, f"Unexpected {plugin_id} version")
     require(commands.get("schema_version") == 1, f"Unsupported command schema in {plugin_id}")
     require(commands.get("locale") == locale, f"Wrong locale payload in {plugin_id}")
     require(voice_flow.get("schema_version") == 1 and voice_flow.get("locale") == locale,
@@ -124,7 +108,6 @@ for plugin_id, (language, locale) in CHILDREN.items():
                 for key in ("spoken", "hint")) and isinstance(prompt.get("examples"), list)
                 and prompt["examples"] and all(isinstance(value, str) and value.strip()
                 for value in prompt["examples"]), f"Invalid voice prompt: {plugin_id}/{prompt_id}")
-
     entries = commands.get("commands")
     require(isinstance(entries, list) and len(entries) == 12, f"{plugin_id} must contain 12 command groups")
     ids = [entry.get("command_id") for entry in entries]
@@ -145,7 +128,6 @@ for plugin_id, (language, locale) in CHILDREN.items():
             entry["intent"], entry["action"], tuple(entry["allowed_states"]),
             tuple(sorted((entry.get("extract") or {}).items())),
         )
-
     if shared_ids is None:
         shared_ids = set(ids)
         shared_contracts = contracts
@@ -153,15 +135,14 @@ for plugin_id, (language, locale) in CHILDREN.items():
         require(set(ids) == shared_ids, "Persian and English dictionaries have different command IDs")
         require(contracts == shared_contracts,
                 "Persian and English dictionaries do not share the same intent/action/state/parameter contract")
-
-    for path in directory.rglob("*"):
-        if path.is_file():
-            require(path.suffix.lower() not in FORBIDDEN_SUFFIXES,
-                    f"Executable payload is forbidden in DATA package: {path.relative_to(ROOT)}")
+    for payload in directory.rglob("*"):
+        if payload.is_file():
+            require(payload.suffix.lower() not in FORBIDDEN_SUFFIXES,
+                    f"Executable payload is forbidden in unified Maps DATA package: {payload.relative_to(ROOT)}")
 
 for path in parent_dir.rglob("*"):
     if path.is_file() and path.name != "plugin.json":
         require(path.suffix.lower() not in FORBIDDEN_SUFFIXES,
                 f"Executable payload is forbidden in Maps parent DATA package: {path.relative_to(ROOT)}")
 
-print("Maps bundle source validation passed: parent + Persian/English DATA dictionaries + signed MapLibre native runtime.")
+print("Maps bundle source validation passed: one unified parent package with Persian/English dictionaries + signed MapLibre native runtime.")
