@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 45,
+  "catalog_version": 46,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -121,7 +121,7 @@
       "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
       "kind": "maps",
       "language": "und",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
@@ -131,20 +131,20 @@
       "dependencies": [
         {
           "id": "maps.commands.fa",
-          "version": "1.0.1",
+          "version": "1.0.3",
           "package_type": "data"
         },
         {
           "id": "maps.commands.en",
-          "version": "1.0.1",
+          "version": "1.0.3",
           "package_type": "data"
         }
       ],
-      "release_notes": "Maps voice-flow update. Adds editable greetings, destination/route prompts, cancellation and recovery messages, visible examples, and direct destination speech for Persian and English.",
+      "release_notes": "Maps dictionary package release 1.0.3: refresh Persian/English vocabulary, 75% word-level speech correction settings, and home/work aliases.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.1/link.ai.maps-1.0.1.zip",
-        "size_bytes": 1074,
-        "sha256": "2fc9b2d6cc749446f664c28b8abf3dc93a350568fc3a56148f01f56ada1787e8"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.3/link.ai.maps-1.0.3.zip",
+        "size_bytes": 1115,
+        "sha256": "57b25a48c313d7409b634f218ff653027b3271bc49ce724698b3540da8d6eaf4"
       }
     },
     {
@@ -153,18 +153,18 @@
       "description": "Offline English voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
       "kind": "maps-dictionary",
       "language": "en",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
         "name": "Proprietary - Smart-Coder-Center",
         "url": "https://nalink.ir/"
       },
-      "release_notes": "Maps voice-flow update. Includes editable localized spoken prompts, on-screen hints and examples alongside the deterministic command dictionary.",
+      "release_notes": "Refreshed dictionary package release 1.0.3; includes expanded place/navigation vocabulary, 75% per-word ASR correction settings, and home/work aliases.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.en-1.0.1/maps.commands.en-1.0.1.zip",
-        "size_bytes": 4173,
-        "sha256": "244ad0a10f086ebee45cf8927a1f97901c19a830360d0cc448665a1b6be5f53a"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.en-1.0.3/maps.commands.en-1.0.3.zip",
+        "size_bytes": 4714,
+        "sha256": "3bb92a8e88570cb650180e7c3d3b68f70ddbd2eb678c3b8cf690ad89a67c5c7b"
       }
     },
     {
@@ -173,18 +173,18 @@
       "description": "Offline Persian voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
       "kind": "maps-dictionary",
       "language": "fa",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
         "name": "Proprietary - Smart-Coder-Center",
         "url": "https://nalink.ir/"
       },
-      "release_notes": "Maps voice-flow update. Includes editable localized spoken prompts, on-screen hints and examples alongside the deterministic command dictionary.",
+      "release_notes": "Refreshed dictionary package release 1.0.3; includes expanded place/navigation vocabulary, 75% per-word ASR correction settings, and home/work aliases.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.fa-1.0.1/maps.commands.fa-1.0.1.zip",
-        "size_bytes": 4757,
-        "sha256": "299e2e0db85b037ed83acb659c200c1b1a405b0fe24dccc9f4efb27e81657115"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.fa-1.0.3/maps.commands.fa-1.0.3.zip",
+        "size_bytes": 5412,
+        "sha256": "1f68c0ba34dcfab4df4f1cd2dcb260f005e8b16a7f4445260aa7880e11a38d45"
       }
     },
     {
