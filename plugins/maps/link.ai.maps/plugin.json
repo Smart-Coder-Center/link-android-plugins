@@ -4,12 +4,12 @@
   "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
   "kind": "maps",
   "language": "und",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Link AI Maps 1.0.5 adds the data-driven traffic calculation model. The signed Android host evaluates route steps locally; model weights, road speed baselines, time windows, segment size and severity thresholds are delivered as editable DATA-package configuration and can be updated without an APK release."
+  "release_notes": "Link AI Maps 1.0.6 adds the destination-first welcome flow, a corrected-destination confirmation card and spoken confirmation. After the confirmation is read aloud, voice capture starts automatically: saying دوباره (or again/repeat in English) restarts destination recognition; any other recognized response proceeds to search the last corrected destination. The traffic-calculation model remains configurable through the same DATA package."
 }
