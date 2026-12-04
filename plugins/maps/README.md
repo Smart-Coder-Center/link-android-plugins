@@ -35,3 +35,8 @@ Keep the JSON schema and command IDs intact when editing. Each prompt has a `spo
 The unified `link.ai.maps` DATA package also contains `traffic-calculation.json`. The trusted Android host evaluates route-step geometry, provider step distance/duration, road-name class, maneuver density and device-local time. The DATA file controls the calculation weights, expected road speeds, road-class factors, rush-hour windows, local weekend days, severity thresholds, segment length and marker spacing.
 
 This is a deterministic route estimate, not a live traffic feed. The selected route remains blue; orange and red overlays mark segments whose calculated scores cross the configured thresholds. Updating these model parameters is a normal Maps DATA-package update and does not require an APK update. Changes to the evaluator's executable algorithm still require a reviewed Android host release; DATA packages intentionally do not contain executable code.
+
+
+## Destination-first voice confirmation
+
+When Link Maps opens, the localized welcome prompt asks the user to announce a destination and starts voice capture after the prompt. The Android host corrects the recognized phrase with the installed Maps dictionary and displays the final corrected destination in a highlighted confirmation card. It then reads the destination aloud and immediately starts a second capture. Saying **«دوباره»** (or **again/repeat** in English) restarts destination recognition; otherwise the last corrected destination is searched. The spoken prompt and welcome wording are editable in the Persian and English `voice-flow.json` files. The confirmation card and capture state machine remain trusted Android host UI/logic.
