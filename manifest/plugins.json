@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 47,
+  "catalog_version": 48,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -136,6 +136,46 @@
       }
     },
     {
+      "id": "maps.commands.en",
+      "name": "Link AI Maps English Commands",
+      "description": "Offline English voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
+      "kind": "maps-dictionary",
+      "language": "en",
+      "version": "1.0.3",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "Refreshed dictionary package release 1.0.3; includes expanded place/navigation vocabulary, 75% per-word ASR correction settings, and home/work aliases.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.en-1.0.3/maps.commands.en-1.0.3.zip",
+        "size_bytes": 4714,
+        "sha256": "3bb92a8e88570cb650180e7c3d3b68f70ddbd2eb678c3b8cf690ad89a67c5c7b"
+      }
+    },
+    {
+      "id": "maps.commands.fa",
+      "name": "Link AI Maps Persian Commands",
+      "description": "Offline Persian voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
+      "kind": "maps-dictionary",
+      "language": "fa",
+      "version": "1.0.3",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "Refreshed dictionary package release 1.0.3; includes expanded place/navigation vocabulary, 75% per-word ASR correction settings, and home/work aliases.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.fa-1.0.3/maps.commands.fa-1.0.3.zip",
+        "size_bytes": 5412,
+        "sha256": "1f68c0ba34dcfab4df4f1cd2dcb260f005e8b16a7f4445260aa7880e11a38d45"
+      }
+    },
+    {
       "id": "runtime.maplibre-android-opengl",
       "name": "Link Maps Renderer",
       "description": "OpenGL map rendering engine downloaded with Link AI Maps when first needed.",
@@ -165,6 +205,26 @@
         "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-runtime.maplibre-android-opengl-13.8.0-link.1/runtime.maplibre-android-opengl-13.8.0-link.1.zip",
         "size_bytes": 3860965,
         "sha256": "bb86663e4bddb0a8288b7149cd629aca756a508497e84bf7ea9750f2c810d6fe"
+      }
+    },
+    {
+      "id": "phonetic.normalizer.fa",
+      "name": "Smart Phonetic Normalizer",
+      "description": "Offline Persian-script phonetic dictionary for English words, acronyms and numeric speech normalization. No translation and no TTS runtime.",
+      "kind": "phonetic-normalizer",
+      "language": "fa",
+      "version": "0.1.0",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "Experimental Lab dictionary. All transformations are phonetic only; executable engine and UI remain in the signed Link Android application.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-phonetic.normalizer.fa-0.1.0/phonetic.normalizer.fa-0.1.0.zip",
+        "size_bytes": 3163,
+        "sha256": "f7dcf26da75843cefe154e4f933d52d6c1ea685ddac89342275190999ebc7f19"
       }
     },
     {
