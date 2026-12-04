@@ -1,7 +1,7 @@
 {
   "id": "ml-translate",
   "kind": "translation",
-  "version": "1.0.23",
+  "version": "1.0.24",
   "name": "Smart Translate",
   "description": "Detects language, extracts Persian and English text from images offline, and translates on-device with managed offline language models.",
   "language": "und",
@@ -16,14 +16,9 @@
       "id": "asr.koochik-rnnt.fa",
       "package_type": "data",
       "version": "1.0.0-test.2"
-    },
-    {
-      "id": "tts.mana.piper.fa",
-      "package_type": "data",
-      "version": "1.0.2"
     }
   ],
-  "release_notes": "Replaces Latin-only image OCR with the same offline Tesseract 4.9.0 Persian+English engine and fas/eng models used by Document Editor. OCR runs inside the optional Smart Translate plugin; Link APK size is unchanged. ML Kit translation and bundled Language ID remain unchanged. Updates the pinned Persian TTS dependency to 1.0.2, which includes Smart Phonetic Normalizer 0.3.0 for invisible mixed-language speech preprocessing.",
+  "release_notes": "Bundled runtime for Link's unified Persian speech package. Persian and English offline OCR, on-device translation, language identification and the required Persian ASR dependency remain included. Persian TTS and Smart Phonetic Normalizer are supplied by the parent Read Text bundle, avoiding a circular dependency.",
   "runtime": {
     "abis": [
       "arm64-v8a"
