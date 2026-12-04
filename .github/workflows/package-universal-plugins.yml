@@ -636,8 +636,7 @@ jobs:
                   changed = True
               # Once the unified Maps archive is published, locale dictionaries are
               # payload files inside link.ai.maps and must no longer appear as plugins.
-              if (entry["id"] == "link.ai.maps" and entry.get("version") == "1.0.4"
-                      and not entry.get("dependencies")):
+              if entry["id"] == "link.ai.maps" and not entry.get("dependencies"):
                   for internal_id in ("maps.commands.fa", "maps.commands.en"):
                       if by_id.pop(internal_id, None) is not None:
                           changed = True
