@@ -4,8 +4,8 @@
   "description": "Editable spoken prompts and on-screen hints for Link AI Maps",
   "prompts": {
     "welcome": {
-      "spoken": "Hello, welcome to Link Maps. Where would you like to go?",
-      "hint": "Say a place name or address.",
+      "spoken": "Hello, welcome to Link Maps. Please tell me your destination.",
+      "hint": "I am listening for your destination. Say a place name or address.",
       "examples": [
         "Milad Tower",
         "Alexanderplatz",
