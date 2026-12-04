@@ -1,7 +1,7 @@
 {
   "id": "ml-translate",
   "kind": "translation",
-  "version": "1.0.22",
+  "version": "1.0.23",
   "name": "Smart Translate",
   "description": "Detects language, extracts Persian and English text from images offline, and translates on-device with managed offline language models.",
   "language": "und",
@@ -20,10 +20,10 @@
     {
       "id": "tts.mana.piper.fa",
       "package_type": "data",
-      "version": "1.0.1"
+      "version": "1.0.2"
     }
   ],
-  "release_notes": "Replaces Latin-only image OCR with the same offline Tesseract 4.9.0 Persian+English engine and fas/eng models used by Document Editor. OCR runs inside the optional Smart Translate plugin; Link APK size is unchanged. ML Kit translation and bundled Language ID remain unchanged.",
+  "release_notes": "Updates the pinned Persian TTS dependency to 1.0.2, which includes Smart Phonetic Normalizer 0.3.0 for invisible mixed-language speech preprocessing. Persian/English OCR, ML Kit translation and Language ID behavior remain unchanged.",
   "runtime": {
     "abis": [
       "arm64-v8a"
