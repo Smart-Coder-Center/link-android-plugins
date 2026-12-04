@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "label_fa": "محاسبه ترافیک",
+  "segment_length_meters": 100,
+  "marker_spacing_meters": 220,
+  "thresholds": {
+    "orange": 0.34,
+    "red": 0.58
+  },
+  "weights": {
+    "travel_speed": 0.3,
+    "road_class": 0.2,
+    "intersection_density": 0.2,
+    "time_window": 0.2,
+    "urban_context": 0.1
+  },
+  "expected_speed_kmh": {
+    "highway": 75,
+    "arterial": 42,
+    "local": 25,
+    "unknown": 32
+  },
+  "road_factors": {
+    "highway": 0.12,
+    "arterial": 0.42,
+    "local": 0.68,
+    "unknown": 0.5
+  },
+  "normal_time_score": 0.22,
+  "weekend_time_score": 0.3,
+  "rush_windows": [
+    {
+      "start_hour": 7,
+      "end_hour": 10,
+      "score": 0.82,
+      "weekdays_only": true
+    },
+    {
+      "start_hour": 16,
+      "end_hour": 20,
+      "score": 0.88,
+      "weekdays_only": true
+    },
+    {
+      "start_hour": 12,
+      "end_hour": 14,
+      "score": 0.55,
+      "weekdays_only": false
+    }
+  ],
+  "notes": "All scores are deterministic estimates from route step speed, road-name class, maneuver density and device-local time. No live traffic feed is consumed."
+}
