@@ -16,5 +16,5 @@
       "required": true
     }
   ],
-  "notes": "Unified package: Persian and English commands.json and voice-flow.json are embedded under fa/ and en/ in the Link AI Maps archive. The renderer remains an internal signed runtime dependency."
+  "notes": "Unified Link AI Maps package: Persian and English commands and voice prompts are embedded under fa/ and en/. traffic-calculation.json at package root controls the on-device traffic calculation weights, road baselines, time windows, segment spacing and severity thresholds. The MapLibre renderer remains an internal signed runtime dependency."
 }
