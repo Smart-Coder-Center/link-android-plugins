@@ -4,12 +4,12 @@
   "description": "Offline Persian-script phonetic dictionary for English words, acronyms and numeric speech normalization. No translation and no TTS runtime.",
   "kind": "phonetic-normalizer",
   "language": "fa",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Data-only dictionary update: Persian pronunciation mappings for common symbols, brackets and emoji, plus configurable digit, teen, tens, hundreds, scale, decimal, percent and time words. The signed in-app Java engine retains all parsing and pronunciation logic."
+  "release_notes": "Data-only dictionary update: Persian pronunciation mappings for common symbols, brackets and emoji, plus configurable digit, teen, tens, hundreds, scale, decimal, percent, time and identifier-context words. The signed in-app Java engine retains all parsing and pronunciation logic."
 }
