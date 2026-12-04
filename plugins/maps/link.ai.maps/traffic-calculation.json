@@ -48,5 +48,8 @@
       "weekdays_only": false
     }
   ],
-  "notes": "All scores are deterministic estimates from route step speed, road-name class, maneuver density and device-local time. No live traffic feed is consumed."
+  "notes": "All scores are deterministic estimates from route-step speed, road-name class, maneuver density and device-local time. Calendar weekday constants are used for weekend_days (1=Sunday ... 6=Friday ... 7=Saturday). The initial Friday weekend profile is tuned for the Iran-focused Balad/Neshan map coverage. No live traffic feed is consumed.",
+  "weekend_days": [
+    6
+  ]
 }
