@@ -29,3 +29,9 @@ The spoken prompts, on-screen hints and examples are DATA files shipped with eac
 Keep the JSON schema and command IDs intact when editing. Each prompt has a `spoken` string, a visible `hint`, and an `examples` array. The publisher validates both locales and includes every JSON file in the corresponding signed DATA archive. Dictionary changes require a version bump because published plugin versions are immutable.
 
 - Manual-origin prompts (`origin_not_reached`, `origin_reached`) explain that live turn-by-turn guidance waits until GPS is within 150 m of the chosen origin; the route calculation never silently substitutes the device's current location.
+
+## Traffic calculation model
+
+The unified `link.ai.maps` DATA package also contains `traffic-calculation.json`. The trusted Android host evaluates route-step geometry, provider step distance/duration, road-name class, maneuver density and device-local time. The DATA file controls the calculation weights, expected road speeds, road-class factors, rush-hour windows, local weekend days, severity thresholds, segment length and marker spacing.
+
+This is a deterministic route estimate, not a live traffic feed. The selected route remains blue; orange and red overlays mark segments whose calculated scores cross the configured thresholds. Updating these model parameters is a normal Maps DATA-package update and does not require an APK update. Changes to the evaluator's executable algorithm still require a reviewed Android host release; DATA packages intentionally do not contain executable code.
