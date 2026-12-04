@@ -11,7 +11,7 @@
     "url": "https://www.gnu.org/licenses/gpl-3.0.html",
     "attribution": "Mana Persian Piper model (MIT) and eSpeak NG phoneme data (GPL-3.0-or-later)"
   },
-  "release_notes": "Adds the pinned Smart Phonetic Normalizer 0.3.0 data dependency. Link performs phonetic conversion invisibly before Persian TTS synthesis; the voice model and acoustic runtime are unchanged.",
+  "release_notes": "Migration package reconstructed from the currently published immutable Mana ZIP. Preserves its payload and license notices; upstream source archives and their cryptographic hashes still need to be pinned independently. Adds the pinned Smart Phonetic Normalizer 0.3.0 data dependency so Link can normalize mixed-language text invisibly before Persian TTS synthesis.",
   "source": {
     "type": "github_release_zip",
     "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/speech-v1.0.0/tts-mana-piper-fa-1.0.0.zip",
