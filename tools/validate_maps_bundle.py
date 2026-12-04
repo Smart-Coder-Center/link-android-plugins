@@ -66,6 +66,9 @@ require(30 <= traffic_model.get("segment_length_meters", 0) <= 500
         "Traffic model segment/marker spacing is invalid")
 require(isinstance(traffic_model.get("rush_windows"), list),
         "Traffic model rush_windows must be a list")
+require(isinstance(traffic_model.get("weekend_days"), list)
+        and all(isinstance(day, int) and 1 <= day <= 7 for day in traffic_model["weekend_days"]),
+        "Traffic model weekend_days must use Calendar weekday values 1..7")
 
 require(not parent.get("dependencies"), "Unified Maps package must not expose separate dictionary dependencies")
 require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
