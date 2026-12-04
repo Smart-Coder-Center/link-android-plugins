@@ -408,6 +408,7 @@
     "scale_4": "تریلیون",
     "decimal_separator": "ممیز",
     "percent": "درصد",
-    "minute": "دقیقه"
+    "minute": "دقیقه",
+    "digit_0": "صفر"
   }
 }
