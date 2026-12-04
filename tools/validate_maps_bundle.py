@@ -46,6 +46,27 @@ require(
 )
 require(parent.get("min_link_version") == "2.21.0", "Unexpected Maps minimum Link version")
 
+traffic_model = read_json(parent_dir / "traffic-calculation.json")
+require(traffic_model.get("schema_version") == 1, "Unsupported traffic calculation model schema")
+require(traffic_model.get("label_fa") == "محاسبه ترافیک", "Unexpected traffic calculation UI label")
+weights = traffic_model.get("weights") or {}
+weight_keys = {"travel_speed", "road_class", "intersection_density", "time_window", "urban_context"}
+require(set(weights) == weight_keys and all(isinstance(value, (int, float)) and 0 <= value <= 1
+        for value in weights.values()), "Traffic model weights are missing or invalid")
+require(abs(sum(weights.values()) - 1.0) < 0.001, "Traffic model weights must sum to 1")
+thresholds = traffic_model.get("thresholds") or {}
+require(0 < thresholds.get("orange", 0) < thresholds.get("red", 0) < 1,
+        "Traffic model severity thresholds are invalid")
+for field in ("expected_speed_kmh", "road_factors"):
+    require(isinstance(traffic_model.get(field), dict)
+            and {"highway", "arterial", "local", "unknown"}.issubset(traffic_model[field]),
+            f"Traffic model is missing {field} road classes")
+require(30 <= traffic_model.get("segment_length_meters", 0) <= 500
+        and 80 <= traffic_model.get("marker_spacing_meters", 0) <= 1000,
+        "Traffic model segment/marker spacing is invalid")
+require(isinstance(traffic_model.get("rush_windows"), list),
+        "Traffic model rush_windows must be a list")
+
 require(not parent.get("dependencies"), "Unified Maps package must not expose separate dictionary dependencies")
 require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
 require(bundle.get("feature_id") == PARENT_ID, "Maps bundle feature_id does not match parent")
