@@ -11,5 +11,5 @@
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Adds data-driven Persian pronunciation mappings for common symbols, brackets and emoji while retaining the signed in-app numeric pronunciation engine."
+  "release_notes": "Data-only dictionary update: Persian pronunciation mappings for common symbols, brackets and emoji, plus configurable digit, teen, tens, hundreds, scale, decimal, percent and time words. The signed in-app Java engine retains all parsing and pronunciation logic."
 }
