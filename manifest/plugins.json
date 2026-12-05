@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 49,
+  "catalog_version": 50,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -121,58 +121,18 @@
       "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
       "kind": "maps",
       "language": "und",
-      "version": "1.0.4",
+      "version": "1.0.6",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
         "name": "Proprietary - Smart-Coder-Center",
         "url": "https://nalink.ir/"
       },
-      "release_notes": "Unified Link AI Maps package 1.0.4: Persian and English command dictionaries and voice prompts are included in this single installable package.",
+      "release_notes": "Link AI Maps 1.0.6 adds the destination-first welcome flow, a corrected-destination confirmation card and spoken confirmation. After the confirmation is read aloud, voice capture starts automatically: saying دوباره (or again/repeat in English) restarts destination recognition; any other recognized response proceeds to search the last corrected destination. The traffic-calculation model remains configurable through the same DATA package.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.4/link.ai.maps-1.0.4.zip",
-        "size_bytes": 10019,
-        "sha256": "94529be70e23841add2f034c529a5c52abce13a53f21b1edd31304ebf78b2108"
-      }
-    },
-    {
-      "id": "maps.commands.en",
-      "name": "Link AI Maps English Commands",
-      "description": "Offline English voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
-      "kind": "maps-dictionary",
-      "language": "en",
-      "version": "1.0.3",
-      "package_type": "data",
-      "min_link_version": "2.21.0",
-      "license": {
-        "name": "Proprietary - Smart-Coder-Center",
-        "url": "https://nalink.ir/"
-      },
-      "release_notes": "Refreshed dictionary package release 1.0.3; includes expanded place/navigation vocabulary, 75% per-word ASR correction settings, and home/work aliases.",
-      "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.en-1.0.3/maps.commands.en-1.0.3.zip",
-        "size_bytes": 4714,
-        "sha256": "3bb92a8e88570cb650180e7c3d3b68f70ddbd2eb678c3b8cf690ad89a67c5c7b"
-      }
-    },
-    {
-      "id": "maps.commands.fa",
-      "name": "Link AI Maps Persian Commands",
-      "description": "Offline Persian voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
-      "kind": "maps-dictionary",
-      "language": "fa",
-      "version": "1.0.3",
-      "package_type": "data",
-      "min_link_version": "2.21.0",
-      "license": {
-        "name": "Proprietary - Smart-Coder-Center",
-        "url": "https://nalink.ir/"
-      },
-      "release_notes": "Refreshed dictionary package release 1.0.3; includes expanded place/navigation vocabulary, 75% per-word ASR correction settings, and home/work aliases.",
-      "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.fa-1.0.3/maps.commands.fa-1.0.3.zip",
-        "size_bytes": 5412,
-        "sha256": "1f68c0ba34dcfab4df4f1cd2dcb260f005e8b16a7f4445260aa7880e11a38d45"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.6/link.ai.maps-1.0.6.zip",
+        "size_bytes": 11119,
+        "sha256": "95a6e5bbc3f5f0b83398ade6b20eb9d5583e36e2d9b577946b6d397d9b2adb19"
       }
     },
     {
@@ -230,7 +190,7 @@
     {
       "id": "ml-translate",
       "kind": "translation",
-      "version": "1.0.22",
+      "version": "1.0.24",
       "name": "Smart Translate",
       "description": "Detects language, extracts Persian and English text from images offline, and translates on-device with managed offline language models.",
       "language": "und",
@@ -245,14 +205,9 @@
           "id": "asr.koochik-rnnt.fa",
           "package_type": "data",
           "version": "1.0.0-test.2"
-        },
-        {
-          "id": "tts.mana.piper.fa",
-          "package_type": "data",
-          "version": "1.0.1"
         }
       ],
-      "release_notes": "Replaces Latin-only image OCR with the same offline Tesseract 4.9.0 Persian+English engine and fas/eng models used by Document Editor. OCR runs inside the optional Smart Translate plugin; Link APK size is unchanged. ML Kit translation and bundled Language ID remain unchanged.",
+      "release_notes": "Bundled runtime for Link's unified Persian speech package. Persian and English offline OCR, on-device translation, language identification and the required Persian ASR dependency remain included. Persian TTS and Smart Phonetic Normalizer are supplied by the parent Read Text bundle, avoiding a circular dependency.",
       "runtime": {
         "abis": [
           "arm64-v8a"
@@ -272,9 +227,9 @@
         "code_api_version": 1
       },
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-ml-translate-1.0.22/ml-translate-1.0.22.zip",
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-ml-translate-1.0.24/ml-translate-1.0.24.zip",
         "size_bytes": 14158142,
-        "sha256": "583b926573145bdbfa85d6c65f180c782e654e503f6ef77627fd6b76c5ec7739"
+        "sha256": "b85c11f44d3778eb00b9df13009c2b81e3391c5d882848154255b960dd22d0ef"
       }
     },
     {
@@ -283,18 +238,30 @@
       "description": "Read Persian text aloud offline.",
       "kind": "tts",
       "language": "fa",
-      "version": "1.0.1",
+      "version": "1.0.3",
       "min_link_version": "2.21.0",
       "license": {
         "name": "MIT + GPL-3.0-or-later",
         "url": "https://www.gnu.org/licenses/gpl-3.0.html",
         "attribution": "Mana Persian Piper model (MIT) and eSpeak NG phoneme data (GPL-3.0-or-later)"
       },
-      "release_notes": "Migration package reconstructed from the currently published immutable Mana ZIP. Preserves its payload and license notices; upstream source archives and their cryptographic hashes still need to be pinned independently.",
+      "release_notes": "Unified Persian speech bundle 1.0.3: one Read Text download and one atomic installation now include the Persian TTS engine, Smart Phonetic Normalizer 0.3.0, Smart Translate 1.0.24, and Smart Translate's required Persian ASR dependency. The Smart Translate runtime no longer pins the TTS parent, avoiding a dependency cycle. Internal components remain hidden from the user as separate download choices.",
+      "dependencies": [
+        {
+          "id": "phonetic.normalizer.fa",
+          "package_type": "data",
+          "version": "0.3.0"
+        },
+        {
+          "id": "ml-translate",
+          "package_type": "native_runtime",
+          "version": "1.0.24"
+        }
+      ],
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-tts.mana.piper.fa-1.0.1/tts.mana.piper.fa-1.0.1.zip",
-        "size_bytes": 67520476,
-        "sha256": "af298082c86c3f18336435746b76dad9987d898a694bb4c1de191c9fcbaa7a17"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-tts.mana.piper.fa-1.0.3/tts.mana.piper.fa-1.0.3.zip",
+        "size_bytes": 67520684,
+        "sha256": "f59dc1f3441c87182941e8f3c793083454bb6fea32798f2cc426d1447b3426f1"
       }
     }
   ]
