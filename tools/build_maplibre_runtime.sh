@@ -41,7 +41,7 @@ def fetch(url: str, target: Path, maximum: int) -> bytes:
     ]
     last_error = None
     for mirror in mirrors:
-        for attempt in range(5):
+        for attempt in range(4):
             target.unlink(missing_ok=True)
             request = urllib.request.Request(
                 mirror,
@@ -80,12 +80,12 @@ def fetch(url: str, target: Path, maximum: int) -> bytes:
                     raise
                 retry_after = error.headers.get("Retry-After")
                 try:
-                    delay = min(60, max(2, int(retry_after))) if retry_after else min(30, 2 ** (attempt + 1))
+                    delay = min(15, max(2, int(retry_after))) if retry_after else min(15, 2 ** (attempt + 1))
                 except ValueError:
-                    delay = min(30, 2 ** (attempt + 1))
+                    delay = min(15, 2 ** (attempt + 1))
                 print(
                     f"Maven returned HTTP {error.code} for {mirror}; "
-                    f"retry {attempt + 1}/5 in {delay}s",
+                    f"retry {attempt + 1}/4 in {delay}s",
                     file=sys.stderr,
                 )
                 time.sleep(delay)
