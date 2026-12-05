@@ -10,6 +10,7 @@ import hashlib
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -33,26 +34,72 @@ if descriptor.get("url") != expected_url:
 allowed_hosts = {"repo.maven.apache.org", "repo1.maven.org"}
 
 def fetch(url: str, target: Path, maximum: int) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "Link-Plugin-Packager/1.0"})
-    digest = hashlib.sha256()
-    written = 0
-    with urllib.request.urlopen(request, timeout=90) as response:
-        final = urllib.parse.urlparse(response.geturl())
-        if final.scheme != "https" or final.hostname not in allowed_hosts:
-            raise SystemExit(f"Untrusted Maven redirect host: {final.hostname}")
-        with target.open("xb") as output:
-            while True:
-                chunk = response.read(1024 * 1024)
-                if not chunk:
+    parsed = urllib.parse.urlparse(url)
+    mirrors = [
+        url,
+        urllib.parse.urlunparse(parsed._replace(netloc="repo1.maven.org")),
+    ]
+    last_error = None
+    for mirror in mirrors:
+        for attempt in range(5):
+            target.unlink(missing_ok=True)
+            request = urllib.request.Request(
+                mirror,
+                headers={
+                    "User-Agent": "Link-Plugin-Packager/1.0",
+                    "Accept": "application/octet-stream",
+                },
+            )
+            digest = hashlib.sha256()
+            written = 0
+            try:
+                with urllib.request.urlopen(request, timeout=120) as response:
+                    final = urllib.parse.urlparse(response.geturl())
+                    if final.scheme != "https" or final.hostname not in allowed_hosts:
+                        raise SystemExit(f"Untrusted Maven redirect host: {final.hostname}")
+                    with target.open("xb") as output:
+                        while True:
+                            chunk = response.read(1024 * 1024)
+                            if not chunk:
+                                break
+                            written += len(chunk)
+                            if written > maximum:
+                                raise SystemExit(f"Upstream file exceeds size limit: {mirror}")
+                            digest.update(chunk)
+                            output.write(chunk)
+                if written <= 0:
+                    raise SystemExit(f"Empty upstream file: {mirror}")
+                print(f"Downloaded {target.name} from {urllib.parse.urlparse(mirror).hostname}")
+                return digest.digest()
+            except urllib.error.HTTPError as error:
+                last_error = error
+                target.unlink(missing_ok=True)
+                if error.code in (403, 404):
                     break
-                written += len(chunk)
-                if written > maximum:
-                    raise SystemExit(f"Upstream file exceeds size limit: {url}")
-                digest.update(chunk)
-                output.write(chunk)
-    if written <= 0:
-        raise SystemExit(f"Empty upstream file: {url}")
-    return digest.digest()
+                if error.code != 429 and error.code < 500:
+                    raise
+                retry_after = error.headers.get("Retry-After")
+                try:
+                    delay = min(60, max(2, int(retry_after))) if retry_after else min(30, 2 ** (attempt + 1))
+                except ValueError:
+                    delay = min(30, 2 ** (attempt + 1))
+                print(
+                    f"Maven returned HTTP {error.code} for {mirror}; "
+                    f"retry {attempt + 1}/5 in {delay}s",
+                    file=sys.stderr,
+                )
+                time.sleep(delay)
+            except (urllib.error.URLError, TimeoutError) as error:
+                last_error = error
+                target.unlink(missing_ok=True)
+                delay = min(30, 2 ** (attempt + 1))
+                print(
+                    f"Maven download failed for {mirror}: {error}; "
+                    f"retry {attempt + 1}/5 in {delay}s",
+                    file=sys.stderr,
+                )
+                time.sleep(delay)
+    raise SystemExit(f"Could not download {url} from Maven Central mirrors: {last_error}")
 
 aar_path = work / "android-sdk-opengl-13.8.0.aar"
 actual_digest = fetch(expected_url, aar_path, 40 * 1024 * 1024)
