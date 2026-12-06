@@ -257,7 +257,7 @@ jobs:
                           raise SystemExit("Read Text runtime builder did not produce runtime metadata")
                       generated_runtime = json.loads(generated_path.read_text(encoding="utf-8"))
                       metadata.setdefault("runtime", {}).update(generated_runtime)
-                      if metadata.get("package_type") != "native_runtime":
+                      if metadata.get("package_type") != "dex_runtime":
                           raise SystemExit("Read Text executable bundle must be native_runtime")
                       manifest_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                       generated_path.unlink()
