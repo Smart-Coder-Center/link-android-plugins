@@ -259,7 +259,7 @@ jobs:
                       metadata.setdefault("runtime", {}).update(generated_runtime)
                       metadata.pop("runtime_builder", None)
                       if metadata.get("package_type") != "dex_runtime":
-                          raise SystemExit("Read Text executable bundle must be native_runtime")
+                          raise SystemExit("Read Text executable bundle must be dex_runtime")
                       manifest_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                       generated_path.unlink()
                       print(f"Built bundled Read Text normalizer DEX for {manifest_path}")
@@ -428,7 +428,10 @@ jobs:
                                       raise SystemExit(f"Archived dependency JAR is corrupt: {relative}")
                           else:
                               raise SystemExit(f"JAR payload must be executable under code/ or archived under vendor-jars/: {relative}")
-                      elif suffix not in runtime_data_suffixes and item.name.upper() not in {"LICENSE", "NOTICE"}:
+                      elif (suffix not in runtime_data_suffixes
+                              and item.name.upper() not in {"LICENSE", "NOTICE"}
+                              and not (relative.startswith("espeak-ng-data/")
+                                       and re.fullmatch(r"espeak-ng-data/[A-Za-z0-9_./+-]+", relative))):
                           raise SystemExit(f"Unsupported native runtime payload file type: {relative}")
                   if relative.startswith("/") or "\\" in relative or any(part in ("", ".", "..") for part in Path(relative).parts):
                       raise SystemExit(f"Unsafe payload path: {relative}")
