@@ -5,7 +5,7 @@
   "kind": "tts",
   "language": "fa",
   "version": "1.0.6",
-  "package_type": "native_runtime",
+  "package_type": "dex_runtime",
   "min_link_version": "2.21.0",
   "license": {
     "name": "MIT + GPL-3.0-or-later",
