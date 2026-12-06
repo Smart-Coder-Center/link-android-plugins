@@ -1,22 +1,12 @@
-# Smart Phonetic Normalizer Lab
+# Smart Phonetic Normalizer
 
-Experimental Persian phonetic data package for Link AI Assistant.
+The standalone `phonetic.normalizer.fa` package has been retired.
 
-## Scope
-- Converts English words to Persian-script sound approximations.
-- Expands acronyms as Persian letter names.
-- Converts numeric values, versions, identifiers and times into Persian words.
-- Does not translate meaning.
-- Does not invoke, initialize or modify any TTS engine.
+Its executable normalization engine, Persian dictionary, URL/symbol rules, and per-unit synthesis padding are now shipped together inside the signed **Read Text** plugin:
 
-## Package contract
-- Plugin ID: \`phonetic.normalizer.fa\`
-- Kind: \`phonetic-normalizer\`
-- Package type: data-only
-- Dictionary payload: \`dictionary.json\`
-- Executable normalizer and Lab UI remain in the signed Link Android application.
+- Plugin ID: `tts.mana.piper.fa`
+- Runtime entry: `eu.siacs.link.plugins.readtext.ReadTextPlugin`
+- Publisher source: `tools/read_text-runtime-src/`
+- Runtime builder: `tools/build_read_text_runtime.sh`
 
-The dictionary is an experimental starter lexicon. Unknown English words use deterministic grapheme rules and are marked as fallback conversions in the Lab so they can be reviewed and corrected.
-
-## Publishing
-Do not add this package to the public catalog manually. The universal plugin publisher must create the immutable archive, calculate its exact size and SHA-256, and update the catalog. No archive URL or checksum is assigned in source.
+Do not recreate a separate catalog entry or dependency for the normalizer. Piper must receive text prepared by the Read Text plugin before synthesis.
