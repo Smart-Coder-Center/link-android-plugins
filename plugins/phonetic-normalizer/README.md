@@ -1,12 +1,11 @@
 # Smart Phonetic Normalizer
 
-The standalone `phonetic.normalizer.fa` package has been retired.
+The standalone `phonetic.normalizer.fa` package is an independent data plugin used by Read Text before Persian Piper synthesis.
 
-Its executable normalization engine, Persian dictionary, URL/symbol rules, and per-unit synthesis padding are now shipped together inside the signed **Read Text** plugin:
+- Plugin ID: `phonetic.normalizer.fa`
+- Version: `0.3.3`
+- Package type: `data`
+- Read Text dependency: `tts.mana.piper.fa` version `1.0.5` requires this plugin.
+- Dictionary: `dictionary.json`
 
-- Plugin ID: `tts.mana.piper.fa`
-- Runtime entry: `eu.siacs.link.plugins.readtext.ReadTextPlugin`
-- Publisher source: `tools/read_text-runtime-src/`
-- Runtime builder: `tools/build_read_text_runtime.sh`
-
-Do not recreate a separate catalog entry or dependency for the normalizer. Piper must receive text prepared by the Read Text plugin before synthesis.
+The plugin contains Persian phonetic mappings for English words, acronyms, URLs, symbols, emoji and numeric speech normalization. It does not contain a TTS engine or executable runtime. Read Text remains a separate plugin and consumes this dictionary through Link's plugin dependency system.
