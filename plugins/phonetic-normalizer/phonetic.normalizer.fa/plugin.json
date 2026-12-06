@@ -1,0 +1,15 @@
+{
+  "id": "phonetic.normalizer.fa",
+  "name": "Smart Phonetic Normalizer",
+  "description": "Offline Persian phonetic dictionary for English words, acronyms, URLs, symbols and numeric speech normalization. No translation and no TTS runtime.",
+  "kind": "phonetic-normalizer",
+  "language": "fa",
+  "version": "0.3.3",
+  "package_type": "data",
+  "min_link_version": "2.21.0",
+  "license": {
+    "name": "Proprietary - Smart-Coder-Center",
+    "url": "https://nalink.ir/"
+  },
+  "release_notes": "Adds URL-aware Persian speech conversion: preserves HTTP/HTTPS schemes, reads slash and backslash distinctly, speaks domain dots as «نقطه», and separates every spoken URL symbol. The slash symbol is no longer confused with mathematical division; «÷» remains «تقسیم». URL separator pronunciations are supplied by a dedicated url_symbols dictionary section, so the app does not hardcode their spoken labels."
+}
