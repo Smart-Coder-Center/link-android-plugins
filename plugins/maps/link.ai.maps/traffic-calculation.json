@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "label_fa": "محاسبه ترافیک",
-  "segment_length_meters": 100,
-  "marker_spacing_meters": 220,
+  "segment_length_meters": 75,
+  "marker_spacing_meters": 160,
   "thresholds": {
-    "orange": 0.34,
-    "red": 0.58
+    "orange": 0.3,
+    "red": 0.56
   },
   "weights": {
     "travel_speed": 0.3,
