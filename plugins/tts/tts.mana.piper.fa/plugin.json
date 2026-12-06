@@ -4,14 +4,14 @@
   "description": "Read Persian text aloud offline.",
   "kind": "tts",
   "language": "fa",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "min_link_version": "2.21.0",
   "license": {
     "name": "MIT + GPL-3.0-or-later",
     "url": "https://www.gnu.org/licenses/gpl-3.0.html",
     "attribution": "Mana Persian Piper model (MIT) and eSpeak NG phoneme data (GPL-3.0-or-later)"
   },
-  "release_notes": "Unified Persian speech bundle 1.0.3: one Read Text download and one atomic installation now include the Persian TTS engine, Smart Phonetic Normalizer 0.3.0, Smart Translate 1.0.24, and Smart Translate's required Persian ASR dependency. The Smart Translate runtime no longer pins the TTS parent, avoiding a dependency cycle. Internal components remain hidden from the user as separate download choices.",
+  "release_notes": "Read Text 1.0.4 pins Smart Phonetic Normalizer 0.3.2, whose emoji speech labels explicitly identify each spoken description as an emoji. Smart Translate and its Persian ASR dependency remain unchanged.",
   "source": {
     "type": "github_release_zip",
     "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/speech-v1.0.0/tts-mana-piper-fa-1.0.0.zip",
@@ -22,7 +22,7 @@
     {
       "id": "phonetic.normalizer.fa",
       "package_type": "data",
-      "version": "0.3.0"
+      "version": "0.3.2"
     },
     {
       "id": "ml-translate",
