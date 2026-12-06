@@ -2,6 +2,7 @@
 set -euo pipefail
 
 SOURCE_DIR="${1:?Read Text plugin source directory is required}"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ANDROID_PLATFORM="${ANDROID_PLATFORM:-35}"
 BUILD_TOOLS_VERSION="${BUILD_TOOLS_VERSION:-35.0.0}"
 ANDROID_JAR="${ANDROID_HOME:?ANDROID_HOME is required}/platforms/android-${ANDROID_PLATFORM}/android.jar"
@@ -14,7 +15,7 @@ test -f "$D8" || { echo "Missing D8: $D8" >&2; exit 2; }
 command -v javac >/dev/null
 command -v python3 >/dev/null
 
-SRC="$SOURCE_DIR/src/main/java"
+SRC="$REPO_ROOT/tools/read_text-runtime-src"
 test -s "$SRC/eu/siacs/link/plugins/readtext/SmartPhoneticNormalizer.java"
 test -s "$SRC/eu/siacs/link/plugins/readtext/ReadTextPlugin.java"
 test -s "$SOURCE_DIR/dictionary.json"
