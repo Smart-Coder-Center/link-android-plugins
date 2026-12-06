@@ -4,12 +4,12 @@
   "description": "Offline Persian-script phonetic dictionary for English words, acronyms and numeric speech normalization. No translation and no TTS runtime.",
   "kind": "phonetic-normalizer",
   "language": "fa",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Expanded Persian speech mappings for commonly used keyboard emojis. Individual expressions now have short, natural spoken names; laugh variants are distinguished, and generic 'emoji' labels and redundant visual descriptions are avoided."
+  "release_notes": "Emoji speech labels now explicitly begin with «ایموجی» (for example, «ایموجی خنده با اشک») so listeners can distinguish an emoji icon from ordinary text. Existing concise Persian descriptions and per-emoji distinctions are preserved."
 }
