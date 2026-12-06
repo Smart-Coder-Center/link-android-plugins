@@ -776,5 +776,21 @@
     "کد مرسوله": "tracking_code",
     "tracking code": "tracking_code",
     "tracking number": "tracking_code"
+  },
+  "url_symbols": {
+    "slash": "اِسلَش",
+    "backslash": "بَک‌اِسلَش",
+    "dot": "نقطه",
+    "hyphen": "خط تیره",
+    "underscore": "آندرلاین",
+    "question": "علامت سؤال",
+    "ampersand": "اَند",
+    "equals": "مساوی",
+    "hash": "هَش",
+    "colon": "دو نقطه",
+    "plus": "به‌علاوه",
+    "at": "اَت‌ساین",
+    "percent": "درصد",
+    "tilde": "تِلدا"
   }
 }
