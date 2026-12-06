@@ -1,29 +1,33 @@
 {
   "id": "tts.mana.piper.fa",
   "name": "Read text",
-  "description": "Read Persian text aloud offline.",
+  "description": "Read Persian text aloud offline with its built-in Smart Phonetic Normalizer.",
   "kind": "tts",
   "language": "fa",
-  "version": "1.0.5",
+  "version": "1.0.6",
+  "package_type": "native_runtime",
   "min_link_version": "2.21.0",
   "license": {
     "name": "MIT + GPL-3.0-or-later",
     "url": "https://www.gnu.org/licenses/gpl-3.0.html",
-    "attribution": "Mana Persian Piper model (MIT) and eSpeak NG phoneme data (GPL-3.0-or-later)"
+    "attribution": "Mana Persian Piper model (MIT) and eSpeak NG phoneme data (GPL-3.0-or-later); Smart Phonetic Normalizer by Smart-Coder-Center."
   },
-  "release_notes": "Read Text 1.0.5 pins Smart Phonetic Normalizer 0.3.3 with URL-aware speech conversion and distinct slash, backslash and division pronunciation. Smart Translate and its Persian ASR dependency remain unchanged.",
+  "release_notes": "Read Text 1.0.6 embeds Smart Phonetic Normalizer executable logic, its Persian dictionary, URL/symbol rules and per-unit comma padding in the same signed package. Piper always receives the plugin-prepared synthesis text. Smart Translate and its Persian ASR dependency remain unchanged.",
   "source": {
     "type": "github_release_zip",
     "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/speech-v1.0.0/tts-mana-piper-fa-1.0.0.zip",
     "size_bytes": 67513001,
     "sha256": "871306697e913bfc7f7ada8eb04391566b3d328562f6ed5423254e81589b8957"
   },
+  "runtime": {
+    "code_files": [
+      "code/classes.dex"
+    ],
+    "entry_class": "eu.siacs.link.plugins.readtext.ReadTextPlugin",
+    "code_api_version": 1
+  },
+  "runtime_builder": "read_text_normalizer",
   "dependencies": [
-    {
-      "id": "phonetic.normalizer.fa",
-      "package_type": "data",
-      "version": "0.3.3"
-    },
     {
       "id": "ml-translate",
       "package_type": "native_runtime",
