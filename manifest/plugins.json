@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 51,
+  "catalog_version": 52,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -210,21 +210,21 @@
     {
       "id": "phonetic.normalizer.fa",
       "name": "Smart Phonetic Normalizer",
-      "description": "Offline Persian-script phonetic dictionary for English words, acronyms and numeric speech normalization. No translation and no TTS runtime.",
+      "description": "Offline Persian phonetic dictionary for English words, acronyms, URLs, symbols and numeric speech normalization. No translation and no TTS runtime.",
       "kind": "phonetic-normalizer",
       "language": "fa",
-      "version": "0.3.1",
+      "version": "0.3.3",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
         "name": "Proprietary - Smart-Coder-Center",
         "url": "https://nalink.ir/"
       },
-      "release_notes": "Expanded Persian speech mappings for commonly used keyboard emojis. Individual expressions now have short, natural spoken names; laugh variants are distinguished, and generic 'emoji' labels and redundant visual descriptions are avoided.",
+      "release_notes": "Adds URL-aware Persian speech conversion: preserves HTTP/HTTPS schemes, reads slash and backslash distinctly, speaks domain dots as «نقطه», and separates every spoken URL symbol. The slash symbol is no longer confused with mathematical division; «÷» remains «تقسیم». URL separator pronunciations are supplied by a dedicated url_symbols dictionary section, so the app does not hardcode their spoken labels.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-phonetic.normalizer.fa-0.3.1/phonetic.normalizer.fa-0.3.1.zip",
-        "size_bytes": 7796,
-        "sha256": "8d368e97b3e4543ea6323e0e24a3e48824531ea555d6943a0f9fbc2b67f7d908"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-phonetic.normalizer.fa-0.3.3/phonetic.normalizer.fa-0.3.3.zip",
+        "size_bytes": 8463,
+        "sha256": "4370d41ed439fd84b58a3afc4abc29b2f2685eeb076e2bca619a19b470dac66f"
       }
     },
     {
@@ -278,19 +278,19 @@
       "description": "Read Persian text aloud offline.",
       "kind": "tts",
       "language": "fa",
-      "version": "1.0.3",
+      "version": "1.0.5",
       "min_link_version": "2.21.0",
       "license": {
         "name": "MIT + GPL-3.0-or-later",
         "url": "https://www.gnu.org/licenses/gpl-3.0.html",
         "attribution": "Mana Persian Piper model (MIT) and eSpeak NG phoneme data (GPL-3.0-or-later)"
       },
-      "release_notes": "Unified Persian speech bundle 1.0.3: one Read Text download and one atomic installation now include the Persian TTS engine, Smart Phonetic Normalizer 0.3.0, Smart Translate 1.0.24, and Smart Translate's required Persian ASR dependency. The Smart Translate runtime no longer pins the TTS parent, avoiding a dependency cycle. Internal components remain hidden from the user as separate download choices.",
+      "release_notes": "Read Text 1.0.5 pins Smart Phonetic Normalizer 0.3.3 with URL-aware speech conversion and distinct slash, backslash and division pronunciation. Smart Translate and its Persian ASR dependency remain unchanged.",
       "dependencies": [
         {
           "id": "phonetic.normalizer.fa",
           "package_type": "data",
-          "version": "0.3.0"
+          "version": "0.3.3"
         },
         {
           "id": "ml-translate",
@@ -299,9 +299,9 @@
         }
       ],
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-tts.mana.piper.fa-1.0.3/tts.mana.piper.fa-1.0.3.zip",
-        "size_bytes": 67520684,
-        "sha256": "f59dc1f3441c87182941e8f3c793083454bb6fea32798f2cc426d1447b3426f1"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-tts.mana.piper.fa-1.0.5/tts.mana.piper.fa-1.0.5.zip",
+        "size_bytes": 67520567,
+        "sha256": "0c503be1c6d83d70a16be6ce0271ff05c9e51388034a6182287ac500e485536a"
       }
     }
   ]
