@@ -31,7 +31,7 @@ fi
 
 javac -encoding UTF-8 -source 8 -target 8 -bootclasspath "$ANDROID_JAR" \
   -d "$WORK_DIR/classes" "${JAVA_FILES[@]}"
-"$D8" --min-api 26 --lib "$ANDROID_JAR" --output "$SOURCE_DIR/code" \
+"$D8" --min-api 23 --lib "$ANDROID_JAR" --output "$SOURCE_DIR/code" \
   $(find "$WORK_DIR/classes" -type f -name '*.class' -print | sort)
 
 test -s "$SOURCE_DIR/code/classes.dex"
