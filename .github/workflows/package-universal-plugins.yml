@@ -431,7 +431,7 @@ jobs:
                       elif (suffix not in runtime_data_suffixes
                               and item.name.upper() not in {"LICENSE", "NOTICE"}
                               and not (relative.startswith("espeak-ng-data/")
-                                       and re.fullmatch(r"espeak-ng-data/[A-Za-z0-9_./+!-]+", relative))):
+                                       and re.fullmatch(r"espeak-ng-data/[A-Za-z0-9_ ./+!-]+", relative))):
                           raise SystemExit(f"Unsupported native runtime payload file type: {relative}")
                   if relative.startswith("/") or "\\" in relative or any(part in ("", ".", "..") for part in Path(relative).parts):
                       raise SystemExit(f"Unsafe payload path: {relative}")
