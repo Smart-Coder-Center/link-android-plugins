@@ -250,6 +250,18 @@ jobs:
                   if not seen:
                       raise SystemExit(f"Seed ZIP has no payload files: {manifest_path}")
                   print(f"Imported verified migration seed ZIP ({size} bytes): {manifest_path}")
+                  if metadata.get("runtime_builder") == "read_text_normalizer":
+                      subprocess.run(["bash", "tools/build_read_text_runtime.sh", str(base)], check=True)
+                      generated_path = base / ".link-runtime-generated.json"
+                      if not generated_path.is_file():
+                          raise SystemExit("Read Text runtime builder did not produce runtime metadata")
+                      generated_runtime = json.loads(generated_path.read_text(encoding="utf-8"))
+                      metadata.setdefault("runtime", {}).update(generated_runtime)
+                      if metadata.get("package_type") != "native_runtime":
+                          raise SystemExit("Read Text executable bundle must be native_runtime")
+                      manifest_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+                      generated_path.unlink()
+                      print(f"Built bundled Read Text normalizer DEX for {manifest_path}")
               else:
                   raise SystemExit(f"Unsupported source type {source_type}: {manifest_path}")
           PY
