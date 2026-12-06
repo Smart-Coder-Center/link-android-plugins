@@ -654,6 +654,15 @@ jobs:
                       if by_id.pop(internal_id, None) is not None:
                           changed = True
 
+              # The new Read Text archive contains its own executable normalizer and
+              # dictionary. Retire the legacy standalone catalog entry only after the
+              # replacement TTS archive has been published successfully.
+              if entry["id"] == "tts.mana.piper.fa" and not any(
+                      dependency.get("id") == "phonetic.normalizer.fa"
+                      for dependency in entry.get("dependencies", [])):
+                  if by_id.pop("phonetic.normalizer.fa", None) is not None:
+                      changed = True
+
           if changed:
               catalog["plugins"] = sorted(by_id.values(), key=lambda value: (value["kind"], value["id"]))
               catalog["catalog_version"] = int(catalog.get("catalog_version", 0)) + 1
