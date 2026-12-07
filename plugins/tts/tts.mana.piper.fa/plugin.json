@@ -4,14 +4,14 @@
   "description": "Read Persian text aloud offline.",
   "kind": "tts",
   "language": "fa",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "min_link_version": "2.21.0",
   "license": {
     "name": "MIT + GPL-3.0-or-later",
     "url": "https://www.gnu.org/licenses/gpl-3.0.html",
     "attribution": "Mana Persian Piper model (MIT) and eSpeak NG phoneme data (GPL-3.0-or-later)"
   },
-  "release_notes": "Read Text 1.0.6 pins Smart Phonetic Normalizer 0.3.5, which preserves commas and periods as literal punctuation and never speaks URL dots. Other symbols retain separated pronunciation. The TTS model/runtime is unchanged.",
+  "release_notes": "Read Text 1.0.7 pins Smart Phonetic Normalizer 0.3.5, which preserves commas and periods as literal punctuation and never speaks URL dots. The TTS model/runtime is unchanged.",
   "source": {
     "type": "github_release_zip",
     "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/speech-v1.0.0/tts-mana-piper-fa-1.0.0.zip",
