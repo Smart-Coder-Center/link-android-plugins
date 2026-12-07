@@ -4,12 +4,12 @@
   "description": "Offline Persian phonetic dictionary for English words, acronyms, URLs, symbols and numeric speech normalization. No translation and no TTS runtime.",
   "kind": "phonetic-normalizer",
   "language": "fa",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Adds explicit keyboard-symbol pronunciations: «@» is spoken as «اَت‌ساین» (at sign), while «*» is spoken as «ستاره» rather than multiplication. Keeps the URL-aware symbol vocabulary and applies the ten-character comma padding after the complete Persian phonetic conversion."
+  "release_notes": "Preserves Persian and English commas and periods exactly as literal punctuation, including repeated and adjacent marks; URL domain dots remain literal and are never spoken as «نقطه». Other symbols retain separated Persian spoken labels, and ten-character synthesis padding remains supported."
 }
