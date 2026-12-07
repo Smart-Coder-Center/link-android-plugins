@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 55,
+  "catalog_version": 56,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -121,18 +121,58 @@
       "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
       "kind": "maps",
       "language": "und",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
         "name": "Proprietary - Smart-Coder-Center",
         "url": "https://nalink.ir/"
       },
-      "release_notes": "Link AI Maps 1.0.7 refines the Persian and English destination-first welcome prompts and listening hints. This is a DATA-only update; the Android host logic and traffic-calculation model are unchanged.",
+      "release_notes": "Link AI Maps 1.0.8 removes the opening Persian greeting salutation from the welcome prompt. This is a DATA-only update; Android host logic and traffic-calculation data are unchanged.",
       "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.7/link.ai.maps-1.0.7.zip",
-        "size_bytes": 10977,
-        "sha256": "353c24109997322b98005164275dde920dc4d9fa96eba02b28c60eb75a04f7fe"
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.8/link.ai.maps-1.0.8.zip",
+        "size_bytes": 10971,
+        "sha256": "104a2fa61a4bec3bca6d3e1ce08f3e204f285a8a699e2e5d7327aaf5c28a532c"
+      }
+    },
+    {
+      "id": "maps.commands.en",
+      "name": "Link AI Maps English Commands",
+      "description": "Offline English voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
+      "kind": "maps-dictionary",
+      "language": "en",
+      "version": "1.0.3",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "Refreshed dictionary package release 1.0.3; includes expanded place/navigation vocabulary, 75% per-word ASR correction settings, and home/work aliases.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.en-1.0.3/maps.commands.en-1.0.3.zip",
+        "size_bytes": 4714,
+        "sha256": "3bb92a8e88570cb650180e7c3d3b68f70ddbd2eb678c3b8cf690ad89a67c5c7b"
+      }
+    },
+    {
+      "id": "maps.commands.fa",
+      "name": "Link AI Maps Persian Commands",
+      "description": "Offline Persian voice-command dictionary for Link AI Maps. Contains localized phrases and state-aware command definitions; executable command handling remains inside the signed Link app.",
+      "kind": "maps-dictionary",
+      "language": "fa",
+      "version": "1.0.3",
+      "package_type": "data",
+      "min_link_version": "2.21.0",
+      "license": {
+        "name": "Proprietary - Smart-Coder-Center",
+        "url": "https://nalink.ir/"
+      },
+      "release_notes": "Refreshed dictionary package release 1.0.3; includes expanded place/navigation vocabulary, 75% per-word ASR correction settings, and home/work aliases.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-maps.commands.fa-1.0.3/maps.commands.fa-1.0.3.zip",
+        "size_bytes": 5412,
+        "sha256": "1f68c0ba34dcfab4df4f1cd2dcb260f005e8b16a7f4445260aa7880e11a38d45"
       }
     },
     {
