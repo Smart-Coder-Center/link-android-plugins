@@ -4,12 +4,12 @@
   "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
   "kind": "maps",
   "language": "und",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "package_type": "data",
   "min_link_version": "2.21.0",
   "license": {
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Link AI Maps 1.0.7 refines the Persian and English destination-first welcome prompts and listening hints. This is a DATA-only update; the Android host logic and traffic-calculation model are unchanged."
+  "release_notes": "Link AI Maps 1.0.8 removes the opening Persian greeting salutation from the welcome prompt. This is a DATA-only update; Android host logic and traffic-calculation data are unchanged."
 }
