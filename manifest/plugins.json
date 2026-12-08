@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 56,
+  "catalog_version": 57,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -133,7 +133,19 @@
         "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.8/link.ai.maps-1.0.8.zip",
         "size_bytes": 10971,
         "sha256": "104a2fa61a4bec3bca6d3e1ce08f3e204f285a8a699e2e5d7327aaf5c28a532c"
-      }
+      },
+      "dependencies": [
+        {
+          "id": "asr.koochik-rnnt.fa",
+          "package_type": "data",
+          "version": "1.0.0-test.2"
+        },
+        {
+          "id": "tts.mana.piper.fa",
+          "package_type": "data",
+          "version": "1.0.7"
+        }
+      ]
     },
     {
       "id": "maps.commands.en",
