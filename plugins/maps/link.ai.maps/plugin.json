@@ -11,5 +11,17 @@
     "name": "Proprietary - Smart-Coder-Center",
     "url": "https://nalink.ir/"
   },
-  "release_notes": "Link AI Maps 1.0.8 removes the opening Persian greeting salutation from the welcome prompt. This is a DATA-only update; Android host logic and traffic-calculation data are unchanged."
+  "release_notes": "Link AI Maps 1.0.8 removes the opening Persian greeting salutation from the welcome prompt. This is a DATA-only update; Android host logic and traffic-calculation data are unchanged.",
+  "dependencies": [
+    {
+      "id": "asr.koochik-rnnt.fa",
+      "package_type": "data",
+      "version": "1.0.0-test.2"
+    },
+    {
+      "id": "tts.mana.piper.fa",
+      "package_type": "data",
+      "version": "1.0.7"
+    }
+  ]
 }
