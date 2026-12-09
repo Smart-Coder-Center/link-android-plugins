@@ -70,7 +70,16 @@ require(isinstance(traffic_model.get("weekend_days"), list)
         and all(isinstance(day, int) and 1 <= day <= 7 for day in traffic_model["weekend_days"]),
         "Traffic model weekend_days must use Calendar weekday values 1..7")
 
-require(not parent.get("dependencies"), "Unified Maps package must not expose separate dictionary dependencies")
+dependencies = parent.get("dependencies", [])
+require(isinstance(dependencies, list), "Maps parent dependencies must be a list")
+dependency_ids = [item.get("id") for item in dependencies if isinstance(item, dict)]
+require(len(dependency_ids) == len(dependencies)
+        and all(isinstance(plugin_id, str) and plugin_id for plugin_id in dependency_ids),
+        "Maps parent contains an invalid dependency entry")
+require(len(set(dependency_ids)) == len(dependency_ids),
+        "Maps parent contains duplicate dependencies")
+require(not (set(dependency_ids) & set(CHILDREN)),
+        "Unified Maps package must not expose separate dictionary dependencies")
 require(bundle.get("schema_version") == 1, "Unsupported Maps bundle descriptor schema")
 require(bundle.get("feature_id") == PARENT_ID, "Maps bundle feature_id does not match parent")
 require(bundle.get("package_role") == "maps-data-bundle", "Unexpected Maps bundle package_role")
