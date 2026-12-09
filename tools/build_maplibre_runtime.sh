@@ -31,12 +31,25 @@ if descriptor.get("type") != "maplibre_android_opengl" or descriptor.get("versio
 if descriptor.get("url") != expected_url:
     raise SystemExit("MapLibre runtime URL differs from the reviewed Maven Central artifact")
 
-allowed_hosts = {"repo.maven.apache.org", "repo1.maven.org"}
+allowed_hosts = {"repo.maven.apache.org", "repo1.maven.org", "maven-central.storage-download.googleapis.com", "storage.googleapis.com"}
 
 def fetch(url: str, target: Path, maximum: int) -> bytes:
     parsed = urllib.parse.urlparse(url)
+    # Maven Central may rate-limit shared GitHub-hosted runners. Try Google's
+    # read-only Maven Central mirror between the canonical host and repo1.
+    google_path = parsed.path
+    if google_path.startswith("/maven2/"):
+        google_path = google_path[len("/maven2"):]
+    google_mirror = urllib.parse.urlunparse(
+        parsed._replace(
+            scheme="https",
+            netloc="maven-central.storage-download.googleapis.com",
+            path="/maven2" + google_path,
+        )
+    )
     mirrors = [
         url,
+        google_mirror,
         urllib.parse.urlunparse(parsed._replace(netloc="repo1.maven.org")),
     ]
     last_error = None
@@ -99,7 +112,9 @@ def fetch(url: str, target: Path, maximum: int) -> bytes:
                     file=sys.stderr,
                 )
                 time.sleep(delay)
-    raise SystemExit(f"Could not download {url} from Maven Central mirrors: {last_error}")
+    raise SystemExit(
+        f"Could not download {url} from Maven Central or the Google Maven mirror: {last_error}"
+    )
 
 aar_path = work / "android-sdk-opengl-13.8.0.aar"
 actual_digest = fetch(expected_url, aar_path, 40 * 1024 * 1024)
