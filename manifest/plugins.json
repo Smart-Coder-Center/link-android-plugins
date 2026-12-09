@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "catalog_version": 57,
+  "catalog_version": 58,
   "plugins": [
     {
       "id": "asr.koochik-rnnt.fa",
@@ -121,19 +121,14 @@
       "description": "Link AI Maps data bundle. Installs editable Persian and English voice prompts, screen hints and deterministic command dictionaries; the signed Pro app downloads its native renderer runtime when Maps is first opened.",
       "kind": "maps",
       "language": "und",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "package_type": "data",
       "min_link_version": "2.21.0",
       "license": {
         "name": "Proprietary - Smart-Coder-Center",
         "url": "https://nalink.ir/"
       },
-      "release_notes": "Link AI Maps 1.0.8 removes the opening Persian greeting salutation from the welcome prompt. This is a DATA-only update; Android host logic and traffic-calculation data are unchanged.",
-      "archive": {
-        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.8/link.ai.maps-1.0.8.zip",
-        "size_bytes": 10971,
-        "sha256": "104a2fa61a4bec3bca6d3e1ce08f3e204f285a8a699e2e5d7327aaf5c28a532c"
-      },
+      "release_notes": "Link AI Maps 1.0.9 republishes the unified Maps data bundle with its validated internal speech dependencies. Persian and English command dictionaries remain embedded in the single Maps package; the native renderer remains a separately managed internal runtime dependency. No Android host logic or traffic-calculation behavior changes.",
       "dependencies": [
         {
           "id": "asr.koochik-rnnt.fa",
@@ -145,7 +140,12 @@
           "package_type": "data",
           "version": "1.0.7"
         }
-      ]
+      ],
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-link.ai.maps-1.0.9/link.ai.maps-1.0.9.zip",
+        "size_bytes": 11072,
+        "sha256": "b45339d95a8964ee4c6493a9824bf90c5484e691eb1197699195398c6eb83ee9"
+      }
     },
     {
       "id": "maps.commands.en",
@@ -237,6 +237,38 @@
         "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-phonetic.normalizer.fa-0.3.5/phonetic.normalizer.fa-0.3.5.zip",
         "size_bytes": 8377,
         "sha256": "5cf80df3fed8f5b4e9dfbfe7fa07c4611002de9d9b80b105e287eb84c1b85242"
+      }
+    },
+    {
+      "id": "runtime.sherpa-onnx",
+      "name": "Sherpa ONNX Runtime",
+      "description": "Shared ARM64 offline speech engine runtime for Persian voice typing and read-aloud.",
+      "kind": "speech-runtime",
+      "language": "und",
+      "version": "1.0.0",
+      "min_link_version": "2.21.0",
+      "package_type": "native_runtime",
+      "runtime": {
+        "engine_id": "sherpa-onnx",
+        "engine_version": "1.13.8",
+        "abis": [
+          "arm64-v8a"
+        ],
+        "load_order": [
+          "lib/arm64-v8a/libsherpa-onnx-jni.so"
+        ],
+        "code_files": []
+      },
+      "license": {
+        "name": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "attribution": "sherpa-onnx 1.13.8 static-link ONNX Runtime Android ARM64 JNI binary"
+      },
+      "release_notes": "First signed Link runtime package for Sherpa-ONNX 1.13.8. The native library is installed into app-private plugin storage and loaded by Link's verified Native Runtime loader; it is not bundled in the base APK.",
+      "archive": {
+        "url": "https://github.com/Smart-Coder-Center/link-android-plugins/releases/download/plugin-runtime.sherpa-onnx-1.0.0/runtime.sherpa-onnx-1.0.0.zip",
+        "size_bytes": 8986757,
+        "sha256": "6ad0dcf9844bdeee407894d947bb5a2524c20befe01c351ddb108631287de13a"
       }
     },
     {
