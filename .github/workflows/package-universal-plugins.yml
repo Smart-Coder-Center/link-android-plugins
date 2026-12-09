@@ -168,6 +168,27 @@ jobs:
                   subprocess.run(["python3", "tools/validate_mlkit_translate_runtime.py", str(base)], check=True)
                   generated_path.unlink()
                   print(f"Built ML Kit Translate native runtime for {manifest_path}")
+              elif source_type == "sherpa_onnx_runtime":
+                  expected = {
+                      "version": "1.13.8",
+                      "archive_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-static-link-onnxruntime-1.13.8.aar",
+                      "archive_size_bytes": 38691998,
+                      "archive_sha256": "b22c3fc1b6a45666d28892bb2f7694beeb77a8362d7ebd77c1a5431ec9435471",
+                      "archive_entry": "jni/arm64-v8a/libsherpa-onnx-jni.so"
+                  }
+                  actual = {key: source.get(key) for key in expected}
+                  if actual != expected:
+                      raise SystemExit(f"Sherpa ONNX runtime source is not the reviewed 1.13.8 ARM64 pin: {manifest_path}")
+                  subprocess.run(["bash", "tools/build_sherpa_onnx_runtime.sh", str(base)], check=True)
+                  metadata.setdefault("runtime", {}).update({
+                      "engine_id": "sherpa-onnx",
+                      "engine_version": "1.13.8",
+                      "abis": ["arm64-v8a"],
+                      "load_order": ["lib/arm64-v8a/libsherpa-onnx-jni.so"],
+                      "code_files": []
+                  })
+                  manifest_path.write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+                  print(f"Prepared pinned Sherpa ONNX native runtime for {manifest_path}")
               elif source_type == "document_editor_runtime":
                   expected = {
                       "tesseract4android_version": "4.9.0",
