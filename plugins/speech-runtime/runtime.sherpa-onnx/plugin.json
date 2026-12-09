@@ -1,0 +1,35 @@
+{
+  "id": "runtime.sherpa-onnx",
+  "name": "Sherpa ONNX Runtime",
+  "description": "Shared ARM64 offline speech engine runtime for Persian voice typing and read-aloud.",
+  "kind": "speech-runtime",
+  "language": "und",
+  "version": "1.0.0",
+  "min_link_version": "2.21.0",
+  "package_type": "native_runtime",
+  "runtime": {
+    "engine_id": "sherpa-onnx",
+    "engine_version": "1.13.8",
+    "abis": [
+      "arm64-v8a"
+    ],
+    "load_order": [
+      "lib/arm64-v8a/libsherpa-onnx-jni.so"
+    ],
+    "code_files": []
+  },
+  "license": {
+    "name": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "attribution": "sherpa-onnx 1.13.8 static-link ONNX Runtime Android ARM64 JNI binary"
+  },
+  "release_notes": "First signed Link runtime package for Sherpa-ONNX 1.13.8. The native library is installed into app-private plugin storage and loaded by Link's verified Native Runtime loader; it is not bundled in the base APK.",
+  "source": {
+    "type": "sherpa_onnx_runtime",
+    "version": "1.13.8",
+    "archive_url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-static-link-onnxruntime-1.13.8.aar",
+    "archive_size_bytes": 38691998,
+    "archive_sha256": "b22c3fc1b6a45666d28892bb2f7694beeb77a8362d7ebd77c1a5431ec9435471",
+    "archive_entry": "jni/arm64-v8a/libsherpa-onnx-jni.so"
+  }
+}
