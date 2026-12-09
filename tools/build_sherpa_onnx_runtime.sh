@@ -33,7 +33,7 @@ with zipfile.ZipFile(archive) as z:
     if len(matches) != 1 or matches[0].is_dir() or matches[0].file_size <= 0:
         raise SystemExit("Pinned Sherpa AAR must contain exactly one non-empty ARM64 JNI library")
     data = z.read(matches[0])
-if len(data) < 20 or data[:4] != b"\\x7fELF" or data[4] != 2 or data[5] != 1:
+if len(data) < 20 or data[:4] != b"\x7fELF" or data[4] != 2 or data[5] != 1:
     raise SystemExit("Sherpa JNI payload is not a little-endian ELF64 library")
 machine = struct.unpack_from("<H", data, 18)[0]
 if machine != 183:
