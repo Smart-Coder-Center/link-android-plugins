@@ -456,7 +456,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
             PdfDocument document = new PdfDocument();
             try {
                 ensureOpen();
-                if ((text == null || text.trim().isEmpty()) && imageUri == null) {
+                if ((html == null || html.trim().isEmpty()) && imageUri == null) {
                     throw new IllegalArgumentException("Add text or an image before exporting.");
                 }
                 if (imageUri != null) {
@@ -541,7 +541,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
             Bitmap bitmap = null;
             try {
                 ensureOpen();
-                if ((text == null || text.trim().isEmpty()) && imageUri == null) {
+                if ((html == null || html.trim().isEmpty()) && imageUri == null) {
                     throw new IllegalArgumentException("Add text or an image before exporting.");
                 }
                 if (imageUri != null) {
@@ -646,7 +646,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
         }
     }
 
-    private void applyPdfFontSpans(Spanned text, Typeface defaultTypeface) {
+    private void applyPdfFontSpans(Spannable text, Typeface defaultTypeface) {
         TypefaceSpan[] spans = text.getSpans(0, text.length(), TypefaceSpan.class);
         Typeface dm = null;
         for (TypefaceSpan span : spans) {
