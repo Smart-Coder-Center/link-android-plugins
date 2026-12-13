@@ -580,7 +580,7 @@ public final class DocumentEditorPlugin implements AutoCloseable {
             StringBuilder body = new StringBuilder();
             int paragraphStart = 0;
             for (int i = 0; i <= text.length(); i++) {
-                if (i == text.length() || text.charAt(i) == '\\n') {
+                if (i == text.length() || text.charAt(i) == '\n') {
                     appendDocxParagraph(body, text, paragraphStart, i);
                     paragraphStart = i + 1;
                 }
