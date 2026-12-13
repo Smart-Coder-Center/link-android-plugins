@@ -18,6 +18,7 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.Html;
 import android.text.Spanned;
+import android.text.SpannableStringBuilder;
 import android.text.Spannable;
 import android.text.style.AlignmentSpan;
 import android.text.style.AbsoluteSizeSpan;
