@@ -753,18 +753,9 @@ public final class DocumentEditorPlugin implements AutoCloseable {
     }
 
     private static boolean containsRtl(String value) {
-        if (value == null) return false;
-        for (int i = 0; i < value.length(); i++) {
-            char character = value.charAt(i);
-            if ((character >= 0x0590 && character <= 0x08ff)
-                    || (character >= 0xfb1d && character <= 0xfdff)
-                    || (character >= 0xfe70 && character <= 0xfeff)) {
-                return true;
-            }
-        }
-        return false;
+        return value != null && !value.isEmpty()
+                && android.text.TextDirectionHeuristics.FIRSTSTRONG_LTR.isRtl(value, 0, value.length());
     }
-
     private static void put(ZipOutputStream zip, String name, String value) throws IOException {
         zip.putNextEntry(new ZipEntry(name));
         zip.write(value.getBytes(StandardCharsets.UTF_8));
